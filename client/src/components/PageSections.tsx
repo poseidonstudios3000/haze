@@ -46,16 +46,19 @@ export function Breadcrumbs({ path }: { path: string }) {
   );
 }
 
-/** Page-top block with the page's single H1. */
+/** Page-top block with the page's single H1. `introNote` is an optional second intro line in the same style. */
 export function PageHeader({
   heading,
   intro,
+  introNote,
   breadcrumbsPath,
 }: {
   heading: string;
   intro: string;
+  introNote?: string;
   breadcrumbsPath?: string;
 }) {
+  const introClass = "text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto";
   return (
     <section className="container mx-auto px-4 pt-12 md:pt-20 pb-6 md:pb-10">
       <div className="max-w-4xl mx-auto text-center space-y-5">
@@ -64,7 +67,8 @@ export function PageHeader({
           {heading}
         </h1>
         <SectionDivider />
-        <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">{intro}</p>
+        <p className={introClass}>{intro}</p>
+        {introNote && <p className={introClass}>{introNote}</p>}
       </div>
     </section>
   );
