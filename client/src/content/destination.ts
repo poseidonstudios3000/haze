@@ -54,7 +54,6 @@ export const destinationContent: DestinationContent = {
     alt: "Guests on the dance floor at a corporate event in Kansas City with DJ Miss Haze",
   },
 
-  // DRAFT: needs Yasmin's OK
   body:
     "Getting married or hosting an event outside Illinois, Colorado or North Texas? DJ Miss Haze travels for weddings, corporate events and private celebrations. Same live mixing, same MC work, same planning process as at home. Share your date and location in the inquiry form to check availability.",
 
@@ -90,16 +89,12 @@ export const destinationContent: DestinationContent = {
     title: "FREQUENTLY ASKED",
     items: [
       {
-        // DRAFT: needs Yasmin's OK
         question: "Do you travel outside Illinois, Colorado and North Texas?",
-        // DRAFT: needs Yasmin's OK
         answer:
           "Yes. DJ Miss Haze travels for weddings, corporate events and private celebrations. Send your date and location through the inquiry form to check availability.",
       },
       {
-        // DRAFT: needs Yasmin's OK
         question: "Can you work with my planner and venue?",
-        // DRAFT: needs Yasmin's OK
         answer: "Yes. DJ Miss Haze works with your planner and venue team on timing, setup and the run of show.",
       },
     ],

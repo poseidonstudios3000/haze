@@ -197,8 +197,6 @@ export const SEO_PAGES: SeoPage[] = [
     linkGroup: "locations",
     priority: "0.7",
     changefreq: "monthly",
-    // TODO(go-live): remove so the page enters sitemap.xml.
-    excludeFromSitemap: true,
   },
   {
     path: "/event-rentals",
@@ -209,8 +207,6 @@ export const SEO_PAGES: SeoPage[] = [
     linkGroup: "services",
     priority: "0.7",
     changefreq: "monthly",
-    // TODO(go-live): remove so the page enters sitemap.xml.
-    excludeFromSitemap: true,
   },
   {
     path: "/event-resources",
@@ -221,8 +217,6 @@ export const SEO_PAGES: SeoPage[] = [
     linkGroup: "resources",
     priority: "0.6",
     changefreq: "monthly",
-    // TODO(go-live): remove so the page enters sitemap.xml.
-    excludeFromSitemap: true,
   },
   {
     path: "/event-resources/chicago",
@@ -237,8 +231,6 @@ export const SEO_PAGES: SeoPage[] = [
     ],
     priority: "0.5",
     changefreq: "monthly",
-    // TODO(go-live): remove so the page enters sitemap.xml.
-    excludeFromSitemap: true,
   },
   {
     path: "/event-resources/dallas-fort-worth",
@@ -253,8 +245,6 @@ export const SEO_PAGES: SeoPage[] = [
     ],
     priority: "0.5",
     changefreq: "monthly",
-    // TODO(go-live): remove so the page enters sitemap.xml.
-    excludeFromSitemap: true,
   },
   {
     path: "/event-resources/denver",
@@ -269,8 +259,6 @@ export const SEO_PAGES: SeoPage[] = [
     ],
     priority: "0.5",
     changefreq: "monthly",
-    // TODO(go-live): remove so the page enters sitemap.xml.
-    excludeFromSitemap: true,
   },
   {
     path: "/faq",
