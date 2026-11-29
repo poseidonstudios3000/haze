@@ -2,9 +2,10 @@ import type { ImageSlot, InquiryCopy } from "./types";
 
 // /event-rentals copy. SEO title and description live in shared/seo.ts.
 //
-// Every item has an `image` slot: leave it undefined until the photo is ready
-// (the card shows an icon panel meanwhile), then set { src, alt } with the file
-// in client/public/assets. Items with an empty `text` are EMPTY SLOTS for
+// Every item has an optional `image` slot. Leave it undefined until the photo
+// is ready: the card stays compact (icon, title, text, no image area). Set
+// { src, alt } with the file in client/public/assets and that card switches to
+// the photo version on its own. Items with an empty `text` are EMPTY SLOTS for
 // Yasmin; the card shows only the title until text is added.
 
 export interface RentalItem {
@@ -12,12 +13,15 @@ export interface RentalItem {
   id: string;
   title: string;
   text: string;
+  /** Optional photo. Undefined = compact icon card; set it and the card shows the photo. */
   image?: ImageSlot;
 }
 
 export interface EventRentalsContent {
   heading: string;
   intro: string;
+  /** Second line under the intro, same style. */
+  introNote: string;
   items: RentalItem[];
   inquiry: InquiryCopy;
 }
@@ -26,6 +30,7 @@ export const eventRentalsContent: EventRentalsContent = {
   heading: "Event Rentals",
   intro:
     "Sound systems, microphones, audio guestbooks, photo booths and CO2 cannons for events in Chicago, Dallas-Fort Worth and Denver.",
+  introNote: "Book them together with DJ services at a discount, or as standalone event rentals.",
   items: [
     {
       id: "sound-systems",
