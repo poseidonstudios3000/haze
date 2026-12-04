@@ -10,7 +10,7 @@ export const dallasFortWorthResources: CityResourcesContent = {
   groups: [
     {
       heading: "Venues in Dallas",
-      items: [{ name: "The Adolphus" }, { name: "Hickory" }, { name: "Dallas Arboretum" }],
+      items: [{ name: "The Adolphus" }, { name: "Dallas Arboretum" }, { name: "Hickory" }],
     },
     {
       heading: "Venues in Fort Worth and west",
@@ -22,17 +22,28 @@ export const dallasFortWorthResources: CityResourcesContent = {
     {
       heading: "Venues north of Dallas",
       items: [
-        { name: "NYLO", detail: "Plano" },
         { name: "34 Events", detail: "Plano" },
-        { name: "Magnolia Terrace", detail: "Frisco" },
-        { name: "Honey Creek Venues", detail: "Celina" },
         { name: "Gardenia Venue", detail: "Valley View" },
+        { name: "Honey Creek Venues", detail: "Celina" },
+        { name: "Magnolia Terrace", detail: "Frisco" },
+        { name: "NYLO", detail: "Plano" },
         { name: "The Windsor at Hebron Park" },
       ],
     },
     {
       heading: "Venues south of Dallas",
       items: [{ name: "Arrowwood Weddings & Events", detail: "Palmer" }],
+    },
+    {
+      heading: "Corporate venues",
+      items: [
+        {
+          name: "Hyatt Regency Dallas",
+          detail: "Dallas",
+          url: "https://www.hyatt.com/hyatt-regency/en-US/dfwrd-hyatt-regency-dallas",
+        },
+        { name: "Jaguar Dallas", detail: "Dallas", url: "https://jaguardallas.com" },
+      ],
     },
     {
       heading: "Photographers",
