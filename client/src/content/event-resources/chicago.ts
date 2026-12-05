@@ -28,8 +28,8 @@ export const chicagoResources: CityResourcesContent = {
         { name: "Danada House", detail: "Wheaton", url: "https://danadahouse.org" },
         { name: "The Drake", detail: "Oak Brook" },
         { name: "Dunham Woods Riding Club", detail: "Wayne", url: "https://dunhamwoodsridingclub.com" },
-        { name: "Morton Arboretum", detail: "Lisle" },
-        { name: "Riverside Receptions", detail: "Geneva" },
+        { name: "Morton Arboretum", detail: "Lisle", url: "https://mortonarb.org" },
+        { name: "Riverside Receptions", detail: "Geneva", url: "https://riversidereceptions.com" },
         { name: "Society 57", detail: "Aurora", url: "https://society57.com" },
         { name: "Valladolid Banquet", detail: "Summit" },
         { name: "Warehouse 109", detail: "Plainfield", url: "https://warehouse109.com" },
@@ -38,10 +38,10 @@ export const chicagoResources: CityResourcesContent = {
     {
       heading: "Venues further out in Illinois",
       items: [
-        { name: "Allerton Park", detail: "Monticello" },
+        { name: "Allerton Park", detail: "Monticello", url: "https://allerton.illinois.edu" },
         { name: "Haven on the Farm", detail: "Edwards" },
-        { name: "Heritage Harbor", detail: "Ottawa" },
-        { name: "Pear Tree Estate", detail: "Champaign" },
+        { name: "Heritage Harbor", detail: "Ottawa", url: "https://visitheritageharbor.com" },
+        { name: "Pear Tree Estate", detail: "Champaign", url: "https://peartreeestate.com" },
       ],
     },
     {
