@@ -10,29 +10,41 @@ export const dallasFortWorthResources: CityResourcesContent = {
   groups: [
     {
       heading: "Venues in Dallas",
-      items: [{ name: "The Adolphus" }, { name: "Hickory" }, { name: "Dallas Arboretum" }],
+      items: [{ name: "The Adolphus" }, { name: "Dallas Arboretum" }],
     },
     {
       heading: "Venues in Fort Worth and west",
       items: [
-        { name: "4 Eleven", detail: "Fort Worth" },
+        { name: "4 Eleven", detail: "Fort Worth", url: "https://the4eleven.net" },
         { name: "Clark Gardens", detail: "Weatherford" },
       ],
     },
     {
       heading: "Venues north of Dallas",
       items: [
-        { name: "NYLO", detail: "Plano" },
-        { name: "34 Events", detail: "Plano" },
-        { name: "Magnolia Terrace", detail: "Frisco" },
-        { name: "Honey Creek Venues", detail: "Celina" },
-        { name: "Gardenia Venue", detail: "Valley View" },
+        { name: "34 Events", detail: "Plano", url: "https://34events.com" },
+        { name: "Gardenia Venue", detail: "Valley View", url: "https://thegardeniavenue.com" },
+        { name: "Honey Creek Venues", detail: "Celina", url: "https://honeycreekvenues.com" },
+        { name: "Magnolia Terrace", detail: "Frisco", url: "https://magnoliaterrace.com" },
+        { name: "NYLO", detail: "Plano", url: "https://www.hilton.com/en/hotels/dalnyup-nylo-dallas-plano-hotel/" },
         { name: "The Windsor at Hebron Park" },
       ],
     },
     {
       heading: "Venues south of Dallas",
-      items: [{ name: "Arrowwood Weddings & Events", detail: "Palmer" }],
+      items: [{ name: "Arrowwood Weddings & Events", detail: "Palmer", url: "https://arrowwoodweddings.com" }],
+    },
+    {
+      heading: "Corporate venues",
+      items: [
+        { name: "Hickory", detail: "Dallas", url: "https://hickorystreetannex.com" },
+        {
+          name: "Hyatt Regency Dallas",
+          detail: "Dallas",
+          url: "https://www.hyatt.com/hyatt-regency/en-US/dfwrd-hyatt-regency-dallas",
+        },
+        { name: "Jaguar Dallas", detail: "Dallas", url: "https://jaguardallas.com" },
+      ],
     },
     {
       heading: "Photographers",
