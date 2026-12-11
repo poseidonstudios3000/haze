@@ -16,6 +16,7 @@ export const chicagoResources: CityResourcesContent = {
         { name: "LUXBAR", url: "https://luxbar.com/" },
         { name: "Mrs. Murphy & Sons Irish Bistro", url: "https://irishbistro.com" },
         { name: "Private Dining by Sepia", url: "https://www.sepiachicago.com/privatedining" },
+        { name: "University of Chicago", url: "https://uchicago.edu" },
         { name: "Walden", url: "https://waldenchicago.com/" },
         { name: "The Wellsley", url: "https://www.wellsleychicago.com/" },
       ],
@@ -45,10 +46,6 @@ export const chicagoResources: CityResourcesContent = {
       ],
     },
     {
-      heading: "Corporate venues",
-      items: [{ name: "University of Chicago", detail: "Chicago", url: "https://uchicago.edu" }],
-    },
-    {
       heading: "Planners",
       items: [
         { name: "C9 Weddings", url: "https://c9weddings.com" },
@@ -59,9 +56,9 @@ export const chicagoResources: CityResourcesContent = {
     {
       heading: "Photographers",
       items: [
-        { name: "Sydney Marie Photography", url: "https://sydneymariephotography.com/" },
         { name: "Christina", url: "https://millieraecophoto.com" },
         { name: "Sherah Grose", url: "https://sherah-g.com" },
+        { name: "Sydney Marie Photography", url: "https://sydneymariephotography.com/" },
       ],
     },
     {
@@ -78,8 +75,8 @@ export const chicagoResources: CityResourcesContent = {
     {
       heading: "More vendors",
       items: [
-        { name: "Tiffany Moore", detail: "violinist", url: "https://www.tiffanymooreviolin.com/" },
         { name: "99 Hausballoons", detail: "decor and rentals", url: "https://99hausballoons.com" },
+        { name: "Tiffany Moore", detail: "violinist", url: "https://www.tiffanymooreviolin.com/" },
       ],
     },
   ],

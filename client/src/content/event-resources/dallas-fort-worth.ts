@@ -10,7 +10,16 @@ export const dallasFortWorthResources: CityResourcesContent = {
   groups: [
     {
       heading: "Venues in Dallas",
-      items: [{ name: "The Adolphus" }, { name: "Dallas Arboretum" }],
+      items: [
+        { name: "The Adolphus" },
+        { name: "Dallas Arboretum" },
+        { name: "Hickory", url: "https://hickorystreetannex.com" },
+        {
+          name: "Hyatt Regency Dallas",
+          url: "https://www.hyatt.com/hyatt-regency/en-US/dfwrd-hyatt-regency-dallas",
+        },
+        { name: "Jaguar Dallas", url: "https://jaguardallas.com" },
+      ],
     },
     {
       heading: "Venues in Fort Worth and west",
@@ -35,18 +44,6 @@ export const dallasFortWorthResources: CityResourcesContent = {
       items: [{ name: "Arrowwood Weddings & Events", detail: "Palmer", url: "https://arrowwoodweddings.com" }],
     },
     {
-      heading: "Corporate venues",
-      items: [
-        { name: "Hickory", detail: "Dallas", url: "https://hickorystreetannex.com" },
-        {
-          name: "Hyatt Regency Dallas",
-          detail: "Dallas",
-          url: "https://www.hyatt.com/hyatt-regency/en-US/dfwrd-hyatt-regency-dallas",
-        },
-        { name: "Jaguar Dallas", detail: "Dallas", url: "https://jaguardallas.com" },
-      ],
-    },
-    {
       heading: "Photographers",
       items: [
         { name: "Kassandra Jasmine Photography", url: "https://kassandrajasmine.com" },
@@ -58,8 +55,8 @@ export const dallasFortWorthResources: CityResourcesContent = {
       items: [
         { name: "Cat Lauren", detail: "calligraphy", url: "https://catlaurencalligraphy.com" },
         { name: "DNB Andrea", detail: "flower preservation", url: "https://dbandrea.com" },
-        { name: "Letty Long", detail: "content creation", url: "https://shopmy.us/lettylong1" },
         { name: "Kristin Hazelwood", detail: "design and branding", url: "https://hazelwoodpaperco.com" },
+        { name: "Letty Long", detail: "content creation", url: "https://shopmy.us/lettylong1" },
       ],
     },
   ],
