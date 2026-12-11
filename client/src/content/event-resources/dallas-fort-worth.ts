@@ -7,6 +7,26 @@ export const dallasFortWorthResources: CityResourcesContent = {
   path: "/event-resources/dallas-fort-worth",
   heading: "Dallas-Fort Worth Event Resources",
   intro: "Venues, photographers and other vendors DJ Miss Haze works with in Dallas, Fort Worth and across North Texas.",
+  introNote:
+    "Please get familiar with the venues and vendors in Dallas-Fort Worth and across North Texas who are hand-picked by DJ Miss Haze. DJ Miss Haze worked at each of the venues and with each of the vendors, resulting in a positive experience. The criteria to get on the list are:",
+  criteria: [
+    {
+      label: "Venues",
+      items: [
+        "must have provided my clients with a positive experience throughout the planning process and the actual event",
+        "must have professional staff with clear communication",
+        "must be clean and provide a superior guest experience",
+      ],
+    },
+    {
+      label: "Vendors",
+      items: [
+        "must have provided my clients with a positive experience throughout the planning process and the actual event",
+        "must be professional with clear communication and the client at the forefront of all decisions",
+        "must be skilled at their work",
+      ],
+    },
+  ],
   groups: [
     {
       heading: "Venues in Dallas",

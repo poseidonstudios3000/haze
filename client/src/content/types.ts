@@ -68,6 +68,10 @@ export interface CityResourcesContent {
   path: string;
   heading: string;
   intro: string;
+  /** Second intro paragraph under `intro`, in the same style. */
+  introNote: string;
+  /** Labeled lists shown as cards right after `introNote`, before the groups. */
+  criteria: { label: string; items: string[] }[];
   groups: ResourceGroup[];
   /** Links at the end of the page. */
   overviewLink: { label: string; href: string };

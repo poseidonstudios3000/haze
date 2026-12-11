@@ -6,6 +6,26 @@ export const denverResources: CityResourcesContent = {
   path: "/event-resources/denver",
   heading: "Denver Event Resources",
   intro: "Venues, planners, photographers and other vendors DJ Miss Haze works with in Denver, the mountains and across Colorado.",
+  introNote:
+    "Please get familiar with the venues and vendors in Denver and across Colorado who are hand-picked by DJ Miss Haze. DJ Miss Haze worked at each of the venues and with each of the vendors, resulting in a positive experience. The criteria to get on the list are:",
+  criteria: [
+    {
+      label: "Venues",
+      items: [
+        "must have provided my clients with a positive experience throughout the planning process and the actual event",
+        "must have professional staff with clear communication",
+        "must be clean and provide a superior guest experience",
+      ],
+    },
+    {
+      label: "Vendors",
+      items: [
+        "must have provided my clients with a positive experience throughout the planning process and the actual event",
+        "must be professional with clear communication and the client at the forefront of all decisions",
+        "must be skilled at their work",
+      ],
+    },
+  ],
   groups: [
     {
       heading: "Venues in Denver",
