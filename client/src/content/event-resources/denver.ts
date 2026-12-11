@@ -11,6 +11,7 @@ export const denverResources: CityResourcesContent = {
       heading: "Venues in Denver",
       items: [
         { name: "Acoma House", url: "https://theacomahouse.com" },
+        { name: "Adrift Tiki Bar", url: "https://adriftbar.com" },
         { name: "Balistreri Vineyards", url: "https://balistreriwine.com" },
         { name: "Blanc", url: "https://blancdenver.com" },
         { name: "The Curtis" },
@@ -18,6 +19,7 @@ export const denverResources: CityResourcesContent = {
         { name: "Denver Botanic Gardens" },
         { name: "Grant-Humphreys Mansion", url: "https://www.historycolorado.org/ghm" },
         { name: "Ironworks", url: "https://ironworksdenver.co/" },
+        { name: "Magnolia Hotel", url: "https://www.magnoliahotels.com/denver/" },
         { name: "Mile High Station" },
         { name: "Moss", url: "https://mossdenver.com/" },
         {
@@ -35,6 +37,7 @@ export const denverResources: CityResourcesContent = {
     {
       heading: "Venues south of Denver",
       items: [
+        { name: "American Academy Lincoln Meadows", detail: "Parker", url: "https://aak8.org" },
         { name: "Arrowhead Golf Club", detail: "Littleton", url: "https://arrowheadcolorado.com" },
         { name: "Bonnie Blues", detail: "Elizabeth", url: "https://www.bonniebluesvenue.com/" },
         { name: "The Broadmoor", detail: "Colorado Springs", url: "https://www.broadmoor.com" },
@@ -46,6 +49,7 @@ export const denverResources: CityResourcesContent = {
         { name: "Once Upon a Time Events", detail: "Kiowa", url: "https://onceuponatimeeventsllc.com" },
         { name: "Perry Park Country Club", detail: "Larkspur", url: "https://perryparkcc.com" },
         { name: "Spruce Mountain Ranch", detail: "Larkspur", url: "https://sprucemountainevents.com/" },
+        { name: "ThunderRidge High School", detail: "Highlands Ranch", url: "https://trhs.dcsdk12.org" },
       ],
     },
     {
@@ -74,6 +78,7 @@ export const denverResources: CityResourcesContent = {
         { name: "Lostfork Basecamp", detail: "Grant", url: "https://lostfork.co" },
         { name: "Mount Vernon Canyon Club", detail: "Golden", url: "https://mountvernoncc.com" },
         { name: "Pine Creek Cookhouse", detail: "Aspen", url: "https://pinecreekcookhouse.com" },
+        { name: "Playa Bowls", detail: "Edgewater", url: "https://playabowls.com" },
         { name: "The Rose Event Center", detail: "Golden" },
         { name: "Willow Ridge Manor", detail: "Morrison" },
         { name: "Woodlands", detail: "Morrison" },
@@ -104,56 +109,43 @@ export const denverResources: CityResourcesContent = {
       ],
     },
     {
-      heading: "Corporate venues",
-      items: [
-        { name: "Adrift Tiki Bar", detail: "Denver", url: "https://adriftbar.com" },
-        { name: "American Academy Lincoln Meadows", detail: "Parker", url: "https://aak8.org" },
-        { name: "Denver Art Museum", detail: "Denver", url: "https://denverartmuseum.org" },
-        { name: "Magnolia Hotel", detail: "Denver", url: "https://www.magnoliahotels.com/denver/" },
-        { name: "Playa Bowls", detail: "Edgewater", url: "https://playabowls.com" },
-        {
-          name: "The Ritz-Carlton, Denver",
-          url: "https://www.ritzcarlton.com/en/hotels/denrz-the-ritz-carlton-denver/",
-        },
-        { name: "ThunderRidge High School", detail: "Highlands Ranch", url: "https://trhs.dcsdk12.org" },
-      ],
-    },
-    {
       heading: "Planners",
       items: [
-        { name: "Weddings by Jay", url: "https://weddingsbyjay.com" },
         { name: "Elysian Wed Co", url: "https://elysianwedco.com" },
-        { name: "Urban Events Colorado", url: "https://www.urbaneventscolorado.com/" },
         { name: "Full Bloom Events", url: "https://eventsinfullbloom.com" },
+        { name: "Urban Events Colorado", url: "https://www.urbaneventscolorado.com/" },
+        { name: "Weddings by Jay", url: "https://weddingsbyjay.com" },
+        { name: "White Pine Designs", url: "https://whitepinedesigns.co" },
       ],
     },
     {
       heading: "Photographers",
       items: [
-        { name: "Jill Houser Photography", url: "https://www.jillhouser.com" },
-        { name: "Kelsey Kaplan Photography", url: "https://kelseykaplanphoto.com/" },
-        { name: "Kaitlin Diana Photography", url: "https://www.kaitlyndianaphotography.com/" },
         { name: "Brody Lee Photography", url: "https://brodyleephoto.com" },
+        { name: "Esmeralda Zavala", url: "https://esmeraldazavala.mypixieset.com" },
+        { name: "Jill Houser Photography", url: "https://www.jillhouser.com" },
+        { name: "Kaitlin Diana Photography", url: "https://www.kaitlyndianaphotography.com/" },
+        { name: "Kelsey Kaplan Photography", url: "https://kelseykaplanphoto.com/" },
         { name: "Piper", url: "https://tayloredwedding.com" },
         { name: "Pure Bliss Imagery", url: "https://purebissimagery.com/" },
         { name: "Savannah Lauren Photography", url: "https://savannahlaurenphotography.com" },
-        { name: "Esmeralda Zavala", url: "https://esmeraldazavala.mypixieset.com" },
+        { name: "Sunshine Sentiments", url: "https://sunshinesentimentsphoto.com" },
         { name: "Whitney Rae", url: "https://bywhitneyrae.com" },
       ],
     },
     {
       heading: "Videographers",
       items: [
-        { name: "Piper Allison", url: "https://piperallisonvideo.com" },
-        { name: "Jonathan Schroeder Media", url: "https://jschroedermedia.com" },
         { name: "Jess and Doz", detail: "photo and video", url: "https://jessanddoz.com" },
+        { name: "Jonathan Schroeder Media", url: "https://jschroedermedia.com" },
+        { name: "Piper Allison", url: "https://piperallisonvideo.com" },
       ],
     },
     {
       heading: "More vendors",
       items: [
-        { name: "Plus the Pups", detail: "wedding dog handler", url: "https://plusthepups.com" },
         { name: "Alyce in Flourland", detail: "cake artistry", url: "https://alyceinflourland.com" },
+        { name: "Plus the Pups", detail: "wedding dog handler", url: "https://plusthepups.com" },
         { name: "Wyld Roots Floral", detail: "florist", url: "https://wyldrootsfloral.com" },
       ],
     },

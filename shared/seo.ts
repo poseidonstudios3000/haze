@@ -314,9 +314,6 @@ export interface BusinessLocation {
   postalCode: string;
   phoneDisplay: string;
   phoneHref: string;
-  // TODO(client): Dallas street address has no house number — confirm the
-  // full address before relying on it for local ranking.
-  addressIncomplete?: boolean;
 }
 
 export const BUSINESS_LOCATIONS: BusinessLocation[] = [
@@ -333,13 +330,12 @@ export const BUSINESS_LOCATIONS: BusinessLocation[] = [
   {
     slug: "dallas",
     areaLabel: "Dallas area",
-    streetAddress: "Adelaide St",
+    streetAddress: "7777 Adelaide St",
     addressLocality: "Frisco",
     addressRegion: "TX",
     postalCode: "75034",
     phoneDisplay: "(708) 745-6708",
     phoneHref: "tel:+17087456708",
-    addressIncomplete: true,
   },
   {
     slug: "denver",
