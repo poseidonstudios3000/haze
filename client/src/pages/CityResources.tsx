@@ -48,7 +48,36 @@ export default function CityResources({ content }: { content: CityResourcesConte
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden pt-14">
       <Navbar />
 
-      <PageHeader heading={content.heading} intro={content.intro} breadcrumbsPath={content.path} />
+      <PageHeader
+        heading={content.heading}
+        intro={content.intro}
+        introNote={content.introNote}
+        breadcrumbsPath={content.path}
+      />
+
+      {/* Criteria for the list: side by side on desktop, stacked on mobile. The
+          labels are not headings, so the page outline stays H1 then the groups. */}
+      <section className="container mx-auto px-4 pb-6 md:pb-10">
+        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          {content.criteria.map((list) => {
+            const labelId = `criteria-${list.label.toLowerCase()}`;
+            return (
+              <div key={list.label} className="rounded-2xl border border-white/10 bg-white/5 p-6">
+                <p id={labelId} className="text-xs font-black font-display uppercase tracking-widest text-primary mb-2">
+                  {list.label}
+                </p>
+                <ul aria-labelledby={labelId} className="divide-y divide-white/5">
+                  {list.items.map((item) => (
+                    <li key={item} className="py-2 text-sm md:text-base text-white/90">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Groups flow into columns (masonry-style) so long and short lists pack
           evenly; reading order runs down each column, matching the DOM. */}
