@@ -73,6 +73,8 @@ export interface CityResourcesContent {
   /** Labeled lists shown as cards right after `introNote`, before the groups. */
   criteria: { label: string; items: string[] }[];
   groups: ResourceGroup[];
+  /** Optional card of local tips shown after the groups, before the links. */
+  localTips?: { heading: string; items: string[] };
   /** Links at the end of the page. */
   overviewLink: { label: string; href: string };
   djPageLink: { label: string; href: string };

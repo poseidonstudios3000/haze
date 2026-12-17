@@ -49,7 +49,9 @@ export const chicagoResources: CityResourcesContent = {
         { name: "Danada House", detail: "Wheaton", url: "https://danadahouse.org" },
         { name: "The Drake", detail: "Oak Brook" },
         { name: "Dunham Woods Riding Club", detail: "Wayne", url: "https://dunhamwoodsridingclub.com" },
+        { name: "Haley Mansion", detail: "Joliet" },
         { name: "Morton Arboretum", detail: "Lisle", url: "https://mortonarb.org" },
+        { name: "Orchard Valley Golf Course", detail: "Sugar Grove" },
         { name: "Riverside Receptions", detail: "Geneva", url: "https://riversidereceptions.com" },
         { name: "Society 57", detail: "Aurora", url: "https://society57.com" },
         { name: "Valladolid Banquet", detail: "Summit" },
@@ -57,7 +59,7 @@ export const chicagoResources: CityResourcesContent = {
       ],
     },
     {
-      heading: "Venues further out in Illinois",
+      heading: "Venues across Illinois",
       items: [
         { name: "Allerton Park", detail: "Monticello", url: "https://allerton.illinois.edu" },
         { name: "Haven on the Farm", detail: "Edwards" },
@@ -66,40 +68,58 @@ export const chicagoResources: CityResourcesContent = {
       ],
     },
     {
-      heading: "Planners",
+      heading: "Chicagoland Planners",
       items: [
+        { name: "BWeddings", url: "https://bweddingsplanner.com" },
         { name: "C9 Weddings", url: "https://c9weddings.com" },
         { name: "Events by Tess", url: "https://eventsbytess.com" },
         { name: "Hillary Rae Events", url: "https://hr-events-inc.com" },
+        { name: "Rosanna & Co Weddings", url: "https://linktr.ee/rosannacoweddings" },
       ],
     },
     {
-      heading: "Photographers",
+      heading: "Chicagoland Photographers",
       items: [
+        { name: "Brooke and David", url: "https://brookeanddavid.com" },
         { name: "Christina", url: "https://millieraecophoto.com" },
+        { name: "Elle and Ashton", detail: "Photography and Videography", url: "https://elleandashton.com" },
         { name: "Sherah Grose", url: "https://sherah-g.com" },
         { name: "Sydney Marie Photography", url: "https://sydneymariephotography.com/" },
       ],
     },
     {
-      heading: "Videographers",
-      items: [{ name: "Elle and Ashton", detail: "photo and video", url: "https://elleandashton.com" }],
+      heading: "Chicagoland Videographers",
+      items: [
+        { name: "Elle and Ashton", detail: "Photography and Videography", url: "https://elleandashton.com" },
+        { name: "Til Death Films", url: "https://tildeathfilms.com" },
+      ],
     },
     {
-      heading: "Hair and makeup",
+      heading: "Chicagoland Hair and Makeup",
       items: [
         { name: "Glam Atelier", url: "https://glamatelier.com" },
+        { name: "Jazmin Estrada", url: "https://jazzybeauty5.com" },
+        { name: "Makeup & Hair by Carolina", url: "https://makeuphairbycarolina.com" },
         { name: "Nia Dynasty", url: "https://niadynasty.com" },
       ],
     },
     {
-      heading: "More vendors",
+      heading: "Chicagoland Specialty Vendors",
       items: [
         { name: "99 Hausballoons", detail: "decor and rentals", url: "https://99hausballoons.com" },
+        { name: "A Forevermore Co", detail: "Content Creator", url: "https://aforevermore.com" },
         { name: "Tiffany Moore", detail: "violinist", url: "https://www.tiffanymooreviolin.com/" },
       ],
     },
   ],
+  localTips: {
+    heading: "Local Tips for Chicago Events",
+    items: [
+      "Downtown venues require staggered vendor load-ins, precise planning due to the city's rush hour and busy weekends, and limited parking. At hotels, you and your vendors may also share elevators with dozens of hotel guests.",
+      "The city offers plenty of opportunities for stunning photos with river or lake views, historic buildings, elegant hotels and fancy spots.",
+      "The suburbs offer more intimacy and larger venue spaces while the city offers more excitement for guests traveling in from out-of-state.",
+    ],
+  },
   overviewLink: { label: "All Event Resources", href: "/event-resources" },
   djPageLink: { label: "Chicago DJ & MC", href: "/chicago-dj" },
   serviceLinks: [
