@@ -101,6 +101,23 @@ export default function CityResources({ content }: { content: CityResourcesConte
         </div>
       </section>
 
+      {content.localTips && (
+        <section className="container mx-auto px-4 pb-10 md:pb-16">
+          <div className="max-w-4xl mx-auto rounded-2xl border border-white/10 bg-white/5 p-6">
+            <h2 className="text-xs font-black font-display uppercase tracking-widest text-primary mb-2">
+              {content.localTips.heading}
+            </h2>
+            <ul className="divide-y divide-white/5">
+              {content.localTips.items.map((tip) => (
+                <li key={tip} className="py-2 text-sm md:text-base text-white/90">
+                  {tip}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       <section className="container mx-auto px-4 pb-16 md:pb-24">
         <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Link
