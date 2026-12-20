@@ -5,13 +5,13 @@ import type { CityResourcesContent } from "../types";
 export const chicagoResources: CityResourcesContent = {
   path: "/event-resources/chicago",
   city: "chicago",
-  // Hero: DJ Miss Haze at the decks while the bride and guests dance. Chosen
-  // over the Ada Street ceremony photo, which had guests' heads large in the
-  // foreground.
+  // Hero: the dance floor at a University of Chicago event, photo by Eva Ho
+  // Photography.
   hero: {
     image: {
-      src: "/assets/dj-miss-haze-wedding-dj-chicago-dallas-denver-tAZA5nrQ-1600w.webp",
-      alt: "Bride and guests dancing while DJ Miss Haze plays a wedding reception",
+      src: "/assets/Corporate-Event-DJ-University-of-Chicago-DJ-Miss-Haze-Eva-Ho-Photography-CyrZgdyU.webp",
+      alt: "Guests dancing at a University of Chicago event with DJ Miss Haze",
+      position: "100% 100%",
     },
     badge: "Chicago, IL",
   },
