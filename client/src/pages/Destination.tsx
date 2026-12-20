@@ -22,7 +22,7 @@ import { destinationContent as content, type DestinationListSection } from "@/co
 // visitor's event type, as on the event pages.
 
 // Same About photo fallback as the event pages (Home.tsx).
-const DEFAULT_ABOUT_IMAGE = "/assets/corporate-events-wide-B-d8CPwl.webp";
+const DEFAULT_ABOUT_IMAGE = "/assets/corporate-events-wide-B-d8CPwl-3168w.webp";
 
 function DestinationList({
   section,

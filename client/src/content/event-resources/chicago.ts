@@ -8,7 +8,7 @@ export const chicagoResources: CityResourcesContent = {
   // Hero: a ceremony at Ada Street, the first venue on the list.
   hero: {
     image: {
-      src: "/assets/Ada-Street-Chicago-Wedding-DJ-Miss-Haze-SLWShZZj.webp",
+      src: "/assets/Ada-Street-Chicago-Wedding-DJ-Miss-Haze-SLWShZZj-1600w.webp",
       alt: "Ada Street Chicago Wedding",
     },
     badge: "Chicago, IL",

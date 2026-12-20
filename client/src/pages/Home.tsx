@@ -39,9 +39,9 @@ import {
 } from "@shared/seo";
 
 const heroImages: Record<string, string> = {
-  corporate_event: "/assets/corporate-events-wide-B-d8CPwl.webp",
+  corporate_event: "/assets/corporate-events-wide-B-d8CPwl-3168w.webp",
   wedding: "/assets/dj-miss-haze-premium-event-dj-hero-2026.webp",
-  private_event: "/assets/private-events-wide-DpNMy9wX.webp",
+  private_event: "/assets/private-events-wide-DpNMy9wX-3168w.webp",
   pr_show: "/assets/dj-miss-haze-other-events-hero-2026.webp",
 };
 

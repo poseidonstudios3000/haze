@@ -18,9 +18,9 @@ import { CtaBand, PlanningLinks } from "@/components/PageSections";
 import { getPlanningLinks } from "@/content/planning-links";
 
 const cityImages: Record<string, string> = {
-  chicago: "/assets/corporate-events-wide-B-d8CPwl.webp",
+  chicago: "/assets/corporate-events-wide-B-d8CPwl-3168w.webp",
   dallas: "/assets/wedding-events-wide-BMvVK0wp.webp",
-  denver: "/assets/private-events-wide-DpNMy9wX.webp",
+  denver: "/assets/private-events-wide-DpNMy9wX-3168w.webp",
 };
 
 // Closing CTA band, same wording on all three hubs.

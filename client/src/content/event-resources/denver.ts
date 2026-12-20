@@ -8,7 +8,7 @@ export const denverResources: CityResourcesContent = {
   // Hero: a wedding at Estes Park Resort, one of the venues on the list.
   hero: {
     image: {
-      src: "/assets/Estes-Park-Resort-Wedding-DJ-Miss-Haze-BCy6iA_P.webp",
+      src: "/assets/Estes-Park-Resort-Wedding-DJ-Miss-Haze-BCy6iA_P-1600w.webp",
       alt: "Estes Park Resort Wedding",
     },
     badge: "Denver, CO",

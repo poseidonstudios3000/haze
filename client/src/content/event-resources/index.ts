@@ -47,9 +47,9 @@ export const eventResourcesContent = {
       href: "/event-resources/denver",
       text: "Venues in Denver, the mountains, Estes Park and Northern Colorado, plus planners, photographers, videographers and more.",
       image: {
-        src: "/assets/Estes-Park-Resort-Wedding-DJ-Miss-Haze-BCy6iA_P.webp",
-        width: 6524,
-        height: 4349,
+        src: "/assets/Estes-Park-Resort-Wedding-DJ-Miss-Haze-BCy6iA_P-1600w.webp",
+        width: 1600,
+        height: 1067,
         position: "40% 50%",
       },
     },
