@@ -1,6 +1,7 @@
 import { MapPin } from "lucide-react";
 import { CompactBookingForm } from "@/components/CompactBookingForm";
 import { HeroPhoto } from "@/components/HeroPhoto";
+import { cn } from "@/lib/utils";
 
 // The city hub hero (/chicago-dj, /dallas-dj, /denver-dj), shared with the
 // resource, destination and rentals pages: full-screen photo under a dark
@@ -10,6 +11,10 @@ import { HeroPhoto } from "@/components/HeroPhoto";
 // The section has a minimum (not fixed) full-screen height, so a longer
 // tagline makes the hero taller instead of cutting off the lettering or the
 // form on small phones. Where the content fits, it looks exactly as before.
+//
+// `overlay="dark"` and `textShadow` raise text contrast over busier photos.
+// The resource, destination and rentals pages use both; the city pages keep
+// the defaults, so they render exactly as before.
 
 export interface CityHeroProps {
   /** Photo in client/public/assets. */
@@ -24,13 +29,36 @@ export interface CityHeroProps {
   tagline: string;
   /** City slug (chicago, dallas, denver) that presets the form's location. */
   defaultLocation?: string;
+  /** "dark" makes the photo's overlay slightly darker. Defaults to "default". */
+  overlay?: "default" | "dark";
+  /** Adds a subtle shadow behind the label, badge and tagline. */
+  textShadow?: boolean;
 }
 
-export function CityHero({ image, imageAlt, imagePosition, label, badge, tagline, defaultLocation }: CityHeroProps) {
+const OVERLAY_CLASSES = {
+  default: "from-black/70 via-black/50 to-black/80",
+  dark: "from-black/75 via-black/60 to-black/85",
+};
+
+const TEXT_SHADOW = "[text-shadow:0_1px_10px_rgba(0,0,0,0.55)]";
+
+export function CityHero({
+  image,
+  imageAlt,
+  imagePosition,
+  label,
+  badge,
+  tagline,
+  defaultLocation,
+  overlay = "default",
+  textShadow = false,
+}: CityHeroProps) {
+  const shadow = textShadow ? TEXT_SHADOW : undefined;
+
   return (
     <section className="min-h-screen py-12 relative flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80 z-10" />
+        <div className={cn("absolute inset-0 bg-gradient-to-b z-10", OVERLAY_CLASSES[overlay])} />
         <HeroPhoto
           key={image}
           src={image}
@@ -51,7 +79,7 @@ export function CityHero({ image, imageAlt, imagePosition, label, badge, tagline
           </div>
 
           {/* The page's single h1: the descriptive, keyword-rich headline. */}
-          <h1 className="text-xl md:text-2xl font-bold text-primary uppercase tracking-[0.2em]">
+          <h1 className={cn("text-xl md:text-2xl font-bold text-primary uppercase tracking-[0.2em]", shadow)}>
             {label}
           </h1>
 
@@ -59,12 +87,12 @@ export function CityHero({ image, imageAlt, imagePosition, label, badge, tagline
           <div className="flex justify-center">
             <div className="flex items-center gap-3 px-6 py-3 bg-black/50 backdrop-blur-md rounded-full border border-primary/30">
               <MapPin className="w-5 h-5 text-primary" />
-              <span className="text-lg md:text-xl font-bold text-white uppercase tracking-widest">{badge}</span>
+              <span className={cn("text-lg md:text-xl font-bold text-white uppercase tracking-widest", shadow)}>{badge}</span>
             </div>
           </div>
 
           {/* Location Tagline */}
-          <p className="text-lg md:text-xl text-white/80 max-w-xl mx-auto">
+          <p className={cn("text-lg md:text-xl text-white/80 max-w-xl mx-auto", shadow)}>
             {tagline}
           </p>
 

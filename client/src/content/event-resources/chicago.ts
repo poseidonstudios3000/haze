@@ -5,11 +5,13 @@ import type { CityResourcesContent } from "../types";
 export const chicagoResources: CityResourcesContent = {
   path: "/event-resources/chicago",
   city: "chicago",
-  // Hero: a ceremony at Ada Street, the first venue on the list.
+  // Hero: DJ Miss Haze at the decks while the bride and guests dance. Chosen
+  // over the Ada Street ceremony photo, which had guests' heads large in the
+  // foreground.
   hero: {
     image: {
-      src: "/assets/Ada-Street-Chicago-Wedding-DJ-Miss-Haze-SLWShZZj-1600w.webp",
-      alt: "Ada Street Chicago Wedding",
+      src: "/assets/dj-miss-haze-wedding-dj-chicago-dallas-denver-tAZA5nrQ-1600w.webp",
+      alt: "Bride and guests dancing while DJ Miss Haze plays a wedding reception",
     },
     badge: "Chicago, IL",
   },
