@@ -3,9 +3,10 @@ import type { FAQContent } from "@/hooks/use-event-content";
 
 // /destination-dj copy. SEO title and description live in shared/seo.ts.
 //
-// EMPTY SLOTS for Yasmin: usDestinations, international, howItWorks and photos.
-// Each section stays hidden on the page until it has at least one item, so the
-// page can ship with any of them still empty.
+// EMPTY SLOTS for Yasmin: usDestinations, howItWorks and photos. Each section
+// stays hidden on the page until it has content (a list shows once it has an
+// intro line or at least one item), so the page can ship with any of them
+// still empty.
 
 export interface DestinationListSection {
   heading: string;
@@ -20,6 +21,8 @@ export interface DestinationContent {
   intro: string;
   /** Full-width photo behind the H1 (existing file in client/public/assets). */
   heroImage: Photo & { alt: string };
+  /** Location badge in the hero, shown in caps. */
+  heroBadge: string;
   /** Paragraph under the hero. */
   body: string;
   usDestinations: DestinationListSection;
@@ -53,6 +56,8 @@ export const destinationContent: DestinationContent = {
     position: "50% 30%",
     alt: "Guests on the dance floor at a corporate event in Kansas City with DJ Miss Haze",
   },
+  // Wording from the page's own description ("across the U.S. and abroad").
+  heroBadge: "Across the U.S. and abroad",
 
   body:
     "Getting married or hosting an event outside Illinois, Colorado or North Texas? DJ Miss Haze travels for weddings, corporate events and private celebrations. Same live mixing, same MC work, same planning process as at home. Share your date and location in the inquiry form to check availability.",
@@ -64,10 +69,11 @@ export const destinationContent: DestinationContent = {
     items: [],
   },
 
-  // EMPTY SLOT: international destinations. Add items to show the section.
+  // International: the countries from the homepage's Destination tile, word for word.
+  // Add items to list single destinations under this line.
   international: {
     heading: "International",
-    intro: "",
+    intro: "Canada, France, Germany, Greece, Italy, Netherlands, Spain, Switzerland and beyond",
     items: [],
   },
 

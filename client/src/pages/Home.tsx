@@ -8,6 +8,7 @@ import { GalleryPreview } from "@/components/GalleryPreview";
 import { FAQ } from "@/components/FAQ";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { CompactBookingForm } from "@/components/CompactBookingForm";
+import { HeroPhoto } from "@/components/HeroPhoto";
 import { EventSignatureSection } from "@/components/EventSignatureSection";
 import { EquipmentIncluded } from "@/components/EquipmentIncluded";
 import { ClientLogos } from "@/components/ClientLogos";
@@ -27,20 +28,20 @@ import { InvestmentSection } from "@/components/InvestmentSection";
 import { LocationContact } from "@/components/LocationContact";
 import { useSiteImages } from "@/hooks/use-site-images";
 import { PlanningLinks } from "@/components/PageSections";
+import { AboutSection, AlsoServing, MantraSection, StarTicker } from "@/components/EventSections";
 import { getPlanningLinks } from "@/content/planning-links";
 import {
   getSeoPage,
   getCityHubPath,
   getCityPagesForLayout,
-  getSeoPageLabel,
   getLocationForCity,
   normalizePath,
 } from "@shared/seo";
 
 const heroImages: Record<string, string> = {
-  corporate_event: "/assets/corporate-events-wide-B-d8CPwl.webp",
+  corporate_event: "/assets/corporate-events-wide-B-d8CPwl-3168w.webp",
   wedding: "/assets/dj-miss-haze-premium-event-dj-hero-2026.webp",
-  private_event: "/assets/private-events-wide-DpNMy9wX.webp",
+  private_event: "/assets/private-events-wide-DpNMy9wX-3168w.webp",
   pr_show: "/assets/dj-miss-haze-other-events-hero-2026.webp",
 };
 
@@ -116,7 +117,7 @@ export default function Home({ city }: { city?: string }) {
           backgroundColor: heroBackgroundColors[layout] || "rgb(141,144,125)",
         }}
       >
-        <img
+        <HeroPhoto
           key={layout}
           src={heroImages[layout]}
           alt={heroAltText[layout] || "DJ Miss Haze Event DJ and MC"}
@@ -180,35 +181,7 @@ export default function Home({ city }: { city?: string }) {
       </section>
 
       {/* 2. Ticker Component */}
-      {(() => {
-        const tickerItems = eventContent.ticker.items;
-        const tickerContent = tickerItems.map((item, j) => (
-          <span key={j} className="shrink-0 flex items-center">
-            <span className="flex mx-4">
-              {[...Array(5)].map((_, i) => (
-                <span key={i} className="text-star-gradient">★</span>
-              ))}
-            </span>
-            {item}
-          </span>
-        ));
-        return (
-          <div className="w-full bg-primary py-3 overflow-hidden whitespace-nowrap relative z-30 shadow-lg shadow-primary/20">
-            <div className="flex">
-              <div className="flex shrink-0 animate-marquee">
-                <div className="flex items-center text-black font-black font-display text-lg uppercase shrink-0">
-                  {tickerContent}
-                </div>
-              </div>
-              <div className="flex shrink-0 animate-marquee" aria-hidden="true">
-                <div className="flex items-center text-black font-black font-display text-lg uppercase shrink-0">
-                  {tickerContent}
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      })()}
+      <StarTicker items={eventContent.ticker.items} />
 
       {/* 3. Event Signature Section — suppressed on city pages, where the more
            specific city intro replaces this generic question. */}
@@ -277,34 +250,7 @@ export default function Home({ city }: { city?: string }) {
       )}
 
       {/* 6. Mantra Section */}
-      <section id="mantra" className="container mx-auto px-4 py-16 md:py-24 border-y border-white/5 bg-white/2">
-        <div className="max-w-5xl mx-auto space-y-12">
-          <div>
-            <h2 className="text-2xl md:text-4xl font-black font-display mb-4 uppercase">{eventContent.mantra.title}</h2>
-            <div className="h-1 w-24 bg-primary rounded-full" />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
-            <div className="md:col-span-1">
-              <p className="text-3xl md:text-5xl font-black italic leading-tight text-primary uppercase tracking-tighter">
-                {eventContent.mantra.quote}
-              </p>
-            </div>
-            <div className="md:col-span-2 space-y-8">
-              <p className="text-xl md:text-2xl font-bold text-white leading-relaxed">
-                {eventContent.mantra.subtitle}
-              </p>
-              <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
-                <p>
-                  {eventContent.mantra.paragraph1}
-                </p>
-                <p>
-                  {eventContent.mantra.paragraph2}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <MantraSection mantra={eventContent.mantra} />
 
       {/* 7. Gallery */}
       <section id="gallery" className="container mx-auto px-4 py-8 md:py-16">
@@ -498,70 +444,12 @@ export default function Home({ city }: { city?: string }) {
       </section>
 
       {/* 10. About Section */}
-      <section id="about" className="container mx-auto px-4 py-16 md:py-24 border-t border-white/5">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-          <div className="space-y-6">
-            <div>
-              <h2 className="text-2xl md:text-4xl font-black font-display mb-2 uppercase">{eventContent.about.title}</h2>
-              <div className="h-1 w-24 bg-primary rounded-full" />
-            </div>
-            <div className="space-y-4 text-lg text-muted-foreground leading-relaxed">
-              <p>
-                {eventContent.about.paragraph1}
-              </p>
-              <p>
-                {eventContent.about.paragraph2}
-              </p>
-              <p>
-                {eventContent.about.paragraph3}
-              </p>
-              <p className="font-bold text-white uppercase tracking-widest text-sm">
-                {eventContent.about.footer}
-              </p>
-            </div>
-          </div>
-          <div className="relative aspect-square rounded-2xl overflow-hidden border border-white/10 grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl">
-            <img 
-              src={aboutImage || heroImages.corporate_event} 
-              alt="DJ Miss Haze biography" 
-              className="w-full h-full object-cover"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-          </div>
-        </div>
-      </section>
+      <AboutSection about={eventContent.about} image={aboutImage || heroImages.corporate_event} />
 
       {/* 10.5 Also Serving - city variants of this service page */}
-      {(() => {
-        const cityPages = getCityPagesForLayout(layout).filter(
-          (page) => page.path !== normalizePath(currentPath),
-        );
-        if (cityPages.length === 0) return null;
-
-        return (
-          <section className="container mx-auto px-4 py-8 md:py-12">
-            <div className="max-w-3xl mx-auto text-center space-y-5">
-              <h2 className="text-xs font-black font-display uppercase tracking-widest text-primary">
-                Also Serving
-              </h2>
-              <div className="flex flex-wrap justify-center gap-3">
-                {cityPages.map((page) => (
-                  <Link
-                    key={page.path}
-                    href={page.path}
-                    className="px-4 py-2 rounded-full border border-white/10 bg-white/5 text-sm font-bold text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors"
-                    data-testid={`link-also-serving-${page.path.slice(1)}`}
-                  >
-                    {getSeoPageLabel(page)}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
-        );
-      })()}
+      <AlsoServing
+        pages={getCityPagesForLayout(layout).filter((page) => page.path !== normalizePath(currentPath))}
+      />
 
       {/* 10.6 Planning links: city pages point to that city's venues and
            vendors, event type pages to the resources overview; both to rentals. */}

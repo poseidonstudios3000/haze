@@ -25,9 +25,9 @@ import {
   EVENT_TYPES, DEFAULT_EVENT_CONTENT, SECTION_KEYS,
 } from "@/hooks/use-event-content";
 
-const defaultCorporateHero = "/assets/corporate-events-wide-B-d8CPwl.webp";
+const defaultCorporateHero = "/assets/corporate-events-wide-B-d8CPwl-3168w.webp";
 const defaultWeddingHero = "/assets/wedding-events-wide-BMvVK0wp.webp";
-const defaultPrivateHero = "/assets/private-events-wide-DpNMy9wX.webp";
+const defaultPrivateHero = "/assets/private-events-wide-DpNMy9wX-3168w.webp";
 const defaultOtherHero = "/assets/other-events-wide-XFYqz8LH.webp";
 
 type TabKey = "corporate" | "private" | "wedding" | "other" | "seo";

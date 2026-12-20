@@ -4,6 +4,15 @@ import type { CityResourcesContent } from "../types";
 // shared/seo.ts. Items with a `url` are linked; the rest show as plain text.
 export const denverResources: CityResourcesContent = {
   path: "/event-resources/denver",
+  city: "denver",
+  // Hero: a wedding at Estes Park Resort, one of the venues on the list.
+  hero: {
+    image: {
+      src: "/assets/Estes-Park-Resort-Wedding-DJ-Miss-Haze-BCy6iA_P-1600w.webp",
+      alt: "Estes Park Resort Wedding",
+    },
+    badge: "Denver, CO",
+  },
   heading: "Denver Event Resources",
   intro: "Venues, planners, photographers and other vendors DJ Miss Haze works with in Denver, the mountains and across Colorado.",
   introNote:
@@ -176,4 +185,12 @@ export const denverResources: CityResourcesContent = {
     { label: "Denver Wedding DJ & MC", href: "/denver-wedding-dj" },
     { label: "Denver Corporate Event DJ & MC", href: "/denver-corporate-event-dj" },
   ],
+  // CTA band between the venues and the vendors; the button scrolls up to the hero form.
+  planningCta: { heading: "Planning an event in", highlight: "Denver?" },
+  // Closing CTA band, same wording as the city pages' closing CTA.
+  inquiry: {
+    heading: "Ready to",
+    highlight: "Party?",
+    text: "Secure your date now for 2026 - 2028",
+  },
 };

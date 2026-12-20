@@ -1,33 +1,76 @@
-import { MapPin } from "lucide-react";
+import { MapPin, Speaker } from "lucide-react";
+import { CITY_HUB_PAGES } from "@shared/seo";
 import { Navbar } from "@/components/Navbar";
 import { FooterCTA } from "@/components/FooterCTA";
-import { LinkCardTile, PageHeader } from "@/components/PageSections";
+import { CityHero } from "@/components/CityHero";
+import { AlsoServing, StarTicker } from "@/components/EventSections";
+import { CtaBand } from "@/components/PageSections";
+import { EditorialFeature } from "@/components/HomeShowcase";
+import { GoogleReviews } from "@/components/GoogleReviews";
+import { GalleryPreview } from "@/components/GalleryPreview";
+import { useTheme } from "@/context/ThemeContext";
+import { useEventContent, layoutToEventType } from "@/hooks/use-event-content";
 import { usePageTitle } from "@/hooks/use-page-title";
 import { eventResourcesContent as content } from "@/content/event-resources";
+import { homeContent } from "@/content/home";
+
+// /event-resources. The three cities are the homepage's image blocks (photo on
+// one side, heading and button on the other), alternating sides.
 
 export default function EventResources() {
   usePageTitle("/event-resources");
+  const { layout } = useTheme();
+  const { content: eventContent } = useEventContent(layoutToEventType(layout));
+  // The wedding reviews name venues on these lists (LUXBAR, NYLO Plano, Estes
+  // Park Resort, Deer Creek Mountain Camp), so they show whatever the event type.
+  const { content: weddingContent } = useEventContent("wedding");
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden pt-14">
       <Navbar />
 
-      <PageHeader heading={content.heading} intro={content.intro} />
+      <CityHero
+        image={content.hero.image.src}
+        imageAlt={content.hero.image.alt}
+        imagePosition={content.hero.image.position}
+        label={content.heading}
+        badge={content.hero.badge}
+        tagline={content.intro}
+      />
 
-      <section className="container mx-auto px-4 pt-4 pb-16 md:pb-24">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-          {content.cards.map((card) => (
-            <LinkCardTile
+      <StarTicker items={eventContent.ticker.items} />
+
+      <div className="container mx-auto px-4 py-16 md:py-24">
+        <div className="mx-auto max-w-6xl space-y-6 md:space-y-8">
+          {content.cards.map((card, index) => (
+            <EditorialFeature
               key={card.href}
-              card={card}
+              copy={{ heading: card.title, text: card.text, cta: content.cardCta, href: card.href, image: card.image }}
               icon={MapPin}
-              cta={content.cardCta}
-              headingLevel="h2"
+              imageSide={index % 2 === 0 ? "left" : "right"}
               testId={`link-resources-${card.href.split("/").pop()}`}
             />
           ))}
         </div>
+      </div>
+
+      <section id="reviews" className="container mx-auto px-4 py-8 md:py-16">
+        <GoogleReviews content={weddingContent.reviews} />
       </section>
+
+      <section id="gallery" className="container mx-auto px-4 py-8 md:py-16">
+        <GalleryPreview />
+      </section>
+
+      <div className="container mx-auto px-4 py-8 md:py-16">
+        <div className="mx-auto max-w-6xl">
+          <EditorialFeature copy={homeContent.rentals} icon={Speaker} imageSide="left" testId="link-resources-rentals" />
+        </div>
+      </div>
+
+      <AlsoServing pages={CITY_HUB_PAGES} />
+
+      <CtaBand copy={content.inquiry} />
 
       <FooterCTA />
 

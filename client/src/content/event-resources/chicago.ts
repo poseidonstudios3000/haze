@@ -4,6 +4,15 @@ import type { CityResourcesContent } from "../types";
 // shared/seo.ts. Items with a `url` are linked; the rest show as plain text.
 export const chicagoResources: CityResourcesContent = {
   path: "/event-resources/chicago",
+  city: "chicago",
+  // Hero: a ceremony at Ada Street, the first venue on the list.
+  hero: {
+    image: {
+      src: "/assets/Ada-Street-Chicago-Wedding-DJ-Miss-Haze-SLWShZZj-1600w.webp",
+      alt: "Ada Street Chicago Wedding",
+    },
+    badge: "Chicago, IL",
+  },
   heading: "Chicago Event Resources",
   intro: "Venues, planners, photographers and other vendors DJ Miss Haze works with in Chicago and across Illinois.",
   introNote:
@@ -126,4 +135,12 @@ export const chicagoResources: CityResourcesContent = {
     { label: "Chicago Wedding DJ & MC", href: "/chicago-wedding-dj" },
     { label: "Chicago Corporate Event DJ & MC", href: "/chicago-corporate-event-dj" },
   ],
+  // CTA band between the venues and the vendors; the button scrolls up to the hero form.
+  planningCta: { heading: "Planning an event in", highlight: "Chicago?" },
+  // Closing CTA band, same wording as the city pages' closing CTA.
+  inquiry: {
+    heading: "Ready to",
+    highlight: "Party?",
+    text: "Secure your date now for 2026 - 2028",
+  },
 };

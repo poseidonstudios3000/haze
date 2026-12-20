@@ -1,4 +1,4 @@
-import type { ImageSlot, InquiryCopy } from "./types";
+import type { HeroCopy, ImageSlot, InquiryCopy } from "./types";
 
 // /event-rentals copy. SEO title and description live in shared/seo.ts.
 //
@@ -20,6 +20,7 @@ export interface RentalItem {
 export interface EventRentalsContent {
   heading: string;
   intro: string;
+  hero: HeroCopy;
   /** Second line under the intro, same style. */
   introNote: string;
   items: RentalItem[];
@@ -31,6 +32,14 @@ export const eventRentalsContent: EventRentalsContent = {
   intro:
     "Sound systems, microphones, audio guestbooks, photo booths and CO2 cannons for events in Chicago, Dallas-Fort Worth and Denver.",
   introNote: "Book them together with DJ services at a discount, or as standalone event rentals.",
+  // Hero: the DJ setup photo the homepage's Event Rentals block uses.
+  hero: {
+    image: {
+      src: "/assets/DJ-Miss-Haze-Wedding-DJ-Setup.webp",
+      alt: "Wedding DJ Setup",
+    },
+    badge: "Chicago, IL | Dallas, TX | Denver, CO",
+  },
   items: [
     {
       id: "sound-systems",

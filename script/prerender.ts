@@ -37,6 +37,12 @@ const distPublicDir = path.join(rootDir, "dist", "public");
 // surrounding head/scripts exactly as generate-seo-pages.ts wrote them.
 const EMPTY_ROOT = '<div id="root"></div>';
 
+// 1x1 transparent GIF served for every image request during the snapshot.
+const TRANSPARENT_GIF = Buffer.from(
+  "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "base64",
+);
+
 function log(message: string) {
   console.log(`[prerender] ${message}`);
 }
@@ -200,9 +206,13 @@ async function main() {
     const page = await browser.newPage();
 
     // We only snapshot #root markup, never pixels, so image/media/font bytes are
-    // dead weight — blocking them cuts the render time and, more importantly,
+    // dead weight — skipping them cuts the render time and, more importantly,
     // avoids a slow build hanging on an external asset that's unreachable from
-    // the build network. The DOM structure we capture is unaffected.
+    // the build network. Media and fonts are blocked. Images are answered with
+    // a 1x1 transparent GIF instead of being blocked: a blocked image fires its
+    // error handler, and the hero photo hides itself on error, so the snapshot
+    // would ship a hidden hero. With the GIF every image loads, and the markup
+    // we capture is the markup a visitor's browser gets.
     //
     // We also block Google Analytics (gtag.js and its collect beacons). The GA4
     // snippet lives in <head> and would otherwise execute during prerender,
@@ -218,7 +228,10 @@ async function main() {
     await page.route("**/*", (route) => {
       const request = route.request();
       const type = request.resourceType();
-      if (type === "image" || type === "media" || type === "font") {
+      if (type === "image") {
+        return route.fulfill({ status: 200, contentType: "image/gif", body: TRANSPARENT_GIF });
+      }
+      if (type === "media" || type === "font") {
         return route.abort();
       }
       const host = new URL(request.url()).hostname;

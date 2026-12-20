@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import { Footer } from "@/components/Footer";
 import { getSeoPage } from "@shared/seo";
 import { useContactLinkTracking } from "@/lib/analytics";
+import { markFirstRenderDone } from "@/lib/first-render";
 import Home from "@/pages/Home";
 import Landing from "@/pages/Landing";
 import LocationPage from "@/pages/LocationPage";
@@ -91,6 +92,11 @@ function SiteFooter() {
 }
 
 function App() {
+  // Runs after the whole first render has mounted; see lib/first-render.ts.
+  useEffect(() => {
+    markFirstRenderDone();
+  }, []);
+
   return (
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>

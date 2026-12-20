@@ -5,6 +5,15 @@ import type { CityResourcesContent } from "../types";
 // show as plain text.
 export const dallasFortWorthResources: CityResourcesContent = {
   path: "/event-resources/dallas-fort-worth",
+  city: "dallas",
+  // Hero: the /dallas-dj hero photo.
+  hero: {
+    image: {
+      src: "/assets/wedding-events-wide-BMvVK0wp.webp",
+      alt: "DJ Miss Haze Dallas DJ",
+    },
+    badge: "Dallas-Fort Worth, TX",
+  },
   heading: "Dallas-Fort Worth Event Resources",
   intro: "Venues, photographers and other vendors DJ Miss Haze works with in Dallas, Fort Worth and across North Texas.",
   introNote:
@@ -86,4 +95,12 @@ export const dallasFortWorthResources: CityResourcesContent = {
     { label: "Dallas Wedding DJ & MC", href: "/dallas-wedding-dj" },
     { label: "Dallas Corporate Event DJ & MC", href: "/dallas-corporate-event-dj" },
   ],
+  // CTA band between the venues and the vendors; the button scrolls up to the hero form.
+  planningCta: { heading: "Planning an event in", highlight: "Dallas-Fort Worth?" },
+  // Closing CTA band, same wording as the city pages' closing CTA.
+  inquiry: {
+    heading: "Ready to",
+    highlight: "Party?",
+    text: "Secure your date now for 2026 - 2028",
+  },
 };

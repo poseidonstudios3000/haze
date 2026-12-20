@@ -42,6 +42,18 @@ export interface InquiryCopy {
   text: string;
 }
 
+/**
+ * Hero of a content page: the city hub hero (DJ MISS HAZE lettering, copper
+ * label, location badge, tagline, booking form). The label and tagline are the
+ * page's own heading and intro; this adds the photo and the badge.
+ */
+export interface HeroCopy {
+  /** Photo in client/public/assets. `position` is the CSS object-position, e.g. "50% 30%". */
+  image: { src: string; alt: string; position?: string };
+  /** Location badge, shown in caps, e.g. "Chicago, IL". */
+  badge: string;
+}
+
 /** An optional image. Leave `image` undefined until a photo is ready. */
 export interface ImageSlot {
   src: string;
@@ -66,6 +78,9 @@ export interface ResourceGroup {
 export interface CityResourcesContent {
   /** Route of this page. SEO title, description and breadcrumbs live in shared/seo.ts. */
   path: string;
+  /** City slug: presets the booking form and picks the city's reviews and contact card. */
+  city: "chicago" | "dallas" | "denver";
+  hero: HeroCopy;
   heading: string;
   intro: string;
   /** Second intro paragraph under `intro`, in the same style. */
@@ -80,4 +95,8 @@ export interface CityResourcesContent {
   djPageLink: { label: string; href: string };
   /** This city's wedding and corporate DJ pages, shown after djPageLink in the same style. */
   serviceLinks: { label: string; href: string }[];
+  /** CTA band between the venues and the vendors, e.g. "Planning an event in" + "Chicago?". */
+  planningCta: { heading: string; highlight: string };
+  /** Closing CTA band, same wording as the city pages' closing CTA. */
+  inquiry: InquiryCopy;
 }

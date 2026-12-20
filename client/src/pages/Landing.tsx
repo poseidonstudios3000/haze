@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Navbar } from "@/components/Navbar";
 import { FooterCTA } from "@/components/FooterCTA";
 import { CompactBookingForm } from "@/components/CompactBookingForm";
+import { HeroPhoto } from "@/components/HeroPhoto";
 import { ClientLogos } from "@/components/ClientLogos";
 import { EditorialFeature, LocationBento } from "@/components/HomeShowcase";
 import { getSeoPage } from "@shared/seo";
@@ -179,7 +180,7 @@ export default function Landing() {
         className="relative overflow-hidden"
         style={{ height: "calc(100dvh - 56px)", backgroundColor: "rgb(140,143,124)" }}
       >
-        <img
+        <HeroPhoto
           src={HERO_IMAGE}
           alt={hero.imageAlt}
           className="absolute z-[2] inset-0 w-full h-full object-cover object-top pointer-events-none select-none"
