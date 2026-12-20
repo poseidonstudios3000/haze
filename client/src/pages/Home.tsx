@@ -8,6 +8,7 @@ import { GalleryPreview } from "@/components/GalleryPreview";
 import { FAQ } from "@/components/FAQ";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { CompactBookingForm } from "@/components/CompactBookingForm";
+import { HeroPhoto } from "@/components/HeroPhoto";
 import { EventSignatureSection } from "@/components/EventSignatureSection";
 import { EquipmentIncluded } from "@/components/EquipmentIncluded";
 import { ClientLogos } from "@/components/ClientLogos";
@@ -116,7 +117,7 @@ export default function Home({ city }: { city?: string }) {
           backgroundColor: heroBackgroundColors[layout] || "rgb(141,144,125)",
         }}
       >
-        <img
+        <HeroPhoto
           key={layout}
           src={heroImages[layout]}
           alt={heroAltText[layout] || "DJ Miss Haze Event DJ and MC"}

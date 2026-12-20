@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 import { CompactBookingForm } from "@/components/CompactBookingForm";
+import { HeroPhoto } from "@/components/HeroPhoto";
 
 // The city hub hero (/chicago-dj, /dallas-dj, /denver-dj), shared with the
 // resource, destination and rentals pages: full-screen photo under a dark
@@ -31,15 +31,13 @@ export function CityHero({ image, imageAlt, imagePosition, label, badge, tagline
     <section className="min-h-screen py-12 relative flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80 z-10" />
-        <motion.img
+        <HeroPhoto
           key={image}
           src={image}
           alt={imageAlt}
           className="w-full h-full object-cover"
           style={imagePosition ? { objectPosition: imagePosition } : undefined}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
+          fadeIn
         />
       </div>
 
