@@ -1,6 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
 import { MapPin, ArrowRight } from "lucide-react";
 import { getServicePagesForCity, getSeoPageLabel, getLocationForCity } from "@shared/seo";
 import { useCityContent } from "@/hooks/use-event-content";
@@ -13,9 +12,9 @@ import { VibeReel } from "@/components/VibeReel";
 import { GalleryPreview } from "@/components/GalleryPreview";
 import { FAQ } from "@/components/FAQ";
 import { GoogleReviews } from "@/components/GoogleReviews";
-import { CompactBookingForm } from "@/components/CompactBookingForm";
+import { CityHero } from "@/components/CityHero";
 import { EventSignatureSection } from "@/components/EventSignatureSection";
-import { PlanningLinks } from "@/components/PageSections";
+import { CtaBand, PlanningLinks } from "@/components/PageSections";
 import { getPlanningLinks } from "@/content/planning-links";
 
 const cityImages: Record<string, string> = {
@@ -23,6 +22,9 @@ const cityImages: Record<string, string> = {
   dallas: "/assets/wedding-events-wide-BMvVK0wp.webp",
   denver: "/assets/private-events-wide-DpNMy9wX.webp",
 };
+
+// Closing CTA band, same wording on all three hubs.
+const closingCta = { heading: "READY TO", highlight: "PARTY?", text: "Secure your date now for 2026 - 2028" };
 
 const res1 = "/assets/Brand-Event-DJ-Setup-Chicago-C4CUamlB.webp";
 const res2 = "/assets/Corporate-Event-DJ-Miss-Haze-D2xGj5cD.webp";
@@ -69,7 +71,6 @@ interface LocationPageProps {
 }
 
 export default function LocationPage({ location }: LocationPageProps) {
-  const targetRef = useRef<HTMLDivElement>(null);
   const heroImage = cityImages[location];
   const locationData = locations[location];
   // Hub content for this city (defaults + any DB overrides). Empty for cities
@@ -85,54 +86,14 @@ export default function LocationPage({ location }: LocationPageProps) {
       <Navbar />
 
       {/* 1. Hero Section - Location Specific */}
-      <section ref={targetRef} className="h-screen relative flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80 z-10" />
-          <motion.img 
-            key={location}
-            src={heroImage} 
-            alt={`DJ Miss Haze ${locationData.city} DJ`}
-            className="w-full h-full object-cover"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-          />
-        </div>
-
-        <div className="container relative z-20 px-4 text-center flex flex-col items-center justify-center h-full">
-          <div className="space-y-4 md:space-y-6">
-            {/* Brand lettering — decorative, not the document heading. */}
-            <div className="flex flex-col items-center w-full max-w-[98vw]">
-              <div className="text-[13vw] md:text-[11vw] leading-none font-black font-display tracking-tighter text-white w-full flex justify-between uppercase">
-                <span>D</span><span>J</span><span className="ml-[0.1em]">M</span><span>I</span><span>S</span><span>S</span><span className="ml-[0.1em]">H</span><span>A</span><span>Z</span><span>E</span>
-              </div>
-            </div>
-
-            {/* The page's single h1: the descriptive, keyword-rich headline. */}
-            <h1 className="text-xl md:text-2xl font-bold text-primary uppercase tracking-[0.2em]">
-              {locationData.city ? `${locationData.city} DJ & MC` : "Event DJ & MC"}
-            </h1>
-
-            {/* Location Badge */}
-            <div className="flex justify-center">
-              <div className="flex items-center gap-3 px-6 py-3 bg-black/50 backdrop-blur-md rounded-full border border-primary/30">
-                <MapPin className="w-5 h-5 text-primary" />
-                <span className="text-lg md:text-xl font-bold text-white uppercase tracking-widest">{cityHub.hero?.badge ?? `${locationData.city}, ${locationData.state}`}</span>
-              </div>
-            </div>
-
-            {/* Location Tagline */}
-            <p className="text-lg md:text-xl text-white/80 max-w-xl mx-auto">
-              {cityHub.hero?.subline ?? locationData.tagline}
-            </p>
-
-            {/* Compact Booking Form */}
-            <div className="pt-6">
-              <CompactBookingForm defaultLocation={location} />
-            </div>
-          </div>
-        </div>
-      </section>
+      <CityHero
+        image={heroImage}
+        imageAlt={`DJ Miss Haze ${locationData.city} DJ`}
+        label={locationData.city ? `${locationData.city} DJ & MC` : "Event DJ & MC"}
+        badge={cityHub.hero?.badge ?? `${locationData.city}, ${locationData.state}`}
+        tagline={cityHub.hero?.subline ?? locationData.tagline}
+        defaultLocation={location}
+      />
 
       {/* 2. Ticker Component */}
       <div className="w-full bg-primary py-3 overflow-hidden whitespace-nowrap -rotate-1 relative z-30 shadow-lg shadow-primary/20">
@@ -348,26 +309,7 @@ export default function LocationPage({ location }: LocationPageProps) {
       <PlanningLinks copy={getPlanningLinks(location)} />
 
       {/* 10. Final CTA Section */}
-      <section className="container mx-auto px-4 py-16 md:py-24 text-center">
-        <div className="max-w-3xl mx-auto space-y-8 bg-zinc-900/50 p-12 rounded-3xl border border-white/5 backdrop-blur-sm">
-          <h2 className="text-4xl md:text-6xl font-black font-display uppercase tracking-tighter">
-            READY TO <span className="text-primary italic">PARTY?</span>
-          </h2>
-          <p className="text-xl text-muted-foreground uppercase tracking-widest font-bold">
-            Secure your date now for 2026 - 2028
-          </p>
-          <div className="pt-4">
-            <a 
-              href="#" 
-              onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className="inline-block px-12 py-4 bg-primary text-black font-black font-display tracking-tighter text-xl rounded-full hover:scale-105 transition-all shadow-xl shadow-primary/20 beam-effect uppercase"
-              data-testid="link-inquire-now-cta"
-            >
-              Inquire Now
-            </a>
-          </div>
-        </div>
-      </section>
+      <CtaBand copy={closingCta} />
 
       <FooterCTA />
     </div>

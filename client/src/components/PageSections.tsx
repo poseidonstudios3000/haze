@@ -199,6 +199,44 @@ export function InquirySection({ copy }: { copy: InquiryCopy }) {
 }
 
 /**
+ * CTA band from the city hubs: big heading with the accent-colored last part,
+ * an optional line, and an Inquire Now button that scrolls back up to the
+ * booking form in the hero.
+ */
+export function CtaBand({
+  copy,
+  testId = "link-inquire-now-cta",
+}: {
+  copy: { heading: string; highlight: string; text?: string };
+  testId?: string;
+}) {
+  return (
+    <section className="container mx-auto px-4 py-16 md:py-24 text-center">
+      <div className="max-w-3xl mx-auto space-y-8 bg-zinc-900/50 p-12 rounded-3xl border border-white/5 backdrop-blur-sm">
+        <h2 className="text-4xl md:text-6xl font-black font-display uppercase tracking-tighter">
+          {copy.heading} <span className="text-primary italic">{copy.highlight}</span>
+        </h2>
+        {copy.text && (
+          <p className="text-xl text-muted-foreground uppercase tracking-widest font-bold">
+            {copy.text}
+          </p>
+        )}
+        <div className="pt-4">
+          <a
+            href="#"
+            onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            className="inline-block px-12 py-4 bg-primary text-black font-black font-display tracking-tighter text-xl rounded-full hover:scale-105 transition-all shadow-xl shadow-primary/20 beam-effect uppercase"
+            data-testid={testId}
+          >
+            Inquire Now
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
  * Small "Planning your event?" block near the end of the city and event type
  * pages: the "Also Serving" heading style with the bordered arrow cards used
  * for "DJ Services in <City>". Plain links (real <a href>), so they are in the
