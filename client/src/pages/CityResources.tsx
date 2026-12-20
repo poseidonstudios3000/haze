@@ -135,6 +135,8 @@ export default function CityResources({ content }: { content: CityResourcesConte
         badge={content.hero.badge}
         tagline={content.intro}
         defaultLocation={content.city}
+        overlay="dark"
+        textShadow
       />
 
       <StarTicker items={eventContent.ticker.items} />

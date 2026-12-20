@@ -5,11 +5,13 @@ import type { CityResourcesContent } from "../types";
 export const chicagoResources: CityResourcesContent = {
   path: "/event-resources/chicago",
   city: "chicago",
-  // Hero: a ceremony at Ada Street, the first venue on the list.
+  // Hero: the dance floor at a University of Chicago event, photo by Eva Ho
+  // Photography.
   hero: {
     image: {
-      src: "/assets/Ada-Street-Chicago-Wedding-DJ-Miss-Haze-SLWShZZj-1600w.webp",
-      alt: "Ada Street Chicago Wedding",
+      src: "/assets/Corporate-Event-DJ-University-of-Chicago-DJ-Miss-Haze-Eva-Ho-Photography-CyrZgdyU.webp",
+      alt: "Guests dancing at a University of Chicago event with DJ Miss Haze",
+      position: "100% 100%",
     },
     badge: "Chicago, IL",
   },

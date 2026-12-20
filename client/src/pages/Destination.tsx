@@ -74,6 +74,8 @@ export default function Destination() {
         label={content.heading}
         badge={content.heroBadge}
         tagline={content.intro}
+        overlay="dark"
+        textShadow
       />
 
       <StarTicker items={eventContent.ticker.items} />

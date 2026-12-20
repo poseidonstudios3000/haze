@@ -36,6 +36,8 @@ export default function EventResources() {
         label={content.heading}
         badge={content.hero.badge}
         tagline={content.intro}
+        overlay="dark"
+        textShadow
       />
 
       <StarTicker items={eventContent.ticker.items} />
