@@ -1,12 +1,27 @@
-import { Camera, CloudFog, Mic, Package, Phone, Rotate3d, Sparkles, Speaker } from "lucide-react";
+import { BookOpen, Camera, CloudFog, Mic, Package, Phone, Rotate3d, Sparkles, Speaker } from "lucide-react";
+import { CITY_HUB_PAGES } from "@shared/seo";
 import { Navbar } from "@/components/Navbar";
 import { FooterCTA } from "@/components/FooterCTA";
-import { InquirySection, PageHeader } from "@/components/PageSections";
+import { CityHero } from "@/components/CityHero";
+import { AlsoServing, StarTicker } from "@/components/EventSections";
+import { CtaBand } from "@/components/PageSections";
+import { EditorialFeature } from "@/components/HomeShowcase";
+import { EquipmentIncluded } from "@/components/EquipmentIncluded";
+import { VibeReel } from "@/components/VibeReel";
+import { GoogleReviews } from "@/components/GoogleReviews";
+import { GalleryPreview } from "@/components/GalleryPreview";
+import { useTheme } from "@/context/ThemeContext";
+import { useEventContent, layoutToEventType } from "@/hooks/use-event-content";
 import { usePageTitle } from "@/hooks/use-page-title";
+import { useReveal } from "@/hooks/use-reveal";
 import { eventRentalsContent as content, type RentalItem } from "@/content/event-rentals";
+import { homeContent } from "@/content/home";
 import { cn } from "@/lib/utils";
 
-// /event-rentals. Each item has an optional photo (client/src/content/event-rentals.ts).
+// /event-rentals: the hub hero with the booking form, the rental cards, then
+// the sections the event pages use (Production Included, reel, reviews,
+// gallery), the homepage's Event Resources block and the closing CTA band.
+// Each item has an optional photo (client/src/content/event-rentals.ts).
 // Without one the card is compact: icon, title and text, no empty image area.
 // With one it shows the photo on top. Cards sit in a centered flex-wrap row,
 // so a short last row is centered instead of hanging on the left.
@@ -38,7 +53,7 @@ function RentalCard({ item }: { item: RentalItem }) {
 
   if (item.image) {
     return (
-      <article id={item.id} className={cn(CARD_BASE, CARD_WIDTH, "overflow-hidden")} data-testid={`card-rental-${item.id}`}>
+      <article id={item.id} data-reveal className={cn(CARD_BASE, CARD_WIDTH, "overflow-hidden")} data-testid={`card-rental-${item.id}`}>
         <div className="relative aspect-[4/3] overflow-hidden border-b border-white/10 bg-zinc-900/60">
           <img
             src={item.image.src}
@@ -60,6 +75,7 @@ function RentalCard({ item }: { item: RentalItem }) {
   return (
     <article
       id={item.id}
+      data-reveal
       className={cn(CARD_BASE, CARD_WIDTH, "gap-3 p-6 sm:gap-2")}
       data-testid={`card-rental-${item.id}`}
     >
@@ -76,14 +92,33 @@ function RentalCard({ item }: { item: RentalItem }) {
 
 export default function EventRentals() {
   usePageTitle("/event-rentals");
+  const { layout } = useTheme();
+  const { content: eventContent } = useEventContent(layoutToEventType(layout));
+  const cardsRef = useReveal<HTMLElement>();
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden pt-14">
       <Navbar />
 
-      <PageHeader heading={content.heading} intro={content.intro} introNote={content.introNote} />
+      <CityHero
+        image={content.hero.image.src}
+        imageAlt={content.hero.image.alt}
+        imagePosition={content.hero.image.position}
+        label={content.heading}
+        badge={content.hero.badge}
+        tagline={content.intro}
+      />
 
-      <section className="container mx-auto px-4 pt-4 pb-4 md:pb-8">
+      <StarTicker items={eventContent.ticker.items} />
+
+      {/* Intro note (same paragraph style as the city intros), then the cards. */}
+      <section className="container mx-auto px-4 pt-10 md:pt-16 pb-4">
+        <div className="max-w-3xl mx-auto">
+          <p className="text-lg text-muted-foreground leading-relaxed">{content.introNote}</p>
+        </div>
+      </section>
+
+      <section ref={cardsRef} className="container mx-auto px-4 pt-6 pb-10 md:pb-16">
         <div className="max-w-6xl xl:max-w-7xl mx-auto flex flex-wrap justify-center gap-4 md:gap-6">
           {content.items.map((item) => (
             <RentalCard key={item.id} item={item} />
@@ -91,7 +126,29 @@ export default function EventRentals() {
         </div>
       </section>
 
-      <InquirySection copy={content.inquiry} />
+      <EquipmentIncluded />
+
+      <section className="container mx-auto px-4 py-8 md:py-16">
+        <VibeReel />
+      </section>
+
+      <section id="reviews" className="container mx-auto px-4 py-8 md:py-16">
+        <GoogleReviews />
+      </section>
+
+      <section id="gallery" className="container mx-auto px-4 py-8 md:py-16">
+        <GalleryPreview />
+      </section>
+
+      <div className="container mx-auto px-4 py-8 md:py-16">
+        <div className="mx-auto max-w-6xl">
+          <EditorialFeature copy={homeContent.resources} icon={BookOpen} imageSide="right" testId="link-rentals-resources" />
+        </div>
+      </div>
+
+      <AlsoServing pages={CITY_HUB_PAGES} />
+
+      <CtaBand copy={content.inquiry} />
 
       <FooterCTA />
 
