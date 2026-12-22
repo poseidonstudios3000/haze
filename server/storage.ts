@@ -1,4 +1,5 @@
-import { db } from "./db.js";
+import { db, pool } from "./db.js";
+import { runMigrations } from "./migrate.js";
 import {
   inquiries,
   posts,
@@ -41,8 +42,25 @@ export interface IStorage {
   getAuditLog(limit: number): Promise<AuditLogEntry[]>;
 }
 
+let inquiriesReady: Promise<void> | undefined;
+
+/**
+ * Makes sure the inquiries table has all columns, once per server start. If that
+ * fails, the caller's own query still gets its chance, and the next call retries.
+ */
+function ensureInquiriesReady() {
+  if (!inquiriesReady && pool) {
+    inquiriesReady = runMigrations(pool).catch((err) => {
+      inquiriesReady = undefined;
+      console.error("[DB ERROR] Runtime migration failed:", err);
+    });
+  }
+  return inquiriesReady;
+}
+
 export class DatabaseStorage implements IStorage {
   async createInquiry(insertInquiry: InsertInquiry): Promise<Inquiry> {
+    await ensureInquiriesReady();
     const [inquiry] = await db.insert(inquiries).values(insertInquiry).returning();
     return inquiry;
   }
@@ -52,6 +70,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getInquiries(): Promise<Inquiry[]> {
+    await ensureInquiriesReady();
     return await db.select().from(inquiries).orderBy(inquiries.createdAt);
   }
 
