@@ -6,12 +6,13 @@ import { cn } from "@/lib/utils";
 // The city hub hero (/chicago-dj, /dallas-dj, /denver-dj), shared with the
 // resource, destination and rentals pages: full-screen photo under a dark
 // overlay, the DJ MISS HAZE lettering, the page's H1 as a copper label, a
-// location badge, a tagline and the inquiry form. On wide screens (xl) the form
-// sits to the right of the text; below that it goes underneath.
+// location badge, a tagline and the inquiry form, all centered.
 //
-// The section grows with its content, so a longer
+// The section has a minimum (not fixed) full-screen height, so a longer
 // tagline makes the hero taller instead of cutting off the lettering or the
-// form.
+// form. On lower desktop screens (laptops) only the empty space between the lines
+// gets smaller, so the form's button is still visible without scrolling. On phones
+// the form continues below the photo.
 //
 // `overlay="dark"` and `textShadow` raise text contrast over busier photos.
 // The resource, destination and rentals pages use both; the city pages keep
@@ -54,11 +55,11 @@ export function CityHero({
   const shadow = textShadow ? TEXT_SHADOW : undefined;
 
   return (
-    <section className="relative flex items-center justify-center overflow-hidden pt-[max(28svh,190px)] pb-12 xl:min-h-[calc(100dvh-56px)] xl:pt-4 xl:pb-16">
-      <div className="absolute inset-x-0 top-0 z-0 h-[65svh] min-h-[420px] xl:h-full">
+    <section className="relative flex items-center justify-center overflow-hidden pt-[max(3rem,calc(50svh-210px))] pb-12 sm:min-h-screen sm:pt-12 lg:[@media(min-height:821px)_and_(max-height:950px)]:pb-24 lg:[@media(max-height:820px)]:pb-28 lg:pt-[clamp(0.5rem,17vh-7.7rem,3rem)]">
+      <div className="absolute inset-x-0 top-0 z-0 h-[100svh] sm:h-full">
         <div className={cn("absolute inset-0 bg-gradient-to-b z-10", OVERLAY_CLASSES[overlay])} />
-        {/* Below xl the photo ends behind the form, so it fades into the page. */}
-        <div className="absolute inset-x-0 bottom-0 z-10 h-1/3 bg-gradient-to-t from-background to-transparent xl:hidden" />
+        {/* On phones the photo ends behind the form, so it fades into the page. */}
+        <div className="absolute inset-x-0 bottom-0 z-10 h-1/4 bg-gradient-to-t from-background to-transparent sm:hidden" />
         <HeroPhoto
           key={image}
           src={image}
@@ -69,11 +70,13 @@ export function CityHero({
         />
       </div>
 
-      <div className="container relative z-20 mx-auto grid grid-cols-1 gap-8 px-4 text-center xl:grid-cols-[minmax(0,1fr)_560px] xl:items-center xl:gap-10">
-        <div className="space-y-4 md:space-y-6">
+      <div className="container relative z-20 px-4 text-center flex flex-col items-center justify-center h-full">
+        <div className="space-y-4 md:space-y-6 lg:space-y-[clamp(0.5rem,6.5vh-2.6rem,1.5rem)]">
           {/* Brand lettering: decorative, not the document heading. */}
-          <div className="text-[13vw] md:text-[11vw] xl:text-[min(7.4vw,108px)] leading-none font-black font-display tracking-tighter text-white w-full flex justify-between uppercase">
-            <span>D</span><span>J</span><span className="ml-[0.1em]">M</span><span>I</span><span>S</span><span>S</span><span className="ml-[0.1em]">H</span><span>A</span><span>Z</span><span>E</span>
+          <div className="flex flex-col items-center w-full max-w-[98vw]">
+            <div className="text-[13vw] md:text-[11vw] leading-none lg:[@media(min-height:821px)_and_(max-height:950px)]:leading-[0.8] lg:[@media(max-height:820px)]:leading-[0.75] font-black font-display tracking-tighter text-white w-full flex justify-between uppercase">
+              <span>D</span><span>J</span><span className="ml-[0.1em]">M</span><span>I</span><span>S</span><span>S</span><span className="ml-[0.1em]">H</span><span>A</span><span>Z</span><span>E</span>
+            </div>
           </div>
 
           {/* The page's single h1: the descriptive, keyword-rich headline. */}
@@ -90,13 +93,13 @@ export function CityHero({
           </div>
 
           {/* Location Tagline */}
-          <p className={cn("text-lg md:text-xl text-white/80 max-w-xl mx-auto", shadow)}>
+          <p className={cn("text-lg md:text-xl text-white/80 max-w-xl lg:[@media(max-height:820px)]:max-w-2xl mx-auto", shadow)}>
             {tagline}
           </p>
-        </div>
 
-        <div className="min-w-0">
-          <InquiryForm />
+          <div className="pt-6 lg:pt-[clamp(0rem,10vh-4.8rem,1.5rem)]">
+            <InquiryForm />
+          </div>
         </div>
       </div>
     </section>

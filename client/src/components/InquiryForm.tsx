@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import { useLocation } from "wouter";
 import { useForm, type FieldPath } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -83,11 +83,13 @@ const inquiryFormSchema = z.object({
 
 type InquiryFormData = z.infer<typeof inquiryFormSchema>;
 
-const LABEL_CLASS = "block text-xs font-bold leading-4 text-white";
-// 16px text on phones, or iOS zooms the page when a field gets focus.
-const FIELD_CLASS =
-  "bg-black border-white/20 px-2.5 text-base md:text-sm placeholder:text-xs placeholder:tracking-tight placeholder:text-white/60 aria-[invalid=true]:border-red-400 [color-scheme:dark]";
-const CONTROL_CLASS = cn("h-10 md:h-9", FIELD_CLASS);
+// Text sits directly on the hero photo, so it gets a soft shadow.
+const TEXT_SHADOW = "[text-shadow:0_1px_6px_rgba(0,0,0,0.8)]";
+const LABEL_CLASS = cn("block text-[13px] font-bold leading-4 text-white", TEXT_SHADOW);
+// The hero form's field style: same for inputs, dropdowns and the text area.
+const CONTROL_CLASS = "h-9 bg-black border-white/10 text-xs focus:ring-0 [color-scheme:dark]";
+// Long placeholders end in "..." where a column is too narrow for them.
+const INPUT_CLASS = cn(CONTROL_CLASS, "text-ellipsis placeholder:text-xs");
 
 export function InquiryForm() {
   const [pathname] = useLocation();
@@ -138,19 +140,19 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
   return (
     <div
       id={INQUIRY_FORM_ID}
-      className="w-full max-w-xl mx-auto scroll-mt-16 rounded-2xl border border-white/10 bg-zinc-950/90 p-4 sm:p-5 text-left shadow-2xl backdrop-blur-md"
+      className="relative w-full max-w-2xl lg:max-w-[720px] mx-auto scroll-mt-16"
       data-testid="inquiry-form"
     >
       {submitted ? (
         <ThankYou />
       ) : (
         <>
-          <h2 className="text-2xl leading-tight text-white">Check Your Date</h2>
-          <p className="mt-1 text-[13px] leading-snug text-white/80">
+          <h2 className={cn("text-xl md:text-2xl leading-none font-black font-display uppercase tracking-tighter [word-spacing:0.15em] text-white", TEXT_SHADOW)}>Check Your Date</h2>
+          <p className={cn("mt-0.5 text-xs leading-4 text-white/80", TEXT_SHADOW)}>
             Tell me a little about your event and I'll come back with availability and a quote, usually within one
             business day.
           </p>
-          <p className="mt-1 text-[13px] leading-snug text-white/80">
+          <p className={cn("mt-0.5 text-xs leading-4 text-white/80", TEXT_SHADOW)}>
             Want to skip the email tag?{" "}
             <a
               href={CALENDLY_URL}
@@ -166,8 +168,10 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
           </p>
 
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="mt-3">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2.5">
+            <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="mt-5 lg:mt-1.5">
+              {/* Desktop rows: date, type, venue / guests, budget, name, email / phone,
+                  message. The column widths are chosen so every placeholder fits. */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[156fr_156fr_160fr_224fr] gap-2 text-left group">
                 <Field name="date" label="Event date" required helper="Not set yet? Pick your best guess and mention it below.">
                   {(field) => (
                     <Input
@@ -175,19 +179,19 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                       type="date"
                       min={getEarliestDate()}
                       onClick={openDatePicker}
-                      className={cn(CONTROL_CLASS, "block appearance-none")}
+                      className={cn(INPUT_CLASS, "block appearance-none", !field.value && "text-muted-foreground")}
                     />
                   )}
                 </Field>
                 <SelectField name="eventType" label="Event type" options={INQUIRY_EVENT_TYPES} />
-                <Field name="location" label="City & venue" required wide>
+                <Field name="location" label="City & venue" required className="lg:col-span-2">
                   {(field) => (
                     <Input
                       {...field}
                       type="text"
                       maxLength={300}
                       placeholder="Your venue name and city, or just the city if undecided"
-                      className={CONTROL_CLASS}
+                      className={INPUT_CLASS}
                     />
                   )}
                 </Field>
@@ -206,7 +210,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                       autoComplete="name"
                       maxLength={150}
                       placeholder="First and Last Name"
-                      className={CONTROL_CLASS}
+                      className={INPUT_CLASS}
                     />
                   )}
                 </Field>
@@ -218,11 +222,11 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                       autoComplete="email"
                       maxLength={200}
                       placeholder="Where should I send your quote?"
-                      className={CONTROL_CLASS}
+                      className={INPUT_CLASS}
                     />
                   )}
                 </Field>
-                <Field name="phone" label="Phone">
+                <Field name="phone" label="Phone" className="lg:col-span-2">
                   {(field) => (
                     <Input
                       {...field}
@@ -230,18 +234,19 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                       autoComplete="tel"
                       maxLength={50}
                       placeholder="Optional, only if you'd prefer I text or call."
-                      className={CONTROL_CLASS}
+                      className={INPUT_CLASS}
                     />
                   )}
                 </Field>
-                <Field name="message" label="Anything else I should know?">
+                <Field name="message" label="Anything else I should know?" className="sm:col-span-2">
                   {(field) => (
                     <Textarea
                       {...field}
-                      rows={2}
+                      rows={1}
+                      onInput={growToContent}
                       maxLength={3000}
                       placeholder="Vibe, must-play songs, planner's name, how you found me…"
-                      className={cn(FIELD_CLASS, "min-h-[52px] py-1.5")}
+                      className={cn(INPUT_CLASS, "min-h-9 resize-none overflow-hidden py-[9px] leading-4 md:leading-4 placeholder-shown:whitespace-nowrap placeholder:overflow-hidden placeholder:text-ellipsis")}
                     />
                   )}
                 </Field>
@@ -273,12 +278,12 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                 variant="cta"
                 size="lg"
                 disabled={form.formState.isSubmitting}
-                className="mt-3 w-full text-base hover:scale-100 focus-visible:ring-2 focus-visible:ring-white"
+                className="w-full mt-2 uppercase"
                 data-testid="button-inquiry-submit"
               >
                 {form.formState.isSubmitting ? "Sending..." : "Check My Date"}
               </Button>
-              <p className="mt-2 text-center text-[11px] leading-snug text-white/70">
+              <p className={cn("mt-1.5 text-balance text-center text-xs leading-4 text-white/80", TEXT_SHADOW)}>
                 No spam, or bots, ever. Your details are only used to reply to this inquiry.
               </p>
             </form>
@@ -287,6 +292,14 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
       )}
     </div>
   );
+}
+
+/** The message field starts as high as the other fields and grows with the text. */
+function growToContent(event: FormEvent<HTMLTextAreaElement>) {
+  const field = event.currentTarget;
+  field.style.height = "auto";
+  // Plus the border, which scrollHeight leaves out.
+  field.style.height = `${field.scrollHeight + field.offsetHeight - field.clientHeight}px`;
 }
 
 // Desktop browsers only open the calendar from its small icon; open it from the
@@ -304,8 +317,8 @@ interface FieldProps {
   label: string;
   required?: boolean;
   helper?: string;
-  /** Spans both columns. */
-  wide?: boolean;
+  /** Column span in the form's grid. */
+  className?: string;
 }
 
 /** Props every control gets: the react-hook-form field plus the shared attributes. */
@@ -336,18 +349,29 @@ function FieldLabel({ label, required }: Pick<FieldProps, "label" | "required">)
 function FieldNotes({ helper }: Pick<FieldProps, "helper">) {
   return (
     <>
-      {helper && <FormDescription className="text-[11px] leading-snug text-white/70">{helper}</FormDescription>}
-      <FormMessage className="text-xs text-red-400" />
+      {/* On desktop a helper stays on one line and runs into the free space
+          under the next fields, unless error messages need that space. */}
+      {helper && (
+        <FormDescription
+          className={cn(
+            "text-xs leading-[15px] text-white/80 lg:whitespace-nowrap lg:group-has-[[aria-invalid=true]]:whitespace-normal",
+            TEXT_SHADOW,
+          )}
+        >
+          {helper}
+        </FormDescription>
+      )}
+      <FormMessage className={cn("text-xs text-red-400", TEXT_SHADOW)} />
     </>
   );
 }
 
-function Field({ name, label, required, helper, wide, children }: FieldProps & { children: (props: ControlProps) => ReactNode }) {
+function Field({ name, label, required, helper, className, children }: FieldProps & { children: (props: ControlProps) => ReactNode }) {
   return (
     <FormField<InquiryFormData>
       name={name}
       render={({ field }) => (
-        <FormItem className={cn("min-w-0 space-y-1", wide && "sm:col-span-2")}>
+        <FormItem className={cn("min-w-0 space-y-0.5", className)}>
           <FieldLabel label={label} required={required} />
           <FormControl>
             {children({ ...field, "aria-required": required, "data-testid": `input-inquiry-${name}` })}
@@ -359,12 +383,12 @@ function Field({ name, label, required, helper, wide, children }: FieldProps & {
   );
 }
 
-function SelectField({ name, label, options, helper }: Omit<FieldProps, "required" | "wide"> & { options: readonly string[] }) {
+function SelectField({ name, label, options, helper }: Omit<FieldProps, "required" | "className"> & { options: readonly string[] }) {
   return (
     <FormField<InquiryFormData>
       name={name}
       render={({ field }) => (
-        <FormItem className="min-w-0 space-y-1">
+        <FormItem className="min-w-0 space-y-0.5">
           <FieldLabel label={label} required />
           <Select value={field.value} onValueChange={field.onChange} name={field.name}>
             <FormControl>
@@ -373,15 +397,15 @@ function SelectField({ name, label, options, helper }: Omit<FieldProps, "require
                 ref={field.ref}
                 onBlur={field.onBlur}
                 aria-required
-                className={cn(CONTROL_CLASS, "data-[placeholder]:text-white/60")}
+                className={cn(CONTROL_CLASS, "shadow-none")}
                 data-testid={`select-inquiry-${name}`}
               >
                 <SelectValue placeholder="Select" />
               </SelectTrigger>
             </FormControl>
-            <SelectContent className="z-[60] border-white/20 bg-black">
+            <SelectContent className="bg-black border-white/20 z-[60]">
               {options.map((option) => (
-                <SelectItem key={option} value={option} className="cursor-pointer py-2 text-white focus:bg-white/15 focus:text-white">
+                <SelectItem key={option} value={option} className="hover:bg-white/10 focus:bg-white/10 cursor-pointer bg-black text-white">
                   {option}
                 </SelectItem>
               ))}
@@ -397,19 +421,23 @@ function SelectField({ name, label, options, helper }: Omit<FieldProps, "require
 function ThankYou() {
   const ref = useRef<HTMLDivElement>(null);
 
-  // The form it replaces is much taller, so without this the message could end up
-  // above the visible part of the page. Focus makes screen readers read it out.
+  // Focus makes screen readers read the message out. On phones the form it replaces
+  // is much taller, so the message can end up outside the visible part of the page
+  // (between the header and the bottom bar, about 56px each). Only then scroll.
   useEffect(() => {
-    ref.current?.focus({ preventScroll: true });
-    ref.current?.scrollIntoView({ block: "center" });
+    const element = ref.current;
+    if (!element) return;
+    element.focus({ preventScroll: true });
+    const { top, bottom } = element.getBoundingClientRect();
+    if (top < 56 || bottom > window.innerHeight - 56) element.scrollIntoView({ block: "center" });
   }, []);
 
   return (
-    <div ref={ref} tabIndex={-1} className="py-6 sm:py-8 text-center focus:outline-none" data-testid="inquiry-thank-you">
-      <p className="text-xl sm:text-2xl font-black font-display leading-snug text-white">
+    <div ref={ref} tabIndex={-1} className={cn("py-2 text-center focus:outline-none", TEXT_SHADOW)} data-testid="inquiry-thank-you">
+      <p className="text-xl md:text-2xl font-black font-display tracking-tighter leading-snug text-white">
         You're in, thank you for taking the time to reach out!
       </p>
-      <p className="mt-4 text-base leading-relaxed text-white/85">
+      <p className="mt-2 text-sm md:text-base text-white/80">
         I've got your date and details. I'll check availability and will reply within one business day with next steps
         and a quote. I am excited to meet you.
       </p>

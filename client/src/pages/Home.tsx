@@ -89,6 +89,7 @@ export default function Home({ city }: { city?: string }) {
       {/* 1. Hero Section */}
       <EventHero
         backgroundColor={heroBackgroundColors[layout] || "rgb(141,144,125)"}
+        raisePhoto={layout !== "pr_show"}
         photo={
           <HeroPhoto
             key={layout}
@@ -118,7 +119,7 @@ export default function Home({ city }: { city?: string }) {
             </p>
           )}
 
-          <div className="flex flex-wrap justify-center xl:justify-start gap-1.5 sm:gap-2 md:gap-3 text-[8px] sm:text-[10px] md:text-xs lg:text-sm font-bold text-white/80 uppercase tracking-wider md:tracking-widest">
+          <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 md:gap-3 text-[8px] sm:text-[10px] md:text-xs lg:text-sm font-bold text-white/80 uppercase tracking-wider md:tracking-widest mb-2 sm:mb-3">
             {eventContent.hero.locations.map((location: string, index: number) => {
               // Locations are admin-editable, so only link the ones we have a hub page for.
               const hubPath = getCityHubPath(location);
