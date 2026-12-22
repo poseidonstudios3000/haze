@@ -129,7 +129,7 @@ async function sendInquiryEmail(inquiry: InsertInquiry, saved: boolean) {
     subject: `New Booking Inquiry: ${inquiry.eventType} in ${inquiry.location}`.replace(/\s+/g, " "),
     html: renderInquiryEmail(inquiry, saved),
   });
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(`${error.name}: ${error.message}`);
   console.log(`[EMAIL] Booking inquiry sent to ${recipients.join(", ")}`);
 }
 
@@ -381,6 +381,7 @@ export async function registerRoutes(
       // Honeypot: invisible to people, bots fill it in. Answer with an error and
       // not a fake success, so a person caught by mistake knows to write instead.
       if (req.body?.[INQUIRY_HONEYPOT]) {
+        console.warn("[INQUIRY REJECTED] Honeypot field was filled in");
         return res.status(400).json({
           message: `Your inquiry couldn't be sent. Please email ${BUSINESS_EMAIL} instead.`,
         });
@@ -398,11 +399,15 @@ export async function registerRoutes(
       }
 
       let emailed = false;
+      let emailFailure = "";
       try {
         await withTimeout(sendInquiryEmail(input, !!inquiry), INQUIRY_EMAIL_TIMEOUT_MS, "Sending the inquiry email");
         emailed = true;
       } catch (emailError) {
         console.error("[EMAIL ERROR]", emailError);
+        // Included in the response, because the server logs aren't available to
+        // everyone who maintains the site. Email addresses are taken out.
+        emailFailure = (emailError instanceof Error ? emailError.message : "unknown").replace(/[^\s<>()]+@[^\s<>()]+/g, "[email]");
       }
 
       if (!inquiry && !emailed) {
@@ -413,7 +418,7 @@ export async function registerRoutes(
       // Saved but not emailed: nobody gets notified, so in production the visitor
       // is asked to retry or write. Local development works without an email key.
       if (!emailed && process.env.NODE_ENV === "production") {
-        return res.status(502).json({ message: "Inquiry email delivery failed" });
+        return res.status(502).json({ message: "Inquiry email delivery failed", reason: emailFailure });
       }
 
       res.status(201).json(inquiry ?? { success: true });
