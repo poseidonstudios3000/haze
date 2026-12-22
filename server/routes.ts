@@ -8,7 +8,9 @@ import multer from "multer";
 import path from "path";
 import fs from "fs";
 import cookieSession from "cookie-session";
-import type { Role } from "../shared/schema.js";
+import type { InsertInquiry, Role } from "../shared/schema.js";
+import { getInquiryDetails, INQUIRY_HONEYPOT } from "../shared/inquiry.js";
+import { BUSINESS_EMAIL } from "../shared/seo.js";
 import { PUBLIC_SEO_PAGES, type SeoOverride } from "../shared/seo.js";
 
 const UPLOADS_DIR = process.env.VERCEL
@@ -60,6 +62,28 @@ function getEmailRecipients(envValue: string | undefined, fallback: string[]) {
   return envValue
     ? envValue.split(",").map((email) => email.trim()).filter(Boolean)
     : fallback;
+}
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// Visitors type these values, so they are escaped: otherwise anything that looks
+// like a tag would disappear from the email.
+function renderInquiryEmail(inquiry: InsertInquiry) {
+  const rows = getInquiryDetails(inquiry)
+    .map(({ label, value }) => `<p><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value).replace(/\r?\n/g, "<br>")}</p>`)
+    .join("\n");
+  return `
+    <h2>New Booking Inquiry</h2>
+    ${rows}
+    <hr>
+    <p style="color: #888; font-size: 12px;">Submitted on ${new Date().toLocaleString()}</p>
+  `;
 }
 
 function isCronAuthorized(req: Request) {
@@ -166,13 +190,17 @@ export async function registerRoutes(
 
   app.post("/api/admin/login", async (req, res) => {
     const parsed = z
-      .object({ role: z.enum(["seo", "content"]), password: z.string().min(1) })
+      .object({ role: z.enum(["owner", "seo", "content"]), password: z.string().min(1) })
       .safeParse(req.body);
     if (!parsed.success) {
       return res.status(400).json({ message: "Role and password are required" });
     }
 
-    const expected = parsed.data.role === "seo" ? process.env.SEO_PASSWORD : process.env.CONTENT_PASSWORD;
+    const expected = {
+      owner: process.env.OWNER_PASSWORD,
+      seo: process.env.SEO_PASSWORD,
+      content: process.env.CONTENT_PASSWORD,
+    }[parsed.data.role];
     if (!expected || parsed.data.password !== expected) {
       return res.status(401).json({ message: "Invalid role or password" });
     }
@@ -253,6 +281,9 @@ export async function registerRoutes(
         name: `Backend Health Monitor ${checkedAt.toISOString()}`,
         email: "poseidonstudios3000@gmail.com",
         phone: "",
+        guestCount: "Under 50",
+        budget: "Not sure yet",
+        message: "Automated health check",
       });
 
       const created = await storage.createInquiry(syntheticInquiry);
@@ -297,6 +328,14 @@ export async function registerRoutes(
 
   app.post(api.inquiries.create.path, async (req, res) => {
     try {
+      // Honeypot: invisible to people, bots fill it in. Answer with an error and
+      // not a fake success, so a person caught by mistake knows to write instead.
+      if (req.body?.[INQUIRY_HONEYPOT]) {
+        return res.status(400).json({
+          message: `Your inquiry couldn't be sent. Please email ${BUSINESS_EMAIL} instead.`,
+        });
+      }
+
       const input = api.inquiries.create.input.parse(req.body);
 
       if (process.env.NODE_ENV === "production" && !process.env.RESEND_API_KEY) {
@@ -319,22 +358,14 @@ export async function registerRoutes(
           "DJ Miss Haze Bookings <bookings@djmisshaze.com>";
 
         try {
-          await resend.emails.send({
+          // Resend reports failures in `error` instead of throwing.
+          const { error } = await resend.emails.send({
             from: emailFrom,
             to: emailRecipients,
-            subject: `New Booking Inquiry: ${input.eventType} in ${input.location}`,
-            html: `
-              <h2>New Booking Inquiry</h2>
-              <p><strong>Name:</strong> ${input.name}</p>
-              <p><strong>Location:</strong> ${input.location}</p>
-              <p><strong>Event Type:</strong> ${input.eventType}</p>
-              <p><strong>Event Date:</strong> ${input.date}</p>
-              <p><strong>Email:</strong> ${input.email || "Not provided"}</p>
-              <p><strong>Phone:</strong> ${input.phone || "Not provided"}</p>
-              <hr>
-              <p style="color: #888; font-size: 12px;">Submitted on ${new Date().toLocaleString()}</p>
-            `,
+            subject: `New Booking Inquiry: ${input.eventType} in ${input.location}`.replace(/\s+/g, " "),
+            html: renderInquiryEmail(input),
           });
+          if (error) throw new Error(error.message);
           console.log(`[EMAIL] Booking inquiry sent to ${emailRecipients.join(", ")}`);
         } catch (emailError) {
           console.error("[EMAIL ERROR]", emailError);

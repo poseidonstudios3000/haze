@@ -3,6 +3,14 @@ import path from "path";
 
 const rootDir = path.resolve(import.meta.dirname, "..");
 
+// Only for the live site: preview and local builds must never touch its database.
+// A failed migration stops the deploy, so the new code can't go live without the
+// columns it writes to.
+if (process.env.VERCEL_ENV === "production") {
+  console.log("Running database migrations...");
+  execSync("tsx script/migrate.ts", { cwd: rootDir, stdio: "inherit" });
+}
+
 console.log("Building frontend with Vite...");
 execSync("npm run build:client", {
   cwd: rootDir,

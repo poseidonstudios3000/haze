@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { MapPin } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -7,7 +6,7 @@ import { VibeReel } from "@/components/VibeReel";
 import { GalleryPreview } from "@/components/GalleryPreview";
 import { FAQ } from "@/components/FAQ";
 import { GoogleReviews } from "@/components/GoogleReviews";
-import { CompactBookingForm } from "@/components/CompactBookingForm";
+import { EventHero } from "@/components/EventHero";
 import { HeroPhoto } from "@/components/HeroPhoto";
 import { EventSignatureSection } from "@/components/EventSignatureSection";
 import { EquipmentIncluded } from "@/components/EquipmentIncluded";
@@ -29,6 +28,7 @@ import { LocationContact } from "@/components/LocationContact";
 import { useSiteImages } from "@/hooks/use-site-images";
 import { PlanningLinks } from "@/components/PageSections";
 import { AboutSection, AlsoServing, MantraSection, StarTicker } from "@/components/EventSections";
+import { scrollToInquiryForm } from "@/lib/inquiry-form";
 import { getPlanningLinks } from "@/content/planning-links";
 import {
   getCityHubPath,
@@ -58,15 +58,7 @@ const heroAltText: Record<string, string> = {
   pr_show: "DJ Miss Haze Event DJ and MC for Brand Activations and PR Events",
 };
 
-const layoutToFormEventType: Record<string, string> = {
-  corporate_event: "corporate",
-  wedding: "wedding",
-  private_event: "private",
-  pr_show: "other",
-};
-
 export default function Home({ city }: { city?: string }) {
-  const targetRef = useRef<HTMLDivElement>(null);
   const [currentPath] = useLocation();
   const { layout } = useTheme();
   const { getImage } = useSiteImages();
@@ -85,7 +77,6 @@ export default function Home({ city }: { city?: string }) {
   const eventContent = mergeCityIntoEvent(baseContent, citySections);
 
   const heroSubtitle = eventContent.hero.subtitle;
-  const eventType = layoutToFormEventType[layout] || "other";
   const isCorporate = layout === "corporate_event";
   const isWedding = layout === "wedding";
   const isPrivate = layout === "private_event";
@@ -96,76 +87,60 @@ export default function Home({ city }: { city?: string }) {
       <Navbar />
 
       {/* 1. Hero Section */}
-      <section
-        ref={targetRef}
-        className="relative overflow-hidden"
-        style={{
-          height: "calc(100dvh - 56px)",
-          backgroundColor: heroBackgroundColors[layout] || "rgb(141,144,125)",
-        }}
+      <EventHero
+        backgroundColor={heroBackgroundColors[layout] || "rgb(141,144,125)"}
+        photo={
+          <HeroPhoto
+            key={layout}
+            src={heroImages[layout]}
+            alt={heroAltText[layout] || "DJ Miss Haze Event DJ and MC"}
+            className={`absolute z-[2] inset-0 w-full h-full object-cover pointer-events-none select-none ${
+              layout === "wedding"
+                ? "object-top"
+                : layout === "pr_show"
+                  ? "object-[center_10%] md:object-[center_15%]"
+                  : "object-center"
+            }`}
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+          />
+        }
       >
-        <HeroPhoto
-          key={layout}
-          src={heroImages[layout]}
-          alt={heroAltText[layout] || "DJ Miss Haze Event DJ and MC"}
-          className={`absolute z-[2] inset-0 w-full h-full object-cover pointer-events-none select-none ${
-            layout === "wedding"
-              ? "object-top"
-              : layout === "pr_show"
-                ? "object-[center_10%] md:object-[center_15%]"
-                : "object-center"
-          }`}
-          loading="eager"
-          decoding="sync"
-          fetchPriority="high"
-        />
-        <div className="hidden sm:block absolute inset-0 z-[3] bg-gradient-to-t from-background from-5% via-background/30 via-30% to-transparent" />
+          {/* The page's single h1: the descriptive, keyword-rich headline. */}
+          <h1 className="text-[10px] sm:text-xs md:text-sm lg:text-base font-bold text-primary uppercase tracking-[0.12em] sm:tracking-[0.15em] md:tracking-[0.2em] whitespace-pre-line mb-1">
+            {heroSubtitle}
+          </h1>
 
-        <div className="relative z-10 h-full flex flex-col items-center justify-end pb-12 sm:pb-14 md:pb-16 px-4 sm:px-6">
-          <div className="w-full max-w-2xl text-center">
-            {/* Brand lettering — decorative, not the document heading. */}
-            <div className="text-[12vw] sm:text-[10vw] md:text-[8vw] lg:text-[5.5vw] leading-none font-black font-display tracking-tighter text-white flex justify-center gap-[0.03em] uppercase mb-1">
-              <span>D</span><span>J</span><span className="ml-[0.08em]">M</span><span>I</span><span>S</span><span>S</span><span className="ml-[0.08em]">H</span><span>A</span><span>Z</span><span>E</span>
-            </div>
+          {eventContent.hero.subline && (
+            <p className="text-xs sm:text-sm md:text-base text-white/80 italic mb-2">
+              {eventContent.hero.subline}
+            </p>
+          )}
 
-            {/* The page's single h1: the descriptive, keyword-rich headline. */}
-            <h1 className="text-[10px] sm:text-xs md:text-sm lg:text-base font-bold text-primary uppercase tracking-[0.12em] sm:tracking-[0.15em] md:tracking-[0.2em] whitespace-pre-line mb-1">
-              {heroSubtitle}
-            </h1>
-
-            {eventContent.hero.subline && (
-              <p className="text-xs sm:text-sm md:text-base text-white/80 italic mb-2">
-                {eventContent.hero.subline}
-              </p>
-            )}
-
-            <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 md:gap-3 text-[8px] sm:text-[10px] md:text-xs lg:text-sm font-bold text-white/80 uppercase tracking-wider md:tracking-widest mb-2 sm:mb-3">
-              {eventContent.hero.locations.map((location: string, index: number) => {
-                // Locations are admin-editable, so only link the ones we have a hub page for.
-                const hubPath = getCityHubPath(location);
-                return (
-                  <span key={index} className="flex items-center gap-1 sm:gap-1.5">
-                    <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 text-primary" />
-                    {hubPath ? (
-                      <Link
-                        href={hubPath}
-                        className="hover:text-primary transition-colors underline-offset-4 hover:underline"
-                        data-testid={`link-hero-city-${location.toLowerCase().replace(/\s+/g, "-")}`}
-                      >
-                        {location}
-                      </Link>
-                    ) : (
-                      <span>{location}</span>
-                    )}
-                  </span>
-                );
-              })}
-            </div>
-
-            <CompactBookingForm defaultEventType={eventType} />
+          <div className="flex flex-wrap justify-center xl:justify-start gap-1.5 sm:gap-2 md:gap-3 text-[8px] sm:text-[10px] md:text-xs lg:text-sm font-bold text-white/80 uppercase tracking-wider md:tracking-widest">
+            {eventContent.hero.locations.map((location: string, index: number) => {
+              // Locations are admin-editable, so only link the ones we have a hub page for.
+              const hubPath = getCityHubPath(location);
+              return (
+                <span key={index} className="flex items-center gap-1 sm:gap-1.5">
+                  <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 text-primary" />
+                  {hubPath ? (
+                    <Link
+                      href={hubPath}
+                      className="hover:text-primary transition-colors underline-offset-4 hover:underline"
+                      data-testid={`link-hero-city-${location.toLowerCase().replace(/\s+/g, "-")}`}
+                    >
+                      {location}
+                    </Link>
+                  ) : (
+                    <span>{location}</span>
+                  )}
+                </span>
+              );
+            })}
           </div>
-        </div>
-      </section>
+      </EventHero>
 
       {/* 2. Ticker Component */}
       <StarTicker items={eventContent.ticker.items} />
@@ -398,7 +373,7 @@ export default function Home({ city }: { city?: string }) {
                 </p>
                 <a 
                   href="#" 
-                  onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  onClick={(e) => { e.preventDefault(); scrollToInquiryForm(); }}
                   className="inline-block px-8 py-3 btn-gradient text-primary-foreground font-black font-display tracking-tighter rounded-full hover:scale-105 transition-all beam-effect uppercase"
                   data-testid="button-why-choose-cta"
                 >
@@ -454,7 +429,7 @@ export default function Home({ city }: { city?: string }) {
           <div className="pt-4">
             <a 
               href="#" 
-              onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              onClick={(e) => { e.preventDefault(); scrollToInquiryForm(); }}
               className="inline-block px-12 py-4 btn-gradient text-primary-foreground font-black font-display tracking-tighter text-xl rounded-full hover:scale-105 transition-all shadow-xl shadow-primary/20 beam-effect uppercase"
               data-testid="link-inquire-now"
             >

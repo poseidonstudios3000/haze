@@ -174,6 +174,9 @@ export class MemoryStorage implements IStorage {
       name: insertInquiry.name,
       email: insertInquiry.email ?? null,
       phone: insertInquiry.phone ?? null,
+      guestCount: insertInquiry.guestCount ?? null,
+      budget: insertInquiry.budget ?? null,
+      message: insertInquiry.message ?? null,
       createdAt: new Date(),
     };
     this.inquiries.push(inquiry);

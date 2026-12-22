@@ -3,11 +3,12 @@ import { useState, useEffect, useRef } from "react";
 import {
   Loader2, Save, Check, Upload,
   LogOut, Lock, Image, Building2, Heart,
-  PartyPopper, Sparkles, Plus, Minus, ExternalLink, Search
+  PartyPopper, Sparkles, Plus, Minus, ExternalLink, Search, Inbox
 } from "lucide-react";
 import { Link } from "wouter";
-import type { CorporateContent, SiteImage } from "@shared/schema";
+import type { CorporateContent, Role, SiteImage } from "@shared/schema";
 import { PUBLIC_SEO_PAGES } from "@shared/seo";
+import { AdminInquiries } from "@/components/AdminInquiries";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,11 +31,21 @@ const defaultWeddingHero = "/assets/wedding-events-wide-BMvVK0wp.webp";
 const defaultPrivateHero = "/assets/private-events-wide-DpNMy9wX-3168w.webp";
 const defaultOtherHero = "/assets/other-events-wide-XFYqz8LH.webp";
 
-type TabKey = "corporate" | "private" | "wedding" | "other" | "seo";
+type TabKey = "corporate" | "private" | "wedding" | "other" | "seo" | "inquiries";
 
-const SEO_ONLY_TABS: TabKey[] = ["seo"];
+// Tabs that need a specific role; the owner sees everything. All other tabs are open to every role.
+const RESTRICTED_TABS: Partial<Record<TabKey, Role[]>> = { seo: ["seo"], inquiries: [] };
+
+const ROLE_LABELS: Record<Role, string> = { owner: "Owner", seo: "SEO User", content: "Content User" };
+
+function canSeeTab(role: Role | undefined, tab: TabKey) {
+  if (role === "owner") return true;
+  const allowed = RESTRICTED_TABS[tab];
+  return !allowed || (!!role && allowed.includes(role));
+}
 
 const TABS: { key: TabKey; label: string; icon: typeof Building2 }[] = [
+  { key: "inquiries", label: "Inquiries", icon: Inbox },
   { key: "corporate", label: "Corporate", icon: Building2 },
   { key: "private", label: "Private", icon: PartyPopper },
   { key: "wedding", label: "Wedding", icon: Heart },
@@ -69,7 +80,7 @@ const SHARED_IMAGE_SLOT: ImageSlot = {
 };
 
 function LoginForm() {
-  const [role, setRole] = useState<"seo" | "content">("seo");
+  const [role, setRole] = useState<Role>("seo");
   const [password, setPassword] = useState("");
   const { login, loginPending } = useAdminAuth();
   const { toast } = useToast();
@@ -95,12 +106,13 @@ function LoginForm() {
               <Label className="text-zinc-400">Role</Label>
               <select
                 value={role}
-                onChange={(e) => setRole(e.target.value as "seo" | "content")}
+                onChange={(e) => setRole(e.target.value as Role)}
                 className="w-full bg-zinc-800 border border-zinc-700 text-sm text-white rounded-md px-3 py-2 h-10"
                 data-testid="select-admin-role"
               >
                 <option value="seo">SEO</option>
                 <option value="content">Content</option>
+                <option value="owner">Owner</option>
               </select>
             </div>
             <div className="space-y-2">
@@ -218,8 +230,8 @@ function SectionEditor({ title, children, saving, saved, onSave, testId }: {
   );
 }
 
-function EventContentEditor({ eventType, role }: { eventType: EventType; role?: "seo" | "content" }) {
-  const canManageImages = role === "content";
+function EventContentEditor({ eventType, role }: { eventType: EventType; role?: Role }) {
+  const canManageImages = role === "content" || role === "owner";
   const { toast } = useToast();
   const defaults = DEFAULT_EVENT_CONTENT[eventType];
   const [content, setContent] = useState<EventSections>({ ...defaults });
@@ -639,14 +651,14 @@ export default function Admin() {
 
   if (!isAuthenticated) return <LoginForm />;
 
-  const visibleTabs = role === "seo" ? TABS : TABS.filter((tab) => !SEO_ONLY_TABS.includes(tab.key));
+  const visibleTabs = TABS.filter((tab) => canSeeTab(role, tab.key));
 
   return (
     <div className="min-h-screen bg-zinc-950 text-white">
       <header className="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-sm border-b border-zinc-800">
         <div className="max-w-5xl mx-auto px-4">
           <div className="flex items-center justify-between h-14">
-            <h1 className="text-lg font-black font-display uppercase">{role === "seo" ? "SEO User" : "Content User"}</h1>
+            <h1 className="text-lg font-black font-display uppercase">{role && ROLE_LABELS[role]}</h1>
             <div className="flex items-center gap-3">
               <Link href="/">
                 <button className="flex items-center gap-1.5 text-sm text-zinc-400 hover:text-white transition-colors" data-testid="button-view-site">
@@ -691,8 +703,9 @@ export default function Admin() {
       </header>
 
       <main className="max-w-5xl mx-auto px-4 py-8">
-        {activeTab === "seo" && role === "seo" && <SeoMetadataEditor />}
-        {activeTab !== "seo" && <EventContentEditor key={activeTab} eventType={activeTab as EventType} role={role} />}
+        {activeTab === "seo" && canSeeTab(role, "seo") && <SeoMetadataEditor />}
+        {activeTab === "inquiries" && canSeeTab(role, "inquiries") && <AdminInquiries />}
+        {activeTab !== "seo" && activeTab !== "inquiries" && <EventContentEditor key={activeTab} eventType={activeTab as EventType} role={role} />}
       </main>
     </div>
   );

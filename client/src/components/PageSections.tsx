@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { getSeoPage } from "@shared/seo";
 import type { PlanningLinksCopy } from "@/content/planning-links";
+import { scrollToInquiryForm } from "@/lib/inquiry-form";
 import { cn } from "@/lib/utils";
 
 // Building blocks shared by the content pages (resources, destination,
@@ -66,7 +67,7 @@ export function SectionHeading({ heading, text, id }: { heading: string; text?: 
 /**
  * CTA band from the city hubs: big heading with the accent-colored last part,
  * an optional line, and an Inquire Now button that scrolls back up to the
- * booking form in the hero.
+ * inquiry form in the hero.
  */
 export function CtaBand({
   copy,
@@ -89,7 +90,7 @@ export function CtaBand({
         <div className="pt-4">
           <a
             href="#"
-            onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            onClick={(e) => { e.preventDefault(); scrollToInquiryForm(); }}
             className="inline-block px-12 py-4 bg-primary text-black font-black font-display tracking-tighter text-xl rounded-full hover:scale-105 transition-all shadow-xl shadow-primary/20 beam-effect uppercase"
             data-testid={testId}
           >
