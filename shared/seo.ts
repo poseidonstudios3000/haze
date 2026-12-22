@@ -61,7 +61,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/corporate-event-dj",
     title: "Corporate Event DJ & MC | DJ Miss Haze | Chicago, Dallas, Denver",
     description:
-      "Corporate event DJ and MC for company parties, galas, conferences, brand activations, and professional events in Chicago, Dallas-Fort Worth, Denver, and beyond.",
+      "Corporate event DJ and MC for Chicago, Dallas and Denver. 200+ company events, fully insured, gear kept in all three cities. Get a quick quote.",
     eventLayout: "corporate_event",
     serviceName: "Corporate Event DJ & MC",
     priority: "0.9",
@@ -91,7 +91,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/chicago-dj",
     title: "Chicago DJ & MC | Weddings, Corporate Events, Private Parties",
     description:
-      "Chicago DJ and MC services for weddings, corporate events, brand activations, and private parties. DJ Miss Haze brings polished hosting and high-energy live mixing throughout Chicagoland.",
+      "Chicago DJ and MC for weddings, company events and private parties. One person on the decks and the mic. Read my 5-star reviews and get a quick quote.",
     city: "Chicago",
     state: "IL",
     priority: "0.8",
@@ -101,7 +101,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/dallas-dj",
     title: "Dallas DJ & MC | Weddings, Corporate Events, Private Parties",
     description:
-      "Dallas-Fort Worth DJ and MC services for weddings, corporate events, galas, brand activations, and private parties with DJ Miss Haze.",
+      "DJ and MC for Dallas-Fort Worth weddings, galas and birthdays. No travel fee within 100 miles. Send me your date and I'll come back with a quote.",
     city: "Dallas",
     state: "TX",
     priority: "0.8",
@@ -111,7 +111,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/denver-dj",
     title: "Denver DJ & MC | Weddings, Corporate Events, Private Parties",
     description:
-      "Denver DJ and MC services for weddings, mountain celebrations, corporate events, brand activations, and private parties with DJ Miss Haze.",
+      "Denver DJ and MC for weddings, work events and parties, in the city or up in the mountains. Book a free 30-minute call and tell me what you're planning.",
     city: "Denver",
     state: "CO",
     priority: "0.8",
@@ -121,7 +121,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/chicago-wedding-dj",
     title: "Chicago Wedding DJ & MC | DJ Miss Haze",
     description:
-      "Chicago wedding DJ and MC for ceremony, cocktail hour, reception, and afterparty music. DJ Miss Haze serves Chicagoland weddings with live mixing and polished hosting.",
+      "Getting married in Chicago? I DJ and MC your wedding from ceremony to last dance. You book me, you get me. Read reviews from Chicago couples.",
     eventLayout: "wedding",
     serviceName: "Wedding DJ & MC",
     city: "Chicago",
@@ -133,7 +133,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/dallas-wedding-dj",
     title: "Dallas Wedding DJ & MC | DJ Miss Haze",
     description:
-      "Dallas-Fort Worth wedding DJ and MC for ceremony-to-reception music, announcements, and high-energy dance floors. Book DJ Miss Haze for DFW weddings.",
+      "Dallas wedding DJ and MC for ballrooms, barns and ranches across DFW. I bring sound, mic and lighting. Book a free 30-minute call to plan your music.",
     eventLayout: "wedding",
     serviceName: "Wedding DJ & MC",
     city: "Dallas",
@@ -145,7 +145,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/denver-wedding-dj",
     title: "Denver Wedding DJ & MC | DJ Miss Haze",
     description:
-      "Denver wedding DJ and MC for city, mountain, and destination weddings across Colorado. DJ Miss Haze handles music flow, announcements, and dance-floor energy.",
+      "Denver wedding DJ and MC, from downtown to Vail, Estes Park and Breckenridge. I keep a full set of gear in Colorado. Read my reviews and check your date.",
     eventLayout: "wedding",
     serviceName: "Wedding DJ & MC",
     city: "Denver",
@@ -157,7 +157,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/chicago-corporate-event-dj",
     title: "Chicago Corporate Event DJ & MC | DJ Miss Haze",
     description:
-      "Chicago corporate event DJ and MC for company parties, galas, conferences, brand activations, and professional events with polished music direction.",
+      "Chicago corporate event DJ and MC for galas, conferences and holiday parties. Trusted by Converse and the University of Chicago. Get a quick quote.",
     eventLayout: "corporate_event",
     serviceName: "Corporate Event DJ & MC",
     city: "Chicago",
@@ -169,7 +169,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/dallas-corporate-event-dj",
     title: "Dallas Corporate Event DJ & MC | DJ Miss Haze",
     description:
-      "Dallas-Fort Worth corporate event DJ and MC for company celebrations, galas, conferences, brand activations, and polished professional events.",
+      "Corporate event DJ and MC in Dallas, Plano and Frisco. I run the music and the mic for awards nights and company parties. Insured. Ask for a quick quote.",
     eventLayout: "corporate_event",
     serviceName: "Corporate Event DJ & MC",
     city: "Dallas",
@@ -181,7 +181,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/denver-corporate-event-dj",
     title: "Denver Corporate Event DJ & MC | DJ Miss Haze",
     description:
-      "Denver corporate event DJ and MC for company parties, conferences, brand activations, galas, and professional events across Colorado.",
+      "Corporate event DJ and MC in Denver. I've played a gala at the Denver Art Museum. Read my reviews or book a free 30-minute call about your event.",
     eventLayout: "corporate_event",
     serviceName: "Corporate Event DJ & MC",
     city: "Denver",
