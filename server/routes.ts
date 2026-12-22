@@ -219,7 +219,8 @@ export async function registerRoutes(
   app.get("/api/admin/session", (req, res) => {
     const session = req.session as any;
     if (!session?.role) {
-      return res.json({ isAuthenticated: false });
+      // Lets the login form leave out the Owner role until its password is set.
+      return res.json({ isAuthenticated: false, ownerLoginEnabled: !!process.env.OWNER_PASSWORD });
     }
     res.json({ isAuthenticated: true, role: session.role });
   });

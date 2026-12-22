@@ -82,7 +82,7 @@ const SHARED_IMAGE_SLOT: ImageSlot = {
 function LoginForm() {
   const [role, setRole] = useState<Role>("seo");
   const [password, setPassword] = useState("");
-  const { login, loginPending } = useAdminAuth();
+  const { login, loginPending, ownerLoginEnabled } = useAdminAuth();
   const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -112,7 +112,7 @@ function LoginForm() {
               >
                 <option value="seo">SEO</option>
                 <option value="content">Content</option>
-                <option value="owner">Owner</option>
+                {ownerLoginEnabled && <option value="owner">Owner</option>}
               </select>
             </div>
             <div className="space-y-2">

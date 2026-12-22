@@ -5,6 +5,8 @@ import type { Role } from "@shared/schema";
 interface SessionData {
   isAuthenticated: boolean;
   role?: Role;
+  /** Only sent when logged out: whether OWNER_PASSWORD is set on the server. */
+  ownerLoginEnabled?: boolean;
 }
 
 export function useAdminAuth() {
@@ -36,6 +38,7 @@ export function useAdminAuth() {
   return {
     isAuthenticated: data?.isAuthenticated ?? false,
     role: data?.role,
+    ownerLoginEnabled: data?.ownerLoginEnabled ?? false,
     isLoading,
     login: loginMutation.mutateAsync,
     loginError: loginMutation.error,

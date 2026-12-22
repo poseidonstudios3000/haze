@@ -151,17 +151,18 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
             business day.
           </p>
           <p className="mt-1 text-[13px] leading-snug text-white/80">
-            Want to skip the email tag? Grab a 30-minute call here:{" "}
+            Want to skip the email tag?{" "}
             <a
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-primary underline underline-offset-2 hover:no-underline [overflow-wrap:anywhere]"
+              className="font-bold text-primary underline underline-offset-2 hover:no-underline"
               data-testid="link-inquiry-calendly"
             >
-              {CALENDLY_URL}
+              Grab a 30-minute call here
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
+            .
           </p>
 
           <Form {...form}>
