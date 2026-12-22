@@ -188,7 +188,7 @@ export default function Landing() {
             {hero.heading}
           </h1>
 
-          <div className="flex flex-wrap justify-center xl:justify-start gap-1.5 sm:gap-2 md:gap-3 text-[8px] sm:text-[10px] md:text-xs lg:text-sm font-bold text-white/80 uppercase tracking-wider md:tracking-widest">
+          <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 md:gap-3 text-[8px] sm:text-[10px] md:text-xs lg:text-sm font-bold text-white/80 uppercase tracking-wider md:tracking-widest mb-2 sm:mb-3">
             {hero.locations.map((location) => (
               <span key={location} className="flex items-center gap-1 sm:gap-1.5">
                 <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 text-primary" />
