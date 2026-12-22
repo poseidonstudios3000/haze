@@ -85,7 +85,7 @@ type InquiryFormData = z.infer<typeof inquiryFormSchema>;
 
 // Text sits directly on the hero photo, so it gets a soft shadow.
 const TEXT_SHADOW = "[text-shadow:0_1px_6px_rgba(0,0,0,0.8)]";
-const LABEL_CLASS = cn("block text-[11px] font-bold leading-[13px] text-white", TEXT_SHADOW);
+const LABEL_CLASS = cn("block text-[13px] font-bold leading-4 text-white", TEXT_SHADOW);
 // The hero form's field style: same for inputs, dropdowns and the text area.
 const CONTROL_CLASS = "h-9 bg-black border-white/10 text-xs focus:ring-0 [color-scheme:dark]";
 // Long placeholders end in "..." where a column is too narrow for them.
@@ -140,7 +140,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
   return (
     <div
       id={INQUIRY_FORM_ID}
-      className="relative w-full max-w-2xl mx-auto scroll-mt-16"
+      className="relative w-full max-w-2xl lg:max-w-[720px] mx-auto scroll-mt-16"
       data-testid="inquiry-form"
     >
       {submitted ? (
@@ -168,8 +168,10 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
           </p>
 
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="mt-1.5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-left group">
+            <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="mt-5 lg:mt-1.5">
+              {/* Desktop rows: date, type, venue / guests, budget, name, email / phone,
+                  message. The column widths are chosen so every placeholder fits. */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[156fr_156fr_160fr_224fr] gap-2 text-left group">
                 <Field name="date" label="Event date" required helper="Not set yet? Pick your best guess and mention it below.">
                   {(field) => (
                     <Input
@@ -182,7 +184,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                   )}
                 </Field>
                 <SelectField name="eventType" label="Event type" options={INQUIRY_EVENT_TYPES} />
-                <Field name="location" label="City & venue" required>
+                <Field name="location" label="City & venue" required className="lg:col-span-2">
                   {(field) => (
                     <Input
                       {...field}
@@ -224,7 +226,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                     />
                   )}
                 </Field>
-                <Field name="phone" label="Phone">
+                <Field name="phone" label="Phone" className="lg:col-span-2">
                   {(field) => (
                     <Input
                       {...field}
@@ -236,7 +238,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                     />
                   )}
                 </Field>
-                <Field name="message" label="Anything else I should know?" wide>
+                <Field name="message" label="Anything else I should know?" className="sm:col-span-2">
                   {(field) => (
                     <Textarea
                       {...field}
@@ -281,7 +283,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
               >
                 {form.formState.isSubmitting ? "Sending..." : "Check My Date"}
               </Button>
-              <p className={cn("mt-1.5 text-center text-[10px] leading-snug text-white/80", TEXT_SHADOW)}>
+              <p className={cn("mt-1.5 text-balance text-center text-xs leading-4 text-white/80", TEXT_SHADOW)}>
                 No spam, or bots, ever. Your details are only used to reply to this inquiry.
               </p>
             </form>
@@ -315,8 +317,8 @@ interface FieldProps {
   label: string;
   required?: boolean;
   helper?: string;
-  /** Spans both columns on tablets. */
-  wide?: boolean;
+  /** Column span in the form's grid. */
+  className?: string;
 }
 
 /** Props every control gets: the react-hook-form field plus the shared attributes. */
@@ -347,12 +349,12 @@ function FieldLabel({ label, required }: Pick<FieldProps, "label" | "required">)
 function FieldNotes({ helper }: Pick<FieldProps, "helper">) {
   return (
     <>
-      {/* In three columns a helper stays on one line and runs into the free space
-          under the next field, unless error messages need that space. */}
+      {/* On desktop a helper stays on one line and runs into the free space
+          under the next fields, unless error messages need that space. */}
       {helper && (
         <FormDescription
           className={cn(
-            "text-[10px] leading-3 text-white/80 lg:whitespace-nowrap lg:group-has-[[aria-invalid=true]]:whitespace-normal",
+            "text-xs leading-[15px] text-white/80 lg:whitespace-nowrap lg:group-has-[[aria-invalid=true]]:whitespace-normal",
             TEXT_SHADOW,
           )}
         >
@@ -364,12 +366,12 @@ function FieldNotes({ helper }: Pick<FieldProps, "helper">) {
   );
 }
 
-function Field({ name, label, required, helper, wide, children }: FieldProps & { children: (props: ControlProps) => ReactNode }) {
+function Field({ name, label, required, helper, className, children }: FieldProps & { children: (props: ControlProps) => ReactNode }) {
   return (
     <FormField<InquiryFormData>
       name={name}
       render={({ field }) => (
-        <FormItem className={cn("min-w-0 space-y-0.5", wide && "sm:col-span-2 lg:col-span-1")}>
+        <FormItem className={cn("min-w-0 space-y-0.5", className)}>
           <FieldLabel label={label} required={required} />
           <FormControl>
             {children({ ...field, "aria-required": required, "data-testid": `input-inquiry-${name}` })}
@@ -381,7 +383,7 @@ function Field({ name, label, required, helper, wide, children }: FieldProps & {
   );
 }
 
-function SelectField({ name, label, options, helper }: Omit<FieldProps, "required" | "wide"> & { options: readonly string[] }) {
+function SelectField({ name, label, options, helper }: Omit<FieldProps, "required" | "className"> & { options: readonly string[] }) {
   return (
     <FormField<InquiryFormData>
       name={name}

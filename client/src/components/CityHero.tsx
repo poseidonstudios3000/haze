@@ -55,7 +55,7 @@ export function CityHero({
   const shadow = textShadow ? TEXT_SHADOW : undefined;
 
   return (
-    <section className="relative flex items-center justify-center overflow-hidden pt-[max(3rem,calc(50svh-210px))] pb-12 sm:min-h-screen sm:pt-12 lg:[@media(max-height:950px)]:pb-24 lg:pt-[clamp(0.5rem,17vh-7.7rem,3rem)]">
+    <section className="relative flex items-center justify-center overflow-hidden pt-[max(3rem,calc(50svh-210px))] pb-12 sm:min-h-screen sm:pt-12 lg:[@media(min-height:821px)_and_(max-height:950px)]:pb-24 lg:[@media(max-height:820px)]:pb-28 lg:pt-[clamp(0.5rem,17vh-7.7rem,3rem)]">
       <div className="absolute inset-x-0 top-0 z-0 h-[100svh] sm:h-full">
         <div className={cn("absolute inset-0 bg-gradient-to-b z-10", OVERLAY_CLASSES[overlay])} />
         {/* On phones the photo ends behind the form, so it fades into the page. */}
@@ -74,7 +74,7 @@ export function CityHero({
         <div className="space-y-4 md:space-y-6 lg:space-y-[clamp(0.5rem,6.5vh-2.6rem,1.5rem)]">
           {/* Brand lettering: decorative, not the document heading. */}
           <div className="flex flex-col items-center w-full max-w-[98vw]">
-            <div className="text-[13vw] md:text-[11vw] leading-none lg:[@media(max-height:950px)]:leading-[0.8] font-black font-display tracking-tighter text-white w-full flex justify-between uppercase">
+            <div className="text-[13vw] md:text-[11vw] leading-none lg:[@media(min-height:821px)_and_(max-height:950px)]:leading-[0.8] lg:[@media(max-height:820px)]:leading-[0.75] font-black font-display tracking-tighter text-white w-full flex justify-between uppercase">
               <span>D</span><span>J</span><span className="ml-[0.1em]">M</span><span>I</span><span>S</span><span>S</span><span className="ml-[0.1em]">H</span><span>A</span><span>Z</span><span>E</span>
             </div>
           </div>
@@ -93,7 +93,7 @@ export function CityHero({
           </div>
 
           {/* Location Tagline */}
-          <p className={cn("text-lg md:text-xl text-white/80 max-w-xl mx-auto", shadow)}>
+          <p className={cn("text-lg md:text-xl text-white/80 max-w-xl lg:[@media(max-height:820px)]:max-w-2xl mx-auto", shadow)}>
             {tagline}
           </p>
 

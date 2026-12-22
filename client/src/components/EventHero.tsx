@@ -35,7 +35,7 @@ export function EventHero({
       </div>
 
       <div className="relative z-10 flex flex-col items-center justify-end pt-[max(240px,calc(100svh-364px))] sm:pt-4 sm:min-h-[calc(100dvh-56px)] pb-12 sm:pb-14 md:pb-16 lg:pb-14 px-4 sm:px-6">
-        <div className="w-full max-w-2xl text-center">
+        <div className="w-full max-w-2xl lg:max-w-[720px] text-center">
           {/* Brand lettering: decorative, not the document heading. */}
           <div className="text-[12vw] sm:text-[10vw] md:text-[8vw] lg:text-[5.5vw] leading-none lg:[@media(max-height:950px)]:leading-[0.8] font-black font-display tracking-tighter text-white flex justify-center gap-[0.03em] uppercase mb-1">
             <span>D</span><span>J</span><span className="ml-[0.08em]">M</span><span>I</span><span>S</span><span>S</span><span className="ml-[0.08em]">H</span><span>A</span><span>Z</span><span>E</span>
