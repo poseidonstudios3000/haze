@@ -1,8 +1,6 @@
-import { useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { FooterCTA } from "@/components/FooterCTA";
 import { FAQ } from "@/components/FAQ";
-import { getSeoPage } from "@shared/seo";
 import type { FAQContent } from "@/hooks/use-event-content";
 
 // Standalone /faq content — general questions across all markets. City-specific
@@ -65,10 +63,6 @@ const FAQ_PAGE_CONTENT: FAQContent = {
 };
 
 export default function Faq() {
-  useEffect(() => {
-    document.title = getSeoPage("/faq").title;
-  }, []);
-
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden pt-14">
       <Navbar />

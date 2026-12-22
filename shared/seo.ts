@@ -43,7 +43,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/",
     title: "DJ Miss Haze | Event DJ & MC in Chicago, Dallas and Denver",
     description:
-      "Event DJ and MC for corporate events, weddings and private parties in Chicago, Dallas-Fort Worth, Denver and beyond. Live-mixed sets with human connection meets premium production.",
+      "Event DJ and MC for weddings, corporate events and private parties in Chicago, Dallas and Denver. 1,000+ events played. Read my 5-star reviews.",
     priority: "1.0",
     changefreq: "weekly",
   },
@@ -51,7 +51,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/wedding-dj",
     title: "Wedding DJ & MC | DJ Miss Haze | Chicago, Dallas, Denver",
     description:
-      "Wedding DJ and MC for Chicago, Dallas-Fort Worth, Denver, and destination weddings. DJ Miss Haze delivers ceremony-to-afterparty music, live mixing, announcements, and dance-floor energy.",
+      "Your wedding DJ and MC in Chicago, Dallas and Denver. One person on the decks and the mic, around 500 weddings played. Read my 5-star reviews.",
     eventLayout: "wedding",
     serviceName: "Wedding DJ & MC",
     priority: "0.9",
@@ -71,7 +71,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/private-event-dj",
     title: "Private Event DJ & MC | DJ Miss Haze | Chicago, Dallas, Denver",
     description:
-      "Private event DJ and MC for birthdays, anniversaries, holiday parties, and exclusive celebrations in Chicago, Dallas-Fort Worth, Denver, and destination locations.",
+      "Birthdays, anniversaries and holiday parties in Chicago, Dallas and Denver. I DJ and MC, with sound, mic and lighting included. Get a quick quote.",
     eventLayout: "private_event",
     serviceName: "Private Event DJ & MC",
     priority: "0.8",
@@ -81,7 +81,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/event-dj",
     title: "Brand Activation DJ & Event MC | DJ Miss Haze",
     description:
-      "DJ and MC for brand activations, PR events, launches, influencer events, galas, and high-profile event experiences in Chicago, Dallas-Fort Worth, Denver, and beyond.",
+      "Brand activation DJ and MC for launches, PR and influencer events in Chicago, Dallas and Denver. I've played for Converse. Get a quick quote.",
     eventLayout: "pr_show",
     serviceName: "Brand Activation DJ & MC",
     priority: "0.8",
@@ -111,7 +111,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/denver-dj",
     title: "Denver DJ & MC | Weddings, Corporate Events, Private Parties",
     description:
-      "Denver DJ and MC for weddings, work events and parties, in the city or up in the mountains. Book a free 30-minute call and tell me what you're planning.",
+      "Denver DJ and MC for weddings, work events and parties, in the city or up in the mountains. Book a 30-minute call and tell me what you're planning.",
     city: "Denver",
     state: "CO",
     priority: "0.8",
@@ -133,7 +133,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/dallas-wedding-dj",
     title: "Dallas Wedding DJ & MC | DJ Miss Haze",
     description:
-      "Dallas wedding DJ and MC for ballrooms, barns and ranches across DFW. I bring sound, mic and lighting. Book a free 30-minute call to plan your music.",
+      "Dallas wedding DJ and MC for ballrooms, barns and ranches across DFW. I bring sound, mic and lighting. Book a 30-minute call to plan your music.",
     eventLayout: "wedding",
     serviceName: "Wedding DJ & MC",
     city: "Dallas",
@@ -145,7 +145,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/denver-wedding-dj",
     title: "Denver Wedding DJ & MC | DJ Miss Haze",
     description:
-      "Denver wedding DJ and MC, from downtown to Vail, Estes Park and Breckenridge. I keep a full set of gear in Colorado. Read my reviews and check your date.",
+      "From downtown Denver to Vail and Estes Park, I DJ and MC your wedding. I keep a full set of gear in Colorado. Read my reviews and check your date.",
     eventLayout: "wedding",
     serviceName: "Wedding DJ & MC",
     city: "Denver",
@@ -157,7 +157,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/chicago-corporate-event-dj",
     title: "Chicago Corporate Event DJ & MC | DJ Miss Haze",
     description:
-      "Chicago corporate event DJ and MC for galas, conferences and holiday parties. Trusted by Converse and the University of Chicago. Get a quick quote.",
+      "Planning a gala, conference or holiday party in Chicago? I DJ and MC corporate events. Trusted by Converse and the University of Chicago. Get a quote.",
     eventLayout: "corporate_event",
     serviceName: "Corporate Event DJ & MC",
     city: "Chicago",
@@ -169,7 +169,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/dallas-corporate-event-dj",
     title: "Dallas Corporate Event DJ & MC | DJ Miss Haze",
     description:
-      "Corporate event DJ and MC in Dallas, Plano and Frisco. I run the music and the mic for awards nights and company parties. Insured. Ask for a quick quote.",
+      "Awards night or company party in Dallas, Plano or Frisco? I'm your corporate event DJ and MC in one, fully insured. Ask for a quick quote.",
     eventLayout: "corporate_event",
     serviceName: "Corporate Event DJ & MC",
     city: "Dallas",
@@ -181,7 +181,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/denver-corporate-event-dj",
     title: "Denver Corporate Event DJ & MC | DJ Miss Haze",
     description:
-      "Corporate event DJ and MC in Denver. I've played a gala at the Denver Art Museum. Read my reviews or book a free 30-minute call about your event.",
+      "My Denver corporate events include a gala at the Denver Art Museum. I DJ and MC, fully insured. Read my reviews or book a 30-minute call.",
     eventLayout: "corporate_event",
     serviceName: "Corporate Event DJ & MC",
     city: "Denver",
@@ -193,7 +193,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/destination-dj",
     title: "Destination Wedding & Event DJ | DJ Miss Haze",
     description:
-      "Destination wedding and event DJ and MC from Chicago, Dallas and Denver, available for events across the U.S. and abroad.",
+      "Destination DJ and MC for weddings and events across the U.S. and abroad. I travel from Chicago, Dallas and Denver. Send your date for a quick quote.",
     linkGroup: "locations",
     priority: "0.7",
     changefreq: "monthly",
@@ -202,7 +202,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/event-rentals",
     title: "Event Rentals: Photo Booths, Sound & More | DJ Miss Haze",
     description:
-      "Event rentals in Chicago, Dallas-Fort Worth and Denver: sound systems, microphones, audio guestbooks, 360 and classic photo booths and CO2 cannons.",
+      "Rent a photo booth, sound system, audio guestbook or CO2 cannons in Chicago, Dallas-Fort Worth and Denver. Book me as your DJ too and get a discount.",
     label: "Event Rentals",
     linkGroup: "services",
     priority: "0.7",
@@ -212,7 +212,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/event-resources",
     title: "Event Resources: Chicago, Dallas & Denver | DJ Miss Haze",
     description:
-      "Wedding and event venues, planners, photographers and vendors in Chicago, Dallas-Fort Worth and Denver that DJ Miss Haze works with.",
+      "Need a venue, planner or photographer? These are the event vendors I work with in Chicago, Dallas-Fort Worth and Denver. Browse the list by city.",
     label: "Event Resources",
     linkGroup: "resources",
     priority: "0.6",
@@ -222,7 +222,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/event-resources/chicago",
     title: "Chicago Event Venues & Vendors | DJ Miss Haze",
     description:
-      "Venues, wedding planners, photographers and other event vendors in Chicago and across Illinois that DJ Miss Haze works with.",
+      "Venues, planners, photographers and videographers I work with for events in Chicago, the suburbs and across Illinois. Plus my local tips.",
     linkGroup: "resources",
     breadcrumbs: [
       { name: "Home", path: "/" },
@@ -236,7 +236,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/event-resources/dallas-fort-worth",
     title: "Dallas-Fort Worth Event Venues & Vendors | DJ Miss Haze",
     description:
-      "Venues, photographers and other event vendors in Dallas, Fort Worth and across North Texas that DJ Miss Haze works with.",
+      "Looking for an event venue in Dallas or Fort Worth? See the venues, photographers and vendors I work with across North Texas, all on one page.",
     linkGroup: "resources",
     breadcrumbs: [
       { name: "Home", path: "/" },
@@ -250,7 +250,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/event-resources/denver",
     title: "Denver Event Venues & Vendors | DJ Miss Haze",
     description:
-      "Denver wedding venues, planners, photographers and trusted event vendors across Colorado that DJ Miss Haze works with.",
+      "Mountain or city wedding? See the venues, planners and photographers I work with in Denver, Estes Park, Northern Colorado and the foothills.",
     linkGroup: "resources",
     breadcrumbs: [
       { name: "Home", path: "/" },
@@ -264,7 +264,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/faq",
     title: "Wedding & Event DJ FAQ | DJ Miss Haze",
     description:
-      "Answers on booking, pricing, equipment, travel and planning for weddings and events in Chicago, Dallas-Fort Worth and Denver. From DJ Miss Haze.",
+      "How much does a DJ cost, and when should you book? My answers on pricing, travel and gear for weddings and events in Chicago, Dallas and Denver.",
     priority: "0.7",
     changefreq: "monthly",
   },
@@ -393,6 +393,20 @@ export interface SeoOverride {
   description?: string;
 }
 
+/** Overrides keyed by page path. */
+export type SeoOverrideMap = Record<string, SeoOverride>;
+
+/** Collects the "seo:<path>" rows out of the site_content table. */
+export function getSeoOverrideMap(
+  rows: { sectionKey: string; content: unknown }[],
+): SeoOverrideMap {
+  return Object.fromEntries(
+    rows
+      .filter((row) => row.sectionKey.startsWith("seo:"))
+      .map((row) => [row.sectionKey.slice(4), row.content as SeoOverride]),
+  );
+}
+
 export function applySeoOverride(page: SeoPage, override?: SeoOverride | null): SeoPage {
   if (!override) return page;
   const title = override.title?.trim();
@@ -463,6 +477,17 @@ export function normalizePath(pathname: string) {
 export function getSeoPage(pathname: string): SeoPage {
   const normalized = normalizePath(pathname);
   return SEO_PAGES.find((page) => page.path === normalized) || SEO_PAGES[0];
+}
+
+/**
+ * Page record for the head of a given URL, with the owner's admin overrides
+ * applied. Unlike getSeoPage, an unknown path resolves to the 404 page, so a
+ * missing page never carries the homepage's metadata.
+ */
+export function getSeoMetaPage(pathname: string, overrides?: SeoOverrideMap): SeoPage {
+  const path = normalizePath(pathname);
+  const page = SEO_PAGES.find((entry) => entry.path === path);
+  return page ? applySeoOverride(page, overrides?.[path]) : NOT_FOUND_PAGE;
 }
 
 export function getEventLayoutForPath(pathname: string): EventLayout | null {
@@ -635,8 +660,20 @@ function renderThemeBootstrap(page: SeoPage): string {
     </script>`;
 }
 
-export function injectSeoMeta(html: string, page: SeoPage) {
-  const replacement = `    <!-- SEO_META_START -->\n${renderSeoMeta(page)}\n    <!-- SEO_META_END -->`;
+/** Id of the inline JSON that hands the admin overrides to the client. */
+export const SEO_OVERRIDES_ID = "seo-overrides";
+
+// The client bundle only knows the defaults in SEO_PAGES. Every page therefore
+// carries the overrides of all pages, so the head stays right when a visitor
+// clicks through to a page with an override (see use-route-meta.ts).
+function renderSeoOverrides(overrides: SeoOverrideMap) {
+  if (Object.keys(overrides).length === 0) return "";
+  const json = JSON.stringify(overrides).replace(/</g, "\\u003c");
+  return `\n    <script type="application/json" id="${SEO_OVERRIDES_ID}">${json}</script>`;
+}
+
+export function injectSeoMeta(html: string, page: SeoPage, overrides: SeoOverrideMap = {}) {
+  const replacement = `    <!-- SEO_META_START -->\n${renderSeoMeta(page)}${renderSeoOverrides(overrides)}\n    <!-- SEO_META_END -->`;
   return html
     .replace(
       /    <!-- SEO_META_START -->[\s\S]*?    <!-- SEO_META_END -->/,

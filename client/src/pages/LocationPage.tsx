@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "wouter";
 import { MapPin, ArrowRight } from "lucide-react";
 import { getServicePagesForCity, getSeoPageLabel, getLocationForCity } from "@shared/seo";
@@ -35,8 +34,6 @@ type LocationData = {
   state: string;
   tagline: string;
   description: string;
-  seoTitle: string;
-  seoDescription: string;
 };
 
 const locations: Record<string, LocationData> = {
@@ -45,24 +42,18 @@ const locations: Record<string, LocationData> = {
     state: "IL",
     tagline: "The Windy City's Premier Event DJ",
     description: "Bringing high-energy vibes to Chicago weddings, corporate events, and private parties throughout the Chicagoland area.",
-    seoTitle: "Chicago DJ | Event DJ & MC | DJ Miss Haze",
-    seoDescription: "Professional event DJ services in Chicago, IL. DJ Miss Haze specializes in weddings, corporate events, and private parties throughout Chicagoland.",
   },
   dallas: {
     city: "Dallas",
     state: "TX",
     tagline: "Dallas-Fort Worth's Elite Event DJ",
     description: "Elevating DFW events with curated music experiences for weddings, galas, and exclusive private celebrations.",
-    seoTitle: "Dallas DJ | Event DJ & MC | DJ Miss Haze",
-    seoDescription: "Professional event DJ services in Dallas-Fort Worth, TX. DJ Miss Haze brings high-energy, sophisticated music to weddings and corporate events.",
   },
   denver: {
     city: "Denver",
     state: "CO",
     tagline: "The Mile High City's Go-To Event DJ",
     description: "You can now host a raving party in Denver and across Colorado, from fancy downtown rooftops to intimate or large gatherings in Colorado's mountains: celebrate your corporate event, private event and wedding in style.",
-    seoTitle: "Denver DJ | Event DJ & MC | DJ Miss Haze",
-    seoDescription: "Professional event DJ services in Denver, CO. DJ Miss Haze delivers curated music experiences for weddings, corporate events, and private parties.",
   },
 };
 
@@ -76,10 +67,6 @@ export default function LocationPage({ location }: LocationPageProps) {
   // Hub content for this city (defaults + any DB overrides). Empty for cities
   // not populated yet (Dallas, Denver), which keeps their current behavior.
   const cityHub = useCityContent(location, "hub");
-
-  useEffect(() => {
-    document.title = locationData.seoTitle;
-  }, [locationData.seoTitle]);
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden pt-14">

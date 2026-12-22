@@ -8,7 +8,6 @@ import { CompactBookingForm } from "@/components/CompactBookingForm";
 import { HeroPhoto } from "@/components/HeroPhoto";
 import { ClientLogos } from "@/components/ClientLogos";
 import { EditorialFeature, LocationBento } from "@/components/HomeShowcase";
-import { getSeoPage } from "@shared/seo";
 import { homeContent } from "@/content/home";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -146,10 +145,6 @@ function EventButton({ data }: { data: EventButtonData }) {
 
 export default function Landing() {
   const buttonsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    document.title = getSeoPage("/").title || "DJ Miss Haze | Premium Event DJ & MC";
-  }, []);
 
   useEffect(() => {
     const container = buttonsRef.current;
