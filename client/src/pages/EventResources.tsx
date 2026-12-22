@@ -10,7 +10,6 @@ import { GoogleReviews } from "@/components/GoogleReviews";
 import { GalleryPreview } from "@/components/GalleryPreview";
 import { useTheme } from "@/context/ThemeContext";
 import { useEventContent, layoutToEventType } from "@/hooks/use-event-content";
-import { usePageTitle } from "@/hooks/use-page-title";
 import { eventResourcesContent as content } from "@/content/event-resources";
 import { homeContent } from "@/content/home";
 
@@ -18,7 +17,6 @@ import { homeContent } from "@/content/home";
 // one side, heading and button on the other), alternating sides.
 
 export default function EventResources() {
-  usePageTitle("/event-resources");
   const { layout } = useTheme();
   const { content: eventContent } = useEventContent(layoutToEventType(layout));
   // The wedding reviews name venues on these lists (LUXBAR, NYLO Plano, Estes

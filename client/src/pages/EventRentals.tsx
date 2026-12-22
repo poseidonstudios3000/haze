@@ -12,7 +12,6 @@ import { GoogleReviews } from "@/components/GoogleReviews";
 import { GalleryPreview } from "@/components/GalleryPreview";
 import { useTheme } from "@/context/ThemeContext";
 import { useEventContent, layoutToEventType } from "@/hooks/use-event-content";
-import { usePageTitle } from "@/hooks/use-page-title";
 import { useReveal } from "@/hooks/use-reveal";
 import { eventRentalsContent as content, type RentalItem } from "@/content/event-rentals";
 import { homeContent } from "@/content/home";
@@ -91,7 +90,6 @@ function RentalCard({ item }: { item: RentalItem }) {
 }
 
 export default function EventRentals() {
-  usePageTitle("/event-rentals");
   const { layout } = useTheme();
   const { content: eventContent } = useEventContent(layoutToEventType(layout));
   const cardsRef = useReveal<HTMLElement>();

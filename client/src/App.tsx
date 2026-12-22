@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import { Footer } from "@/components/Footer";
 import { getSeoPage } from "@shared/seo";
 import { useContactLinkTracking } from "@/lib/analytics";
+import { useRouteMeta } from "@/hooks/use-route-meta";
 import { markFirstRenderDone } from "@/lib/first-render";
 import Home from "@/pages/Home";
 import Landing from "@/pages/Landing";
@@ -77,6 +78,12 @@ function ScrollToTop() {
   return null;
 }
 
+// Head tags (title, description, canonical, og, twitter) per route. Renders nothing.
+function RouteMeta() {
+  useRouteMeta();
+  return null;
+}
+
 // GA4 click_phone / click_email for every tel: and mailto: link. Renders nothing.
 function ContactLinkTracking() {
   useContactLinkTracking();
@@ -101,6 +108,7 @@ function App() {
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
+          <RouteMeta />
           <ScrollToTop />
           <ContactLinkTracking />
           <Router />

@@ -12,7 +12,6 @@ import { FAQ } from "@/components/FAQ";
 import { useTheme } from "@/context/ThemeContext";
 import { useEventContent, layoutToEventType } from "@/hooks/use-event-content";
 import { useSiteImages } from "@/hooks/use-site-images";
-import { usePageTitle } from "@/hooks/use-page-title";
 import { getPlanningLinks } from "@/content/planning-links";
 import { destinationContent as content, type DestinationListSection } from "@/content/destination";
 
@@ -53,7 +52,6 @@ function DestinationList({
 }
 
 export default function Destination() {
-  usePageTitle("/destination-dj");
   const { layout } = useTheme();
   const { content: eventContent } = useEventContent(layoutToEventType(layout));
   const { getImage } = useSiteImages();

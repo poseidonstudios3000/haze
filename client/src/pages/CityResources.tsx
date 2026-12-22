@@ -12,7 +12,6 @@ import { GoogleReviews } from "@/components/GoogleReviews";
 import { VibeReel } from "@/components/VibeReel";
 import { useTheme } from "@/context/ThemeContext";
 import { useCityContent, useEventContent, layoutToEventType } from "@/hooks/use-event-content";
-import { usePageTitle } from "@/hooks/use-page-title";
 import { useReveal } from "@/hooks/use-reveal";
 import { homeContent } from "@/content/home";
 import type { CityResourcesContent, ResourceGroup, ResourceItem } from "@/content/types";
@@ -105,7 +104,6 @@ function ResourceGroups({ heading, groups }: { heading: string; groups: Resource
 }
 
 export default function CityResources({ content }: { content: CityResourcesContent }) {
-  usePageTitle(content.path);
   const { layout } = useTheme();
   const { content: eventContent } = useEventContent(layoutToEventType(layout));
   const hub = useCityContent(content.city, "hub");

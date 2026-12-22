@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { MapPin } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -31,7 +31,6 @@ import { PlanningLinks } from "@/components/PageSections";
 import { AboutSection, AlsoServing, MantraSection, StarTicker } from "@/components/EventSections";
 import { getPlanningLinks } from "@/content/planning-links";
 import {
-  getSeoPage,
   getCityHubPath,
   getCityPagesForLayout,
   getLocationForCity,
@@ -57,13 +56,6 @@ const heroAltText: Record<string, string> = {
   wedding: "DJ Miss Haze Wedding DJ and MC in Chicago, Dallas, Denver",
   private_event: "DJ Miss Haze Private Event DJ in Chicago, Dallas, Denver",
   pr_show: "DJ Miss Haze Event DJ and MC for Brand Activations and PR Events",
-};
-
-const pageTitles: Record<string, string> = {
-  corporate_event: "Corporate Event DJ & MC | DJ Miss Haze | Chicago, Dallas, Denver",
-  wedding: "Wedding DJ & MC | DJ Miss Haze | Chicago, Dallas, Denver",
-  private_event: "Private Event DJ & MC | DJ Miss Haze | Chicago, Dallas, Denver",
-  pr_show: "Event DJ & MC | DJ Miss Haze | Brand Activations & PR Events",
 };
 
 const layoutToFormEventType: Record<string, string> = {
@@ -98,11 +90,6 @@ export default function Home({ city }: { city?: string }) {
   const isWedding = layout === "wedding";
   const isPrivate = layout === "private_event";
   const isOther = layout === "pr_show";
-
-  useEffect(() => {
-    const routeTitle = getSeoPage(window.location.pathname).title;
-    document.title = routeTitle || pageTitles[layout] || "DJ Miss Haze | Premium Event DJ & MC";
-  }, [layout]);
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden pt-14">

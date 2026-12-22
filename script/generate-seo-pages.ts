@@ -7,7 +7,7 @@ import {
   SITE_URL,
   injectSeoMeta,
   applySeoOverride,
-  type SeoOverride,
+  getSeoOverrideMap,
 } from "../shared/seo";
 import { storage } from "../server/storage";
 
@@ -24,17 +24,11 @@ function writeRouteHtml(routePath: string, html: string) {
   fs.writeFileSync(path.join(outputDir, "index.html"), html);
 }
 
-const siteContentRows = await storage.getSiteContent();
-const overridesByPath = new Map<string, SeoOverride>();
-for (const row of siteContentRows) {
-  if (row.sectionKey.startsWith("seo:")) {
-    overridesByPath.set(row.sectionKey.slice(4), row.content as SeoOverride);
-  }
-}
+const overrides = getSeoOverrideMap(await storage.getSiteContent());
 
 for (const basePage of SEO_PAGES) {
-  const page = applySeoOverride(basePage, overridesByPath.get(basePage.path));
-  const html = injectSeoMeta(baseHtml, page);
+  const page = applySeoOverride(basePage, overrides[basePage.path]);
+  const html = injectSeoMeta(baseHtml, page, overrides);
   if (page.path === "/") {
     fs.writeFileSync(indexPath, html);
   } else {
@@ -48,7 +42,7 @@ for (const basePage of SEO_PAGES) {
 // client-rendered by the NotFound route (same as any other page).
 fs.writeFileSync(
   path.join(distPublicDir, "404.html"),
-  injectSeoMeta(baseHtml, NOT_FOUND_PAGE),
+  injectSeoMeta(baseHtml, NOT_FOUND_PAGE, overrides),
 );
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
