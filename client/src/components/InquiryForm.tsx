@@ -247,11 +247,14 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                 </Field>
               </div>
 
-              {/* Honeypot: off screen and out of the tab order, only bots fill it in. */}
+              {/* Honeypot: off screen and out of the tab order, only bots fill it in.
+                  readOnly because browsers never autofill read-only fields, while
+                  Chrome can ignore autocomplete="off". Bots that post the form
+                  directly still fill it in. */}
               <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
                 <label>
                   Leave this field blank
-                  <input type="text" tabIndex={-1} autoComplete="off" {...form.register(INQUIRY_HONEYPOT)} />
+                  <input type="text" readOnly tabIndex={-1} autoComplete="off" {...form.register(INQUIRY_HONEYPOT)} />
                 </label>
               </div>
 
