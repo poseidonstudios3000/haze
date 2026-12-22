@@ -1,4 +1,5 @@
 import { Calendar, Video } from "lucide-react";
+import { scrollToInquiryForm } from "@/lib/inquiry-form";
 import { useTheme } from "@/context/ThemeContext";
 
 export function FooterCTA() {
@@ -29,11 +30,7 @@ export function FooterCTA() {
             href="#" 
             onClick={(e) => {
               e.preventDefault();
-              // Pages with the booking form further down (destination, rentals)
-              // mark it id="inquire"; everywhere else the form is in the hero.
-              const form = document.getElementById("inquire");
-              if (form) form.scrollIntoView({ behavior: "smooth", block: "start" });
-              else window.scrollTo({ top: 0, behavior: "smooth" });
+              scrollToInquiryForm();
             }}
             className="flex-1 md:flex-none h-7 px-3 rounded-full bg-white text-black text-xs font-bold hover:bg-gray-200 transition-colors flex items-center justify-center gap-1 beam-effect"
             data-testid="link-book-now"

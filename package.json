@@ -14,7 +14,8 @@
     "check": "tsc --noEmit",
     "verify": "npm run check && npm run build",
     "verify:placeholder": "npm run check && npm run build:placeholder",
-    "db:push": "drizzle-kit push"
+    "db:push": "drizzle-kit push",
+    "db:migrate": "tsx script/migrate.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

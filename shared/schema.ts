@@ -3,13 +3,12 @@ import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
 // === ROLES ===
-// "owner" has no login path in this app (owner manages the site via GitHub + Vercel directly).
-// It's kept as a permission tier so requireRole() gating stays meaningful if that ever changes.
+// "owner" is the only role that can read booking inquiries; it can do everything else too.
 export const ROLES = ["owner", "seo", "content"] as const;
 export type Role = (typeof ROLES)[number];
 
-// SEO and Content log in with a shared per-role password set via Vercel env vars
-// (SEO_PASSWORD / CONTENT_PASSWORD) — no accounts table, matches how ADMIN_PASSWORD already works.
+// Each role logs in with a shared password set via Vercel env vars
+// (OWNER_PASSWORD / SEO_PASSWORD / CONTENT_PASSWORD). There is no accounts table.
 
 // === AUDIT LOG SCHEMA ===
 export const auditLog = pgTable("audit_log", {
@@ -54,6 +53,10 @@ export const inquiries = pgTable("inquiries", {
   name: text("name").notNull(),
   email: text("email"),
   phone: text("phone"),
+  // Null on inquiries sent before the "Check Your Date" form.
+  guestCount: text("guest_count"),
+  budget: text("budget"),
+  message: text("message"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -68,7 +71,19 @@ export const posts = pgTable("posts", {
 });
 
 // === SCHEMAS ===
-export const insertInquirySchema = createInsertSchema(inquiries).omit({ id: true, createdAt: true });
+// The form requires guest count, budget and email itself. Here they stay optional,
+// so a visitor who still has the old form open during a deploy isn't turned away.
+const requiredText = (label: string, max: number) =>
+  z.string().trim().min(1, `${label} is required`).max(max, `${label} is too long`);
+export const insertInquirySchema = createInsertSchema(inquiries)
+  .omit({ id: true, createdAt: true })
+  .extend({
+    eventType: requiredText("Event type", 100),
+    location: requiredText("City & venue", 500),
+    date: requiredText("Event date", 40),
+    name: requiredText("Name", 200),
+    message: z.string().max(5000, "Your message is too long").nullish(),
+  });
 export const insertPostSchema = createInsertSchema(posts).omit({ id: true, createdAt: true });
 export const insertCorporateContentSchema = createInsertSchema(corporateContent).omit({ id: true, updatedAt: true });
 export const updateCorporateContentSchema = z.object({

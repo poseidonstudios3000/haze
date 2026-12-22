@@ -132,7 +132,6 @@ export default function CityResources({ content }: { content: CityResourcesConte
         label={content.heading}
         badge={content.hero.badge}
         tagline={content.intro}
-        defaultLocation={content.city}
         overlay="dark"
         textShadow
       />

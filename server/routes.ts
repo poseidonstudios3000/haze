@@ -8,7 +8,9 @@ import multer from "multer";
 import path from "path";
 import fs from "fs";
 import cookieSession from "cookie-session";
-import type { Role } from "../shared/schema.js";
+import type { InsertInquiry, Inquiry, Role } from "../shared/schema.js";
+import { getInquiryDetails, INQUIRY_HONEYPOT } from "../shared/inquiry.js";
+import { BUSINESS_EMAIL } from "../shared/seo.js";
 import { PUBLIC_SEO_PAGES, type SeoOverride } from "../shared/seo.js";
 
 const UPLOADS_DIR = process.env.VERCEL
@@ -60,6 +62,75 @@ function getEmailRecipients(envValue: string | undefined, fallback: string[]) {
   return envValue
     ? envValue.split(",").map((email) => email.trim()).filter(Boolean)
     : fallback;
+}
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// Visitors type these values, so they are escaped: otherwise anything that looks
+// like a tag would disappear from the email.
+function renderInquiryEmail(inquiry: InsertInquiry, saved: boolean) {
+  const rows = getInquiryDetails(inquiry)
+    .map(({ label, value }) => `<p><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value).replace(/\r?\n/g, "<br>")}</p>`)
+    .join("\n");
+  return `
+    <h2>New Booking Inquiry</h2>
+    ${rows}
+    ${saved ? "" : "<p><strong>Please keep this email:</strong> the inquiry could not be saved in the website's database.</p>"}
+    <hr>
+    <p style="color: #888; font-size: 12px;">Submitted on ${new Date().toLocaleString()}</p>
+  `;
+}
+
+// Together these stay below the 30 seconds Vercel gives a request, so a database
+// that hangs instead of failing still leaves time to send the email.
+const INQUIRY_DB_TIMEOUT_MS = 10_000;
+const INQUIRY_EMAIL_TIMEOUT_MS = 12_000;
+
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  let timer: NodeJS.Timeout;
+  const timeout = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} took longer than ${ms / 1000}s`)), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+/**
+ * Answers with a 500 if a route handler fails. Express 4 doesn't catch errors of
+ * async handlers, so a database error would crash the server, including an
+ * inquiry that is being sent at that moment.
+ */
+function safely(handler: (req: Request, res: Response) => Promise<unknown>) {
+  return (req: Request, res: Response) => {
+    handler(req, res).catch((err) => {
+      console.error(`[ERROR] ${req.method} ${req.path}:`, err);
+      if (!res.headersSent) res.status(500).json({ message: "Internal server error" });
+    });
+  };
+}
+
+/** Sends the notification email for a new inquiry. Throws if it was not accepted. */
+async function sendInquiryEmail(inquiry: InsertInquiry, saved: boolean) {
+  if (!process.env.RESEND_API_KEY) throw new Error("RESEND_API_KEY is not configured");
+
+  const recipients = getEmailRecipients(process.env.BOOKING_ALERT_TO, [
+    "poseidonstudios3000@gmail.com",
+    "info@djmisshaze.com",
+  ]);
+  // Resend reports failures in `error` instead of throwing.
+  const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
+    from: process.env.RESEND_FROM || "DJ Miss Haze Bookings <bookings@djmisshaze.com>",
+    to: recipients,
+    subject: `New Booking Inquiry: ${inquiry.eventType} in ${inquiry.location}`.replace(/\s+/g, " "),
+    html: renderInquiryEmail(inquiry, saved),
+  });
+  if (error) throw new Error(error.message);
+  console.log(`[EMAIL] Booking inquiry sent to ${recipients.join(", ")}`);
 }
 
 function isCronAuthorized(req: Request) {
@@ -162,17 +233,23 @@ export async function registerRoutes(
     }
   });
 
-  seedDatabase();
+  // Not awaited. Without the catch, a database outage would crash the server here
+  // and take the inquiry form down with it.
+  seedDatabase().catch((err) => console.error("[DB ERROR] Seeding posts failed:", err));
 
-  app.post("/api/admin/login", async (req, res) => {
+  app.post("/api/admin/login", safely(async (req, res) => {
     const parsed = z
-      .object({ role: z.enum(["seo", "content"]), password: z.string().min(1) })
+      .object({ role: z.enum(["owner", "seo", "content"]), password: z.string().min(1) })
       .safeParse(req.body);
     if (!parsed.success) {
       return res.status(400).json({ message: "Role and password are required" });
     }
 
-    const expected = parsed.data.role === "seo" ? process.env.SEO_PASSWORD : process.env.CONTENT_PASSWORD;
+    const expected = {
+      owner: process.env.OWNER_PASSWORD,
+      seo: process.env.SEO_PASSWORD,
+      content: process.env.CONTENT_PASSWORD,
+    }[parsed.data.role];
     if (!expected || parsed.data.password !== expected) {
       return res.status(401).json({ message: "Invalid role or password" });
     }
@@ -181,7 +258,7 @@ export async function registerRoutes(
     await storage.createAuditLogEntry({ actor: parsed.data.role, action: "login" });
 
     res.json({ success: true, role: parsed.data.role });
-  });
+  }));
 
   app.post("/api/admin/logout", (req, res) => {
     req.session = null;
@@ -191,20 +268,21 @@ export async function registerRoutes(
   app.get("/api/admin/session", (req, res) => {
     const session = req.session as any;
     if (!session?.role) {
-      return res.json({ isAuthenticated: false });
+      // Lets the login form leave out the Owner role until its password is set.
+      return res.json({ isAuthenticated: false, ownerLoginEnabled: !!process.env.OWNER_PASSWORD });
     }
     res.json({ isAuthenticated: true, role: session.role });
   });
 
-  app.get("/api/admin/audit-log", requireRole("owner"), async (_req, res) => {
+  app.get("/api/admin/audit-log", requireRole("owner"), safely(async (_req, res) => {
     const entries = await storage.getAuditLog(200);
     res.json(entries);
-  });
+  }));
 
-  app.get(api.inquiries.list.path, requireRole("owner"), async (_req, res) => {
+  app.get(api.inquiries.list.path, requireRole("owner"), safely(async (_req, res) => {
     const inquiries = await storage.getInquiries();
     res.json(inquiries);
-  });
+  }));
 
   app.get("/api/health/booking-form", async (req, res) => {
     if (!isCronAuthorized(req)) {
@@ -253,6 +331,9 @@ export async function registerRoutes(
         name: `Backend Health Monitor ${checkedAt.toISOString()}`,
         email: "poseidonstudios3000@gmail.com",
         phone: "",
+        guestCount: "Under 50",
+        budget: "Not sure yet",
+        message: "Automated health check",
       });
 
       const created = await storage.createInquiry(syntheticInquiry);
@@ -297,58 +378,45 @@ export async function registerRoutes(
 
   app.post(api.inquiries.create.path, async (req, res) => {
     try {
-      const input = api.inquiries.create.input.parse(req.body);
-
-      if (process.env.NODE_ENV === "production" && !process.env.RESEND_API_KEY) {
-        return res.status(503).json({
-          message: "Inquiry email delivery is not configured",
+      // Honeypot: invisible to people, bots fill it in. Answer with an error and
+      // not a fake success, so a person caught by mistake knows to write instead.
+      if (req.body?.[INQUIRY_HONEYPOT]) {
+        return res.status(400).json({
+          message: `Your inquiry couldn't be sent. Please email ${BUSINESS_EMAIL} instead.`,
         });
       }
 
-      const inquiry = await storage.createInquiry(input);
+      const input = api.inquiries.create.input.parse(req.body);
 
-      if (process.env.RESEND_API_KEY) {
-        const resend = new Resend(process.env.RESEND_API_KEY);
-
-        const emailRecipients = getEmailRecipients(process.env.BOOKING_ALERT_TO, [
-          "poseidonstudios3000@gmail.com",
-          "info@djmisshaze.com",
-        ]);
-        const emailFrom =
-          process.env.RESEND_FROM ||
-          "DJ Miss Haze Bookings <bookings@djmisshaze.com>";
-
-        try {
-          await resend.emails.send({
-            from: emailFrom,
-            to: emailRecipients,
-            subject: `New Booking Inquiry: ${input.eventType} in ${input.location}`,
-            html: `
-              <h2>New Booking Inquiry</h2>
-              <p><strong>Name:</strong> ${input.name}</p>
-              <p><strong>Location:</strong> ${input.location}</p>
-              <p><strong>Event Type:</strong> ${input.eventType}</p>
-              <p><strong>Event Date:</strong> ${input.date}</p>
-              <p><strong>Email:</strong> ${input.email || "Not provided"}</p>
-              <p><strong>Phone:</strong> ${input.phone || "Not provided"}</p>
-              <hr>
-              <p style="color: #888; font-size: 12px;">Submitted on ${new Date().toLocaleString()}</p>
-            `,
-          });
-          console.log(`[EMAIL] Booking inquiry sent to ${emailRecipients.join(", ")}`);
-        } catch (emailError) {
-          console.error("[EMAIL ERROR]", emailError);
-          if (process.env.NODE_ENV === "production") {
-            return res.status(502).json({
-              message: "Inquiry email delivery failed",
-            });
-          }
-        }
-      } else {
-        console.log("[EMAIL] RESEND_API_KEY not configured, skipping email");
+      // A lead must never get lost: if the database fails, the email still goes
+      // out and the visitor gets the normal thank-you.
+      let inquiry: Inquiry | undefined;
+      try {
+        inquiry = await withTimeout(storage.createInquiry(input), INQUIRY_DB_TIMEOUT_MS, "Saving the inquiry");
+      } catch (dbError) {
+        console.error("[DB ERROR] Inquiry was NOT saved, relying on the email:", dbError);
       }
 
-      res.status(201).json(inquiry);
+      let emailed = false;
+      try {
+        await withTimeout(sendInquiryEmail(input, !!inquiry), INQUIRY_EMAIL_TIMEOUT_MS, "Sending the inquiry email");
+        emailed = true;
+      } catch (emailError) {
+        console.error("[EMAIL ERROR]", emailError);
+      }
+
+      if (!inquiry && !emailed) {
+        console.error("[INQUIRY LOST] Neither saved nor emailed; the visitor was asked to write an email instead.");
+        return res.status(500).json({ message: `Your inquiry couldn't be sent. Please email ${BUSINESS_EMAIL} instead.` });
+      }
+
+      // Saved but not emailed: nobody gets notified, so in production the visitor
+      // is asked to retry or write. Local development works without an email key.
+      if (!emailed && process.env.NODE_ENV === "production") {
+        return res.status(502).json({ message: "Inquiry email delivery failed" });
+      }
+
+      res.status(201).json(inquiry ?? { success: true });
     } catch (err) {
       if (err instanceof z.ZodError) {
         res.status(400).json({
@@ -361,15 +429,15 @@ export async function registerRoutes(
     }
   });
 
-  app.get(api.posts.list.path, async (req, res) => {
+  app.get(api.posts.list.path, safely(async (req, res) => {
     const posts = await storage.getPosts();
     res.json(posts);
-  });
+  }));
 
-  app.get(api.corporateContent.list.path, async (_req, res) => {
+  app.get(api.corporateContent.list.path, safely(async (_req, res) => {
     const content = await storage.getCorporateContent();
     res.json(content);
-  });
+  }));
 
   app.post(api.corporateContent.update.path, requireRole("seo", "content"), async (req, res) => {
     try {
@@ -396,10 +464,10 @@ export async function registerRoutes(
     }
   });
 
-  app.get("/api/site-content", async (_req, res) => {
+  app.get("/api/site-content", safely(async (_req, res) => {
     const content = await storage.getSiteContent();
     res.json(content);
-  });
+  }));
 
   app.post("/api/admin/site-content", requireRole("seo", "content"), async (req, res) => {
     try {
@@ -426,15 +494,15 @@ export async function registerRoutes(
     }
   });
 
-  app.get("/api/admin/seo-content", requireRole("seo"), async (_req, res) => {
+  app.get("/api/admin/seo-content", requireRole("seo"), safely(async (_req, res) => {
     const rows = await storage.getSiteContent();
     const overrides = rows
       .filter((row) => row.sectionKey.startsWith("seo:"))
       .map((row) => ({ path: row.sectionKey.slice(4), ...(row.content as SeoOverride) }));
     res.json(overrides);
-  });
+  }));
 
-  app.post("/api/admin/seo-content", requireRole("seo"), async (req, res) => {
+  app.post("/api/admin/seo-content", requireRole("seo"), safely(async (req, res) => {
     const parsed = z
       .object({
         path: z.string().min(1),
@@ -465,12 +533,12 @@ export async function registerRoutes(
     }
 
     res.json(content);
-  });
+  }));
 
-  app.get("/api/site-images", async (_req, res) => {
+  app.get("/api/site-images", safely(async (_req, res) => {
     const images = await storage.getSiteImages();
     res.json(images);
-  });
+  }));
 
   app.post("/api/admin/upload", requireRole("content"), upload.single("image"), async (req, res) => {
     try {

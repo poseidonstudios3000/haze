@@ -79,7 +79,6 @@ export default function LocationPage({ location }: LocationPageProps) {
         label={locationData.city ? `${locationData.city} DJ & MC` : "Event DJ & MC"}
         badge={cityHub.hero?.badge ?? `${locationData.city}, ${locationData.state}`}
         tagline={cityHub.hero?.subline ?? locationData.tagline}
-        defaultLocation={location}
       />
 
       {/* 2. Ticker Component */}
