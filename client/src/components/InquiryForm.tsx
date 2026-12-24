@@ -279,7 +279,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                 className="w-full mt-3 h-12 rounded-full text-base uppercase"
                 data-testid="button-inquiry-submit"
               >
-                {form.formState.isSubmitting ? "Sending..." : "Check My Date"}
+                {form.formState.isSubmitting ? "Sending..." : "Submit"}
               </Button>
               <p className={cn("mt-1.5 text-balance text-center text-xs leading-4 text-white/80", TEXT_SHADOW)}>
                 No spam, or bots, ever. Your details are only used to reply to this inquiry.
