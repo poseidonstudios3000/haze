@@ -153,7 +153,6 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
             business day.
           </p>
           <p className={cn("mt-0.5 text-xs leading-4 text-white/80", TEXT_SHADOW)}>
-            Want to skip the email tag?{" "}
             <a
               href={CALENDLY_URL}
               target="_blank"
@@ -161,7 +160,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
               className="font-bold text-primary underline underline-offset-2 hover:no-underline"
               data-testid="link-inquiry-calendly"
             >
-              Grab a 30-minute call here
+              Skip the form and schedule a connect call with me
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
             .
@@ -190,7 +189,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                       {...field}
                       type="text"
                       maxLength={300}
-                      placeholder="Your venue name and city, or just the city if undecided"
+                      placeholder="Venue name and address"
                       className={INPUT_CLASS}
                     />
                   )}
