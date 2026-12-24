@@ -26,6 +26,8 @@ export type SeoPage = {
   excludeFromSitemap?: boolean;
   /** Breadcrumb trail (Home first, this page last). Emitted as BreadcrumbList JSON-LD. */
   breadcrumbs?: { name: string; path: string }[];
+  /** Blog post metadata. Emitted as BlogPosting JSON-LD + og:type=article. */
+  article?: { datePublished: string; category: string };
 };
 
 export const SITE_URL = "https://www.djmisshaze.com";
@@ -266,6 +268,58 @@ export const SEO_PAGES: SeoPage[] = [
     description:
       "How much does a DJ cost, and when should you book? My answers on pricing, travel and gear for weddings and events in Chicago, Dallas and Denver.",
     priority: "0.7",
+    changefreq: "monthly",
+  },
+  {
+    path: "/blog",
+    title: "Blog: Wedding & Event Music Advice | DJ Miss Haze",
+    description:
+      "Wedding and event music advice from 16 years behind the decks: booking questions, dance-floor habits and planning tips for Chicago, Dallas and Denver.",
+    label: "Blog",
+    linkGroup: "resources",
+    priority: "0.7",
+    changefreq: "weekly",
+  },
+  {
+    path: "/blog/engaged-this-christmas-wedding-music-decisions",
+    title: "Engaged This Christmas? Wedding Music Decisions to Make First",
+    description:
+      "Just got engaged over the holidays? A wedding DJ with 16 years behind the decks on the music decisions to make first, from booking early to your do-not-play list.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog" },
+      { name: "Engaged This Christmas?", path: "/blog/engaged-this-christmas-wedding-music-decisions" },
+    ],
+    article: { datePublished: "2026-12-26", category: "Wedding Planning" },
+    priority: "0.6",
+    changefreq: "monthly",
+  },
+  {
+    path: "/blog/6-dj-habits-that-clear-a-dance-floor",
+    title: "6 DJ Habits That Quietly Clear a Dance Floor | DJ Miss Haze",
+    description:
+      "Six DJ habits that empty wedding and corporate dance floors, from playing every song in full to taking every request, and the questions to ask before you book.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog" },
+      { name: "6 DJ Habits That Clear a Dance Floor", path: "/blog/6-dj-habits-that-clear-a-dance-floor" },
+    ],
+    article: { datePublished: "2026-12-24", category: "DJ Tips" },
+    priority: "0.6",
+    changefreq: "monthly",
+  },
+  {
+    path: "/blog/wedding-dj-questions-to-ask-before-you-book",
+    title: "Wedding DJ Questions to Ask Before You Book | DJ Miss Haze",
+    description:
+      "The wedding DJ questions that actually matter, answered honestly: how far ahead to book, DJ and MC, requests, ceremony coverage, backup gear, travel and pricing.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog" },
+      { name: "Wedding DJ Questions to Ask", path: "/blog/wedding-dj-questions-to-ask-before-you-book" },
+    ],
+    article: { datePublished: "2026-12-24", category: "Wedding Planning" },
+    priority: "0.6",
     changefreq: "monthly",
   },
   {
@@ -575,6 +629,21 @@ export function getJsonLd(page: SeoPage) {
     });
   }
 
+  if (page.article) {
+    graph.push({
+      "@type": "BlogPosting",
+      "@id": `${canonical}#article`,
+      headline: page.title,
+      description: page.description,
+      datePublished: page.article.datePublished,
+      articleSection: page.article.category,
+      author: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
+      publisher: { "@id": `${SITE_URL}/#business` },
+      image: OG_IMAGE,
+      mainEntityOfPage: { "@id": `${canonical}#webpage` },
+    });
+  }
+
   if (page.serviceName) {
     graph.push({
       "@type": "Service",
@@ -605,7 +674,7 @@ export function getJsonLd(page: SeoPage) {
 export function renderSeoMeta(page: SeoPage) {
   const canonical = getCanonicalUrl(page);
   const robots = page.noindex ? "noindex, nofollow" : "index, follow";
-  const type = page.serviceName ? "website" : "website";
+  const type = page.article ? "article" : "website";
   const jsonLd = JSON.stringify(getJsonLd(page), null, 2).replace(/</g, "\\u003c");
 
   return `    <title>${escapeHtml(page.title)}</title>

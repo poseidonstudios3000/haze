@@ -161,6 +161,13 @@ export function Footer() {
             >
               FAQ
             </Link>
+            <Link
+              href="/blog"
+              className="text-sm font-bold text-muted-foreground hover:text-primary transition-colors"
+              data-testid="link-footer-blog"
+            >
+              Blog
+            </Link>
           </div>
           <p className="text-[10px] text-white/30 tracking-widest uppercase text-center">
             Event DJ &amp; MC: Chicago, IL | Dallas, TX | Denver, CO

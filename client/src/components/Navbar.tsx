@@ -52,6 +52,7 @@ export const MAIN_MENU: MenuEntry[] = [
     ],
   },
   { kind: "link", label: "Resources", href: "/event-resources" },
+  { kind: "link", label: "Blog", href: "/blog" },
   { kind: "link", label: "Event Rentals", href: "/event-rentals" },
 ];
 
