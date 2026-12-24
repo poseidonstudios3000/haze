@@ -85,11 +85,11 @@ type InquiryFormData = z.infer<typeof inquiryFormSchema>;
 
 // Text sits directly on the hero photo, so it gets a soft shadow.
 const TEXT_SHADOW = "[text-shadow:0_1px_6px_rgba(0,0,0,0.8)]";
-const LABEL_CLASS = cn("block text-[13px] font-bold leading-4 text-white", TEXT_SHADOW);
+const LABEL_CLASS = cn("block text-sm font-bold leading-5 text-white", TEXT_SHADOW);
 // The hero form's field style: same for inputs, dropdowns and the text area.
-const CONTROL_CLASS = "h-9 bg-black border-white/10 text-xs focus:ring-0 [color-scheme:dark]";
+const CONTROL_CLASS = "h-11 rounded-xl bg-black/70 border-white/15 px-3 text-sm text-white placeholder:text-white/50 focus:border-primary/70 focus:ring-1 focus:ring-primary/50 [color-scheme:dark]";
 // Long placeholders end in "..." where a column is too narrow for them.
-const INPUT_CLASS = cn(CONTROL_CLASS, "text-ellipsis placeholder:text-xs");
+const INPUT_CLASS = cn(CONTROL_CLASS, "text-ellipsis placeholder:text-sm");
 
 export function InquiryForm() {
   const [pathname] = useLocation();
@@ -140,7 +140,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
   return (
     <div
       id={INQUIRY_FORM_ID}
-      className="relative w-full max-w-2xl lg:max-w-[720px] mx-auto scroll-mt-16"
+      className="relative w-full max-w-2xl lg:max-w-[720px] mx-auto scroll-mt-16 rounded-3xl border border-white/15 bg-black/55 p-5 shadow-2xl backdrop-blur-md sm:p-6"
       data-testid="inquiry-form"
     >
       {submitted ? (
@@ -152,25 +152,24 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
             Tell me a little about your event and I'll come back with availability and a quote, usually within one
             business day.
           </p>
-          <p className={cn("mt-0.5 text-xs leading-4 text-white/80", TEXT_SHADOW)}>
+          <p className="mt-3">
             <a
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-primary underline underline-offset-2 hover:no-underline"
+              className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/20"
               data-testid="link-inquiry-calendly"
             >
               Skip the form and schedule a connect call with me
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            .
           </p>
 
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="mt-5 lg:mt-1.5">
               {/* Desktop rows: date, type, venue / guests, budget, name, email / phone,
                   message. The column widths are chosen so every placeholder fits. */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[156fr_156fr_160fr_224fr] gap-2 text-left group">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[156fr_156fr_160fr_224fr] gap-3 text-left group">
                 <Field name="date" label="Event date" required helper="Not set yet? Pick your best guess and mention it below.">
                   {(field) => (
                     <Input
@@ -245,7 +244,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                       onInput={growToContent}
                       maxLength={3000}
                       placeholder="Vibe, must-play songs, planner's name, how you found me…"
-                      className={cn(INPUT_CLASS, "min-h-9 resize-none overflow-hidden py-[9px] leading-4 md:leading-4 placeholder-shown:whitespace-nowrap placeholder:overflow-hidden placeholder:text-ellipsis")}
+                      className={cn(INPUT_CLASS, "min-h-11 resize-none overflow-hidden py-[11px] leading-5 md:leading-5 placeholder-shown:whitespace-nowrap placeholder:overflow-hidden placeholder:text-ellipsis")}
                     />
                   )}
                 </Field>
@@ -277,7 +276,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                 variant="cta"
                 size="lg"
                 disabled={form.formState.isSubmitting}
-                className="w-full mt-2 uppercase"
+                className="w-full mt-3 h-12 rounded-full text-base uppercase"
                 data-testid="button-inquiry-submit"
               >
                 {form.formState.isSubmitting ? "Sending..." : "Check My Date"}
