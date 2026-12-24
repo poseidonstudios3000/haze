@@ -236,7 +236,7 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: "3. DJ Miss Haze: the one you can book for your event",
+        heading: "3. DJ Miss Haze: your top choice for Corporate Events, Private Events and Weddings",
         paragraphs: [
           "And then there is me. I have been DJing for 16 years, starting in a highly competitive club environment where you either learned to read a room fast or you did not get booked again. Those club years taught me the skill everything else is built on: watching a floor, feeling where the energy is, and mixing dynamically so the momentum never dies. Most songs come out halfway or sooner, while the energy is still climbing.",
           "Today I play weddings, corporate events, private parties and brand activations across Chicago, Dallas–Fort Worth and Denver. I DJ and MC every event myself, fun and polished and never over the top. Your playlist and do-not-play list lead the night, guest requests stay under 20% unless you want more, and my goal is always the same: 80% of the room dancing.",
