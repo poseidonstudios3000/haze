@@ -43,7 +43,6 @@
     { "source": "/booking/", "destination": "/", "permanent": true },
     { "source": "/locations", "destination": "/", "permanent": true },
     { "source": "/locations/", "destination": "/", "permanent": true },
-    { "source": "/blog", "destination": "/", "permanent": true },
     { "source": "/dj-booking", "destination": "/", "permanent": true },
     { "source": "/djservices", "destination": "/", "permanent": true },
     { "source": "/dj-services-and-mc-services", "destination": "/", "permanent": true },

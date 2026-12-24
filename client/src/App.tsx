@@ -14,6 +14,7 @@ import Home from "@/pages/Home";
 import Landing from "@/pages/Landing";
 import LocationPage from "@/pages/LocationPage";
 import Faq from "@/pages/Faq";
+import { BlogIndex, BlogPostPage } from "@/pages/Blog";
 import EventResources from "@/pages/EventResources";
 import CityResources from "@/pages/CityResources";
 import Destination from "@/pages/Destination";
@@ -58,6 +59,8 @@ function Router() {
         </Route>
       ))}
       <Route path="/faq" component={Faq} />
+      <Route path="/blog" component={BlogIndex} />
+      <Route path="/blog/:slug" component={BlogPostPage} />
       <Route path="/admin" component={Admin} />
       <Route path="/corporate-admin" component={Admin} />
       <Route component={NotFound} />
