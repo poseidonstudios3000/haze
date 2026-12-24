@@ -206,6 +206,66 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "female-djs-in-chicago",
+    title: "Female DJs in Chicago: 3 Women Who Shaped the Sound (and One You Can Book)",
+    description:
+      "Chicago house music was built by women too. DJ Lady D, DJ Heather and DJ Miss Haze: the legends who paved the way, and how to book a female DJ in Chicago for your wedding or corporate event.",
+    date: "2026-12-24",
+    category: "Chicago",
+    heroAlt: "DJ Miss Haze performing at a Chicago event",
+    intro: [
+      "Chicago is the birthplace of house music, and women have been shaping that sound from the very beginning. If you searched for female DJs in Chicago, you are probably one of two people: a music lover who wants to know the names that matter, or someone planning a wedding or corporate event who wants a woman behind the decks. This list is for both of you.",
+      "The first two names are legends, the women who kicked doors open so the rest of us could walk through. The third is me, DJ Miss Haze, the one you can actually book for your wedding or company party. I put myself third on purpose. Respect where it is due, always.",
+    ],
+    sections: [
+      {
+        heading: "1. DJ Lady D: Chicago's House Music Queen",
+        paragraphs: [
+          "Darlene Jackson, known to the world as DJ Lady D, has been DJing professionally since 1995, coming up on Chicago's South Side and building a career that spans clubs, festivals, radio and education. Chicago Magazine has called her Chicago's House Music Queen, and honestly, nobody who has heard her play would argue.",
+          "In 1997 she co-founded Superjane, the all-female DJ collective with DJ Heather, Colette and Dayhota, at a time when a woman on a club lineup was still treated as a novelty. In 2004 she founded her own label, D'lectable Music. Her sound is deep, soulful and Afro-house, the kind of set that reminds you house music started as a feeling before it was ever a genre tag.",
+          "The recognition keeps coming: the Chicago Reader named her Best House Music DJ in 2023, and in 2024 she played a Bulls halftime show at the United Center. She is also a mentor and educator, which matters more than people realize. Every woman DJ working in Chicago today is standing on ground Lady D helped clear.",
+        ],
+      },
+      {
+        heading: "2. DJ Heather: the selector's selector",
+        paragraphs: [
+          "Heather Robinson was born in Brooklyn and raised in Chicago, and she started DJing in 1991 at the Artful Dodger in Wicker Park. She came up through hip hop, jazz, soul and disco before house music pulled her in, and you can still hear all of that range in her sets. That breadth is exactly why other DJs revere her.",
+          "Heather worked at Gramaphone Records, the legendary Chicago record store that supplied half the city's DJs, and co-founded Superjane with Lady D in 1997. That same year she became the first African-American woman resident DJ at Smartbar, Chicago's most storied house music club, and her residency there became the stuff of legend. In 2005 she contributed to the Fabric CD series out of London, one of the most respected mix series in dance music, and she runs her own label, Blackcherry Recordings.",
+          "If Lady D is the queen, Heather is the premier selector, the DJ other DJs go to hear when they want to be reminded how deep a record collection and how sharp an ear can get.",
+        ],
+      },
+      {
+        heading: "3. DJ Miss Haze: the one you can book for your event",
+        paragraphs: [
+          "And then there is me. I have been DJing for 16 years, starting in a highly competitive club environment where you either learned to read a room fast or you did not get booked again. Those club years taught me the skill everything else is built on: watching a floor, feeling where the energy is, and mixing dynamically so the momentum never dies. Most songs come out halfway or sooner, while the energy is still climbing.",
+          "Today I play weddings, corporate events, private parties and brand activations across Chicago, Dallas–Fort Worth and Denver. I DJ and MC every event myself, fun and polished and never over the top. Your playlist and do-not-play list lead the night, guest requests stay under 20% unless you want more, and my goal is always the same: 80% of the room dancing.",
+          "Most of my clients invest $3,500–$5,500, the same in every market, with no hidden fees. I keep gear and full backup in each city, there is no travel fee within 100 miles of Chicago, Dallas–Fort Worth or Denver, and I am booking 2027 through 2029. Lady D and Heather built the house. I bring that energy to your wedding or company party.",
+        ],
+      },
+      {
+        heading: "How to choose a female DJ in Chicago",
+        paragraphs: [
+          "First, know which world you are hiring from. Club legends like Lady D and Heather are booked for clubs, festivals and cultural events, and if you get the chance to hear either of them play, take it. For a wedding or corporate event, you want a DJ who also MCs, runs a timeline with your planner and vendors, carries backup gear, and knows how to move a room that ranges from your college friends to your grandparents.",
+          "Whoever you are considering, ask these questions:",
+        ],
+        bullets: [
+          "Do you DJ and MC, or will we need a separate host?",
+          "How do you handle our must-play and do-not-play lists, and guest requests?",
+          "Do you mix live and read the room, or play a fixed playlist?",
+          "What backup gear do you bring if something fails?",
+          "Is pricing transparent, and is travel included?",
+        ],
+      },
+      {
+        heading: "Chicago women built this",
+        paragraphs: [
+          "House music is Chicago's gift to the world, and women were never on the sidelines of it. Lady D and Heather proved that decades ago, and every female DJ in this city, including me, works in a scene they made possible.",
+          "Planning a wedding or corporate event in Chicago, Dallas–Fort Worth or Denver? Check your date below, or skip the form and schedule a call. I would love to bring a little of that Chicago house energy to your dance floor.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
