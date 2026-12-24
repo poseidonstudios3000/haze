@@ -22,7 +22,7 @@
 
     { "source": "/blog/categories/wedding-tips", "destination": "/wedding-dj", "permanent": true },
     { "source": "/blog/categories/local-chicago-dj-insights", "destination": "/chicago-dj", "permanent": true },
-    { "source": "/post/female-djs-in-chicago", "destination": "/chicago-dj", "permanent": true },
+    { "source": "/post/female-djs-in-chicago", "destination": "/blog/female-djs-in-chicago", "permanent": true },
     { "source": "/get-in-touch-with-djmisshaze-chicago-dj", "destination": "/chicago-dj", "permanent": true },
     { "source": "/get-in-touch-with-djmisshaze-denver-dj", "destination": "/denver-dj", "permanent": true },
     { "source": "/dj-services-and-mc-services-denver-metro-area", "destination": "/denver-dj", "permanent": true },

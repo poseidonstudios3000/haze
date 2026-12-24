@@ -323,6 +323,20 @@ export const SEO_PAGES: SeoPage[] = [
     changefreq: "monthly",
   },
   {
+    path: "/blog/female-djs-in-chicago",
+    title: "Female DJs in Chicago: Lady D, DJ Heather & DJ Miss Haze",
+    description:
+      "Chicago house music was built by women too. DJ Lady D, DJ Heather and DJ Miss Haze: the legends who paved the way, and how to book a female DJ in Chicago for your wedding or corporate event.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog" },
+      { name: "Female DJs in Chicago", path: "/blog/female-djs-in-chicago" },
+    ],
+    article: { datePublished: "2026-12-24", category: "Chicago" },
+    priority: "0.6",
+    changefreq: "monthly",
+  },
+  {
     path: "/admin",
     title: "Admin | DJ Miss Haze",
     description: "DJ Miss Haze admin area.",
