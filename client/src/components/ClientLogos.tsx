@@ -23,6 +23,7 @@ const corporateClients: CorporateClient[] = [
   { name: "NEIMAN MARCUS", icon: null },
   { name: "Nike", icon: SiNike },
   { name: "RANE", icon: null },
+  { name: "STRUCTURE TONE", icon: null },
   { name: "THE NORTH FACE", icon: null },
   { name: "UNIVERSITY OF CHICAGO", icon: null },
 ];
