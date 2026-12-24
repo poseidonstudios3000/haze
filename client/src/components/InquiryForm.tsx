@@ -160,7 +160,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
               className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/20"
               data-testid="link-inquiry-calendly"
             >
-              Skip the form and schedule a connect call with me
+              Skip the form and schedule a call
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </p>
@@ -170,6 +170,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
               {/* Desktop rows: date, type, venue / guests, budget, name, email / phone,
                   message. The column widths are chosen so every placeholder fits. */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[156fr_156fr_160fr_224fr] gap-3 text-left group">
+                <SelectField name="eventType" label="Event type" options={INQUIRY_EVENT_TYPES} />
                 <Field name="date" label="Event date" required helper="Not set yet? Pick your best guess and mention it below.">
                   {(field) => (
                     <Input
@@ -181,7 +182,6 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                     />
                   )}
                 </Field>
-                <SelectField name="eventType" label="Event type" options={INQUIRY_EVENT_TYPES} />
                 <Field name="location" label="City & venue" required className="lg:col-span-2">
                   {(field) => (
                     <Input
