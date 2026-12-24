@@ -160,7 +160,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
               className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/20"
               data-testid="link-inquiry-calendly"
             >
-              Skip the form and schedule a connect call with me
+              Skip the form and schedule a call
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </p>
