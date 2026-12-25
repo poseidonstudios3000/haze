@@ -51,7 +51,7 @@ ${SITEMAP_PAGES.map((page) => {
   const loc = `${SITE_URL}${page.path === "/" ? "/" : page.path}`;
   return `  <url>
     <loc>${loc}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${page.lastmod || page.article?.datePublished || today}</lastmod>
     <changefreq>${page.changefreq || "monthly"}</changefreq>
     <priority>${page.priority || "0.5"}</priority>
   </url>`;
