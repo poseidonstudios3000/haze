@@ -72,7 +72,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "6. Think about your timeline, then relax",
         paragraphs: [
-          "Finally, sketch the shape of the evening: ceremony, cocktail hour, grand entrance, first dance, dinner, toasts, parent dances, open floor, last song. You do not need exact times yet. Your planner, venue and DJ will build that with you, and I MC every event myself, fun and polished and never over the top, so the timeline has a voice guiding it all night.",
+          "Finally, sketch the shape of the evening: ceremony, cocktail hour, grand entrance, first dance, dinner, toasts, parent dances, open floor, last song. You do not need exact times yet. Your planner, venue and DJ will build that with you, and I MC every event myself, fun and tasteful and never over the top, so the timeline has a voice guiding it all night.",
           "My goal at every wedding is simple: the entire room dancing and having fun all up until the last song before your wedding concludes.",
           "Engaged this Christmas? Enjoy every second of it. Then check your date early, make these six decisions in order, and the rest of planning gets a lot lighter. When you are ready, send me your date below or skip the form and schedule a call. I would love to hear your story.",
         ],
