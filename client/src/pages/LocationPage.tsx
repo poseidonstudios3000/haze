@@ -15,6 +15,7 @@ import { CityHero } from "@/components/CityHero";
 import { EventSignatureSection } from "@/components/EventSignatureSection";
 import { CtaBand, PlanningLinks } from "@/components/PageSections";
 import { getPlanningLinks } from "@/content/planning-links";
+import { CITY_PAGES } from "@/content/city-pages";
 
 const cityImages: Record<string, string> = {
   chicago: "/assets/corporate-events-wide-B-d8CPwl-3168w.webp",
@@ -131,6 +132,34 @@ export default function LocationPage({ location }: LocationPageProps) {
           </section>
         );
       })()}
+
+
+      {/* 2.55 Chicago suburbs — suburb landing pages, Chicago hub only */}
+      {location === "chicago" && (
+        <section className="container mx-auto px-4 py-12 md:py-16">
+          <div className="max-w-4xl mx-auto space-y-6">
+            <div className="text-center space-y-3">
+              <h2 className="text-2xl md:text-4xl font-black font-display uppercase tracking-tighter">
+                Chicago Suburbs Served
+              </h2>
+              <div className="h-1 w-24 bg-primary rounded-full mx-auto" />
+              <p className="text-muted-foreground">No travel fee anywhere in Chicagoland. Pick your suburb:</p>
+            </div>
+            <div className="flex flex-wrap justify-center gap-2">
+              {CITY_PAGES.map((page) => (
+                <Link
+                  key={page.slug}
+                  href={`/${page.slug}-dj`}
+                  className="px-4 py-2 rounded-full border border-white/15 bg-white/5 font-bold hover:border-primary/40"
+                  data-testid={`link-suburb-${page.slug}`}
+                >
+                  {page.city} DJ
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 2.6 City narrative — renders only for cities that have hub content */}
       <CityIntro intro={cityHub.intro} />
