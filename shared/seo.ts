@@ -30,6 +30,10 @@ export type SeoPage = {
   suburb?: boolean;
   /** Blog post metadata. Emitted as BlogPosting JSON-LD + og:type=article. */
   article?: { datePublished: string; category: string };
+  /** FAQ content visible on the page. Emitted as FAQPage JSON-LD. */
+  faqs?: { question: string; answer: string }[];
+  /** Sitemap lastmod (YYYY-MM-DD). Defaults to article date, then build date. */
+  lastmod?: string;
 };
 
 export const SITE_URL = "https://www.djmisshaze.com";
@@ -266,14 +270,20 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/elmhurst-dj",
-    title: "Elmhurst DJ | Wedding & Corporate Event DJ + MC | DJ Miss Haze",
+    lastmod: "2026-12-25",
+    title: "Elmhurst DJ | Wedding & Corporate DJ MC | DJ Miss Haze",
     description:
-      "Elmhurst DJ and MC based in the western suburbs. Weddings, company parties and private events with packed floors, polished hosting and no travel fee.",
+      "Elmhurst wedding DJ and corporate event DJ MC with 16 years experience. Most clients invest $3,500 to $5,500. No travel fee. Check your date.",
     city: "Elmhurst",
     state: "IL",
     suburb: true,
     serviceName: "Elmhurst DJ & MC",
     label: "Elmhurst DJ",
+    faqs: [
+      { question: "Is there a travel fee for Elmhurst events?", answer: "No. Elmhurst is home base and well within 100 miles of Chicago, so there is never a travel fee here." },
+      { question: "How much does an Elmhurst DJ cost?", answer: "Most clients invest $3,500 to $5,500 depending on date, hours and production. Pricing is firm and transparent, quoted at first contact with no hidden fees." },
+      { question: "How far ahead should we book?", answer: "Booking is open for 2027 to 2029 and prime Saturdays go first. Check your date as soon as you have it; a retainer split into equal monthly payments secures it." },
+    ],
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Chicago", path: "/chicago-dj" },
@@ -284,14 +294,20 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/oak-brook-dj",
-    title: "Oak Brook DJ | Wedding & Corporate Event DJ + MC | DJ Miss Haze",
+    lastmod: "2026-12-25",
+    title: "Oak Brook DJ | Wedding & Corporate DJ MC | DJ Miss Haze",
     description:
-      "Oak Brook wedding and corporate DJ + MC for hotel ballrooms, country clubs and Interstate 88 headquarters. Insured, polished hosting, no travel fee.",
+      "Oak Brook wedding DJ and corporate event DJ MC for ballrooms and headquarters. 16 years, insured, no travel fee. Booking 2027 to 2029. Check your date.",
     city: "Oak Brook",
     state: "IL",
     suburb: true,
     serviceName: "Oak Brook DJ & MC",
     label: "Oak Brook DJ",
+    faqs: [
+      { question: "Do you play Oak Brook hotel and country club weddings?", answer: "Yes, ballroom and club weddings across Oak Brook are core territory, with setup coordinated directly with your venue and planner." },
+      { question: "What does an Oak Brook event cost?", answer: "Most clients invest $3,500 to $5,500. You get a firm quote at first contact, no hidden fees, and a retainer you can split into equal monthly payments." },
+      { question: "Is there a travel fee to Oak Brook?", answer: "No travel fee within 100 miles of Chicago, which covers all of Oak Brook." },
+    ],
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Chicago", path: "/chicago-dj" },
@@ -302,14 +318,20 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/oakbrook-terrace-dj",
-    title: "Oakbrook Terrace DJ | Wedding & Corporate DJ + MC | DJ Miss Haze",
+    lastmod: "2026-12-25",
+    title: "Oakbrook Terrace DJ | Weddings & Corporate Events",
     description:
-      "Oakbrook Terrace DJ and MC for hotel weddings and office park holiday parties. 16 years behind the decks, backup gear, no travel fee.",
+      "Oakbrook Terrace wedding DJ and corporate event DJ MC. 16 years behind the decks, backup gear, no travel fee. Most clients invest $3,500 to $5,500.",
     city: "Oakbrook Terrace",
     state: "IL",
     suburb: true,
     serviceName: "Oakbrook Terrace DJ & MC",
     label: "Oakbrook Terrace DJ",
+    faqs: [
+      { question: "How close are you to Oakbrook Terrace?", answer: "Based in the western suburbs minutes away, and there is no travel fee within 100 miles of Chicago." },
+      { question: "Can you MC our company holiday party?", answer: "Yes. DJ and MC are one service: welcomes, awards, raffles and closing remarks, then straight into open dancing." },
+      { question: "What is the investment?", answer: "Most clients invest $3,500 to $5,500, quoted firm and transparent at first contact. Booking 2027 to 2029." },
+    ],
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Chicago", path: "/chicago-dj" },
@@ -320,14 +342,20 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/lombard-dj",
-    title: "Lombard DJ | Wedding & Corporate Event DJ + MC | DJ Miss Haze",
+    lastmod: "2026-12-25",
+    title: "Lombard DJ | Wedding & Corporate DJ MC | DJ Miss Haze",
     description:
-      "Lombard wedding DJ and MC for Yorktown hotels, garden celebrations and company events. Dynamic mixing, polished hosting, no travel fee.",
+      "Lombard wedding DJ and corporate event DJ MC with dynamic mixing and polished hosting. 16 years, no travel fee. Booking 2027 to 2029. Check your date.",
     city: "Lombard",
     state: "IL",
     suburb: true,
     serviceName: "Lombard DJ & MC",
     label: "Lombard DJ",
+    faqs: [
+      { question: "Do you travel to Lombard without a fee?", answer: "Yes, no travel fee within 100 miles of Chicago, and Lombard is in the heart of the western suburbs." },
+      { question: "Can you cover ceremony and reception in different spaces?", answer: "Yes, up to three speaker setups are included, so ceremony, cocktail hour and reception each sound right." },
+      { question: "How much should we budget?", answer: "Most clients invest $3,500 to $5,500. Firm, transparent pricing with a monthly split retainer option." },
+    ],
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Chicago", path: "/chicago-dj" },
@@ -338,14 +366,20 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/rosemont-dj",
-    title: "Rosemont DJ | Convention, Corporate & Wedding DJ + MC | DJ Miss Haze",
+    lastmod: "2026-12-25",
+    title: "Rosemont DJ | Corporate & Wedding DJ MC | DJ Miss Haze",
     description:
-      "Rosemont convention and corporate DJ + MC near the Stephens Convention Center and Parkway Bank Park. Awards, galas, brand activations, weddings.",
+      "Rosemont corporate event DJ and wedding DJ MC near the convention center. Awards, galas and brand events. 16 years, insured. Check your date today.",
     city: "Rosemont",
     state: "IL",
     suburb: true,
     serviceName: "Rosemont DJ & MC",
     label: "Rosemont DJ",
+    faqs: [
+      { question: "Can you work with our AV and production team?", answer: "Yes, run of show and cue list in advance, clean audio handovers on site, and mic work that fits your program." },
+      { question: "Are you insured for convention venues?", answer: "Yes, liability insurance with a Certificate of Insurance available on request, as Rosemont venues require." },
+      { question: "What does a Rosemont corporate event cost?", answer: "Most clients invest $3,500 to $5,500 depending on hours and production, quoted firm at first contact. No travel fee in Rosemont." },
+    ],
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Chicago", path: "/chicago-dj" },
@@ -356,14 +390,20 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/itasca-dj",
-    title: "Itasca DJ | Resort, Wedding & Corporate DJ + MC | DJ Miss Haze",
+    lastmod: "2026-12-25",
+    title: "Itasca DJ | Wedding & Corporate DJ MC | DJ Miss Haze",
     description:
-      "Itasca DJ and MC for resort weddings, country club celebrations and Hamilton Lakes company events. Packed floors, polished hosting, no travel fee.",
+      "Itasca wedding DJ and corporate event DJ MC for resort and country club events. Packed floors, polished hosting, no travel fee. Check your date.",
     city: "Itasca",
     state: "IL",
     suburb: true,
     serviceName: "Itasca DJ & MC",
     label: "Itasca DJ",
+    faqs: [
+      { question: "Do you play resort and country club weddings in Itasca?", answer: "Yes, and setup is coordinated with your venue in advance, including outdoor ceremony sound where needed." },
+      { question: "Is there a travel fee?", answer: "No, Itasca is well within the 100 mile no travel fee radius around Chicago." },
+      { question: "How far ahead do Itasca dates book?", answer: "Booking 2027 to 2029 now; prime Saturdays and December corporate dates go first. Check your date early." },
+    ],
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Chicago", path: "/chicago-dj" },
@@ -374,14 +414,20 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/downers-grove-dj",
-    title: "Downers Grove DJ | Wedding & Corporate DJ + MC | DJ Miss Haze",
+    lastmod: "2026-12-25",
+    title: "Downers Grove DJ | Wedding & Corporate DJ | Miss Haze",
     description:
-      "Downers Grove wedding and corporate DJ + MC, from downtown celebrations to Esplanade office events. 16 years, backup gear, no travel fee.",
+      "Downers Grove wedding DJ and corporate event DJ MC. 16 years, backup gear, no travel fee. Most clients invest $3,500 to $5,500. Check your date.",
     city: "Downers Grove",
     state: "IL",
     suburb: true,
     serviceName: "Downers Grove DJ & MC",
     label: "Downers Grove DJ",
+    faqs: [
+      { question: "What areas of Downers Grove do you cover?", answer: "All of it, downtown, the Esplanade corridor and residential celebrations, with no travel fee." },
+      { question: "Can you MC as well as DJ?", answer: "Yes, it is one service: hosting, announcements and crowd engagement alongside the music." },
+      { question: "What is the typical investment?", answer: "Most clients invest $3,500 to $5,500, firm and transparent, with a monthly split retainer available." },
+    ],
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Chicago", path: "/chicago-dj" },
@@ -392,14 +438,20 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/bensenville-dj",
-    title: "Bensenville DJ | Wedding & Company Party DJ + MC | DJ Miss Haze",
+    lastmod: "2026-12-25",
+    title: "Bensenville DJ | Wedding & Corporate DJ MC | DJ Miss Haze",
     description:
-      "Bensenville DJ and MC near O'Hare for weddings, company holiday parties and private events. Multicultural rooms, dynamic mixing, no travel fee.",
+      "Bensenville wedding DJ and corporate event DJ MC near O'Hare. Multicultural rooms, dynamic mixing, no travel fee. Booking 2027 to 2029. Check your date.",
     city: "Bensenville",
     state: "IL",
     suburb: true,
     serviceName: "Bensenville DJ & MC",
     label: "Bensenville DJ",
+    faqs: [
+      { question: "Is Bensenville inside your no travel fee area?", answer: "Yes, no travel fee within 100 miles of Chicago covers all of Bensenville." },
+      { question: "Can you handle a bilingual or multicultural reception?", answer: "Yes. Traditions, running order and name pronunciations are worked out in advance; bilingual MC support is available on request." },
+      { question: "How much does it cost?", answer: "Most clients invest $3,500 to $5,500 with firm, transparent pricing and monthly split retainer options. Booking 2027 to 2029." },
+    ],
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Chicago", path: "/chicago-dj" },
@@ -410,14 +462,20 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/schaumburg-dj",
-    title: "Schaumburg DJ | Convention, Corporate & Wedding DJ + MC | DJ Miss Haze",
+    lastmod: "2026-12-25",
+    title: "Schaumburg DJ | Corporate & Wedding DJ MC | DJ Miss Haze",
     description:
-      "Schaumburg convention and corporate DJ + MC for Renaissance Schaumburg, Woodfield hotels and Interstate 90 headquarters. Big room energy, insured, COI ready.",
+      "Schaumburg corporate event DJ and wedding DJ MC for conventions and headquarters. 16 years, insured, COI ready, big room energy. Check your date.",
     city: "Schaumburg",
     state: "IL",
     suburb: true,
     serviceName: "Schaumburg DJ & MC",
     label: "Schaumburg DJ",
+    faqs: [
+      { question: "Can you handle a 500 guest Schaumburg ballroom?", answer: "Yes, speaker placement and coverage are planned with your venue in advance for larger rooms." },
+      { question: "Do you work with convention AV teams?", answer: "Yes, run of show and cues are confirmed ahead, with clean handovers on the day." },
+      { question: "What is the investment?", answer: "Most clients invest $3,500 to $5,500, quoted firm at first contact. No travel fee in Schaumburg; booking 2027 to 2029." },
+    ],
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Chicago", path: "/chicago-dj" },
@@ -428,14 +486,20 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/naperville-dj",
-    title: "Naperville DJ | Wedding & Corporate Event DJ + MC | DJ Miss Haze",
+    lastmod: "2026-12-25",
+    title: "Naperville DJ | Wedding & Corporate DJ MC | DJ Miss Haze",
     description:
-      "Naperville wedding and corporate DJ + MC, Riverwalk to Hotel Arista to Interstate 88 headquarters. Packed floors, polished hosting, no travel fee.",
+      "Naperville wedding DJ and corporate event DJ MC, Riverwalk to Hotel Arista. 16 years, packed floors, no travel fee. Booking 2027 to 2029. Check your date.",
     city: "Naperville",
     state: "IL",
     suburb: true,
     serviceName: "Naperville DJ & MC",
     label: "Naperville DJ",
+    faqs: [
+      { question: "Is Naperville within your travel area?", answer: "Yes, no travel fee within 100 miles of Chicago, which covers all of Naperville." },
+      { question: "How far ahead do Naperville wedding dates book?", answer: "Booking 2027 to 2029 now, and prime Saturdays go first. A monthly split retainer secures your date." },
+      { question: "What do most clients invest?", answer: "$3,500 to $5,500 for most events, firm and transparent with no hidden fees." },
+    ],
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Chicago", path: "/chicago-dj" },
@@ -454,17 +518,19 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/privacy",
+    lastmod: "2026-12-24",
     title: "Privacy Policy | DJ Miss Haze",
     description:
-      "How DJ Miss Haze (Haze Entertainment Group LLC) collects, uses and protects your information when you inquire about weddings and corporate events in Chicago, Dallas-Fort Worth and Denver.",
+      "How DJ Miss Haze collects, uses and protects your information when you inquire about weddings and corporate events. Contact info@djmisshaze.com.",
     priority: "0.3",
     changefreq: "yearly",
   },
   {
     path: "/blog",
-    title: "Blog: Wedding & Event Music Advice | DJ Miss Haze",
+    lastmod: "2026-12-25",
+    title: "Wedding DJ Blog | Event Music Advice | DJ Miss Haze",
     description:
-      "Wedding and event music advice from 16 years behind the decks: booking questions, dance-floor habits and planning tips for Chicago, Dallas and Denver.",
+      "Wedding and event music advice from 16 years behind the decks. Booking questions, dance floor habits and planning tips. Read the latest posts.",
     label: "Blog",
     linkGroup: "resources",
     priority: "0.7",
@@ -472,9 +538,9 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/blog/engaged-this-christmas-wedding-music-decisions",
-    title: "Engaged This Christmas? Wedding Music Decisions to Make First",
+    title: "Engaged This Christmas? Wedding Music Decisions First",
     description:
-      "Just got engaged over the holidays? A wedding DJ with 16 years behind the decks on the music decisions to make first, from booking early to your do-not-play list.",
+      "Just engaged over the holidays? A wedding DJ with 16 years experience shares the music decisions to make first, from booking early to your do not play list.",
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Blog", path: "/blog" },
@@ -486,9 +552,9 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/blog/6-dj-habits-that-clear-a-dance-floor",
-    title: "6 DJ Habits That Quietly Clear a Dance Floor | DJ Miss Haze",
+    title: "6 DJ Habits That Quietly Clear a Dance Floor | Miss Haze",
     description:
-      "Six DJ habits that empty wedding and corporate dance floors, from playing every song in full to taking every request, and the questions to ask before you book.",
+      "Six DJ habits that empty wedding and corporate dance floors, from playing every song in full to taking every request. Read before you book your DJ.",
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Blog", path: "/blog" },
@@ -500,9 +566,9 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/blog/wedding-dj-questions-to-ask-before-you-book",
-    title: "Wedding DJ Questions to Ask Before You Book | DJ Miss Haze",
+    title: "Wedding DJ Questions to Ask Before You Book | Miss Haze",
     description:
-      "The wedding DJ questions that actually matter, answered honestly: how far ahead to book, DJ and MC, requests, ceremony coverage, backup gear, travel and pricing.",
+      "The wedding DJ questions that matter, answered honestly. Booking timelines, requests, ceremony coverage, backup gear, travel and pricing explained.",
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Blog", path: "/blog" },
@@ -514,9 +580,9 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/blog/female-djs-in-chicago",
-    title: "Female DJs in Chicago: Lady D, DJ Heather & DJ Miss Haze",
+    title: "Female DJs in Chicago: Lady D, Heather & Miss Haze",
     description:
-      "Chicago house music was built by women too. DJ Lady D, DJ Heather and DJ Miss Haze: the legends who paved the way, and how to book a female DJ in Chicago for your wedding or corporate event.",
+      "Female DJs in Chicago who shaped the sound. DJ Lady D, DJ Heather and DJ Miss Haze, plus how to book a female DJ for your wedding or corporate event.",
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Blog", path: "/blog" },
@@ -840,11 +906,24 @@ export function getJsonLd(page: SeoPage) {
       headline: page.title,
       description: page.description,
       datePublished: page.article.datePublished,
+      dateModified: page.article.datePublished,
       articleSection: page.article.category,
       author: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
       publisher: { "@id": `${SITE_URL}/#business` },
       image: OG_IMAGE,
       mainEntityOfPage: { "@id": `${canonical}#webpage` },
+    });
+  }
+
+  if (page.faqs && page.faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${canonical}#faq`,
+      mainEntity: page.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
     });
   }
 
@@ -897,12 +976,16 @@ export function renderSeoMeta(page: SeoPage) {
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1080" />
     <meta property="og:image:height" content="1080" />
-    <meta property="og:image:alt" content="${SITE_NAME}" />
+    <meta property="og:image:alt" content="${SITE_NAME} performing at an event" />${page.article ? `
+    <meta property="article:published_time" content="${page.article.datePublished}" />
+    <meta property="article:section" content="${escapeHtml(page.article.category)}" />
+    <meta property="article:author" content="${SITE_NAME}" />` : ""}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(page.title)}" />
     <meta name="twitter:description" content="${escapeHtml(page.description)}" />
     <meta name="twitter:image" content="${OG_IMAGE}" />
+    <meta name="twitter:image:alt" content="${SITE_NAME} performing at an event" />
 
     <script type="application/ld+json">
 ${jsonLd}
