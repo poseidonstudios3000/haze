@@ -271,6 +271,14 @@ export const SEO_PAGES: SeoPage[] = [
     changefreq: "monthly",
   },
   {
+    path: "/privacy",
+    title: "Privacy Policy | DJ Miss Haze",
+    description:
+      "How DJ Miss Haze (Haze Entertainment Group LLC) collects, uses and protects your information when you inquire about weddings and corporate events in Chicago, Dallas-Fort Worth and Denver.",
+    priority: "0.3",
+    changefreq: "yearly",
+  },
+  {
     path: "/blog",
     title: "Blog: Wedding & Event Music Advice | DJ Miss Haze",
     description:
