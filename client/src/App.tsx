@@ -17,6 +17,7 @@ import CityPage from "@/pages/CityPage";
 import { CITY_PAGES } from "@/content/city-pages";
 import Faq from "@/pages/Faq";
 import { BlogIndex, BlogPostPage } from "@/pages/Blog";
+import Privacy from "@/pages/Privacy";
 import EventResources from "@/pages/EventResources";
 import CityResources from "@/pages/CityResources";
 import Destination from "@/pages/Destination";
@@ -68,6 +69,7 @@ function Router() {
       <Route path="/faq" component={Faq} />
       <Route path="/blog" component={BlogIndex} />
       <Route path="/blog/:slug" component={BlogPostPage} />
+      <Route path="/privacy" component={Privacy} />
       <Route path="/admin" component={Admin} />
       <Route path="/corporate-admin" component={Admin} />
       <Route component={NotFound} />

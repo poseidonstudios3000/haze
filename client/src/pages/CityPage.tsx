@@ -6,7 +6,7 @@ import { InquiryForm } from "@/components/InquiryForm";
 import { ClientLogos } from "@/components/ClientLogos";
 import { CITY_PAGES, type CityPage as CityPageContent } from "@/content/city-pages";
 
-// Chicago-suburb landing page. Content lives in client/src/content/city-pages.ts.
+// Chicago suburb landing page. Content lives in client/src/content/city-pages.ts.
 export default function CityPage({ content }: { content: CityPageContent }) {
   const { city } = content;
   const otherSuburbs = CITY_PAGES.filter((page) => page.slug !== content.slug);
@@ -24,8 +24,8 @@ export default function CityPage({ content }: { content: CityPageContent }) {
             {city} <span className="text-primary italic">DJ &amp; MC</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            {content.tagline}. Weddings, corporate events and private parties —
-            packed floors, polished hosting, booking 2027–2029.
+            {content.tagline}. Weddings, corporate events and private parties , 
+            packed floors, polished hosting, booking 2027 to 2029.
           </p>
         </div>
       </section>
@@ -78,7 +78,7 @@ export default function CityPage({ content }: { content: CityPageContent }) {
           <p className="text-muted-foreground leading-relaxed">
             Gear and backup equipment are kept in the Chicago area, setup is
             complete and tested before guests arrive, and there is no travel
-            fee anywhere in {city}. Most clients invest $3,500–$5,500, quoted
+            fee anywhere in {city}. Most clients invest $3,500 to $5,500, quoted
             firm and transparent at first contact.
           </p>
         </div>
@@ -97,7 +97,7 @@ export default function CityPage({ content }: { content: CityPageContent }) {
           ))}
           <p className="text-muted-foreground">
             More answers on the <Link href="/faq" className="font-bold text-primary hover:underline">FAQ page</Link> and
-            planning advice on the <Link href="/blog" className="font-bold text-primary hover:underline">blog</Link> —
+            planning advice on the <Link href="/blog" className="font-bold text-primary hover:underline">blog</Link>,
             start with <Link href="/blog/female-djs-in-chicago" className="font-bold text-primary hover:underline">Female DJs in Chicago</Link>.
           </p>
         </div>

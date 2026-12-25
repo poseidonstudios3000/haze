@@ -266,7 +266,7 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/elmhurst-dj",
-    title: "Elmhurst DJ | Wedding & Corporate Event DJ + MC — DJ Miss Haze",
+    title: "Elmhurst DJ | Wedding & Corporate Event DJ + MC | DJ Miss Haze",
     description:
       "Elmhurst DJ and MC based in the western suburbs. Weddings, company parties and private events with packed floors, polished hosting and no travel fee.",
     city: "Elmhurst",
@@ -284,9 +284,9 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/oak-brook-dj",
-    title: "Oak Brook DJ | Wedding & Corporate Event DJ + MC — DJ Miss Haze",
+    title: "Oak Brook DJ | Wedding & Corporate Event DJ + MC | DJ Miss Haze",
     description:
-      "Oak Brook wedding and corporate DJ + MC for hotel ballrooms, country clubs and I-88 headquarters. Insured, polished hosting, no travel fee.",
+      "Oak Brook wedding and corporate DJ + MC for hotel ballrooms, country clubs and Interstate 88 headquarters. Insured, polished hosting, no travel fee.",
     city: "Oak Brook",
     state: "IL",
     suburb: true,
@@ -302,9 +302,9 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/oakbrook-terrace-dj",
-    title: "Oakbrook Terrace DJ | Wedding & Corporate DJ + MC — DJ Miss Haze",
+    title: "Oakbrook Terrace DJ | Wedding & Corporate DJ + MC | DJ Miss Haze",
     description:
-      "Oakbrook Terrace DJ and MC for hotel weddings and office-park holiday parties. 16 years behind the decks, backup gear, no travel fee.",
+      "Oakbrook Terrace DJ and MC for hotel weddings and office park holiday parties. 16 years behind the decks, backup gear, no travel fee.",
     city: "Oakbrook Terrace",
     state: "IL",
     suburb: true,
@@ -320,7 +320,7 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/lombard-dj",
-    title: "Lombard DJ | Wedding & Corporate Event DJ + MC — DJ Miss Haze",
+    title: "Lombard DJ | Wedding & Corporate Event DJ + MC | DJ Miss Haze",
     description:
       "Lombard wedding DJ and MC for Yorktown hotels, garden celebrations and company events. Dynamic mixing, polished hosting, no travel fee.",
     city: "Lombard",
@@ -338,7 +338,7 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/rosemont-dj",
-    title: "Rosemont DJ | Convention, Corporate & Wedding DJ + MC — DJ Miss Haze",
+    title: "Rosemont DJ | Convention, Corporate & Wedding DJ + MC | DJ Miss Haze",
     description:
       "Rosemont convention and corporate DJ + MC near the Stephens Convention Center and Parkway Bank Park. Awards, galas, brand activations, weddings.",
     city: "Rosemont",
@@ -356,9 +356,9 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/itasca-dj",
-    title: "Itasca DJ | Resort, Wedding & Corporate DJ + MC — DJ Miss Haze",
+    title: "Itasca DJ | Resort, Wedding & Corporate DJ + MC | DJ Miss Haze",
     description:
-      "Itasca DJ and MC for resort weddings, country-club celebrations and Hamilton Lakes company events. Packed floors, polished hosting, no travel fee.",
+      "Itasca DJ and MC for resort weddings, country club celebrations and Hamilton Lakes company events. Packed floors, polished hosting, no travel fee.",
     city: "Itasca",
     state: "IL",
     suburb: true,
@@ -374,7 +374,7 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/downers-grove-dj",
-    title: "Downers Grove DJ | Wedding & Corporate DJ + MC — DJ Miss Haze",
+    title: "Downers Grove DJ | Wedding & Corporate DJ + MC | DJ Miss Haze",
     description:
       "Downers Grove wedding and corporate DJ + MC, from downtown celebrations to Esplanade office events. 16 years, backup gear, no travel fee.",
     city: "Downers Grove",
@@ -392,9 +392,9 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/bensenville-dj",
-    title: "Bensenville DJ | Wedding & Company Party DJ + MC — DJ Miss Haze",
+    title: "Bensenville DJ | Wedding & Company Party DJ + MC | DJ Miss Haze",
     description:
-      "Bensenville DJ and MC near O'Hare for weddings, company holiday parties and private events. Multi-cultural rooms, dynamic mixing, no travel fee.",
+      "Bensenville DJ and MC near O'Hare for weddings, company holiday parties and private events. Multicultural rooms, dynamic mixing, no travel fee.",
     city: "Bensenville",
     state: "IL",
     suburb: true,
@@ -410,9 +410,9 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/schaumburg-dj",
-    title: "Schaumburg DJ | Convention, Corporate & Wedding DJ + MC — DJ Miss Haze",
+    title: "Schaumburg DJ | Convention, Corporate & Wedding DJ + MC | DJ Miss Haze",
     description:
-      "Schaumburg convention and corporate DJ + MC for Renaissance Schaumburg, Woodfield hotels and I-90 headquarters. Big-room energy, insured, COI ready.",
+      "Schaumburg convention and corporate DJ + MC for Renaissance Schaumburg, Woodfield hotels and Interstate 90 headquarters. Big room energy, insured, COI ready.",
     city: "Schaumburg",
     state: "IL",
     suburb: true,
@@ -428,9 +428,9 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/naperville-dj",
-    title: "Naperville DJ | Wedding & Corporate Event DJ + MC — DJ Miss Haze",
+    title: "Naperville DJ | Wedding & Corporate Event DJ + MC | DJ Miss Haze",
     description:
-      "Naperville wedding and corporate DJ + MC, Riverwalk to Hotel Arista to I-88 headquarters. Packed floors, polished hosting, no travel fee.",
+      "Naperville wedding and corporate DJ + MC, Riverwalk to Hotel Arista to Interstate 88 headquarters. Packed floors, polished hosting, no travel fee.",
     city: "Naperville",
     state: "IL",
     suburb: true,
@@ -451,6 +451,14 @@ export const SEO_PAGES: SeoPage[] = [
       "How much does a DJ cost, and when should you book? My answers on pricing, travel and gear for weddings and events in Chicago, Dallas and Denver.",
     priority: "0.7",
     changefreq: "monthly",
+  },
+  {
+    path: "/privacy",
+    title: "Privacy Policy | DJ Miss Haze",
+    description:
+      "How DJ Miss Haze (Haze Entertainment Group LLC) collects, uses and protects your information when you inquire about weddings and corporate events in Chicago, Dallas-Fort Worth and Denver.",
+    priority: "0.3",
+    changefreq: "yearly",
   },
   {
     path: "/blog",
