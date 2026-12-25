@@ -96,7 +96,7 @@ export default function Privacy() {
           </p>
           <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
             DJ Miss Haze provides wedding and corporate DJ and MC services in
-            Chicago, Dallas–Fort Worth, and Denver. This policy explains what
+            Chicago, Dallas Fort Worth, and Denver. This policy explains what
             information is collected when you contact DJ Miss Haze or check
             your event date, and how that information is used.
           </p>
@@ -106,6 +106,14 @@ export default function Privacy() {
               <h2 className="text-2xl md:text-3xl font-black font-display tracking-tight">
                 {section.heading}
               </h2>
+              {section.paragraphs.slice(0, 1).map((paragraph, i) => (
+                <p
+                  key={i}
+                  className="mt-4 text-muted-foreground leading-relaxed"
+                >
+                  {paragraph}
+                </p>
+              ))}
               {section.bullets && section.heading === "Information collected" && (
                 <ul className="mt-4 list-disc space-y-2 pl-6 text-muted-foreground leading-relaxed">
                   {section.bullets.map((item) => (
@@ -113,7 +121,7 @@ export default function Privacy() {
                   ))}
                 </ul>
               )}
-              {section.paragraphs.map((paragraph, i) => (
+              {section.paragraphs.slice(1).map((paragraph, i) => (
                 <p
                   key={i}
                   className="mt-4 text-muted-foreground leading-relaxed"
