@@ -26,6 +26,8 @@ export type SeoPage = {
   excludeFromSitemap?: boolean;
   /** Breadcrumb trail (Home first, this page last). Emitted as BreadcrumbList JSON-LD. */
   breadcrumbs?: { name: string; path: string }[];
+  /** Chicago-suburb page: has a city, but is not one of the three market hubs. */
+  suburb?: boolean;
   /** Blog post metadata. Emitted as BlogPosting JSON-LD + og:type=article. */
   article?: { datePublished: string; category: string };
 };
@@ -260,6 +262,186 @@ export const SEO_PAGES: SeoPage[] = [
       { name: "Denver", path: "/event-resources/denver" },
     ],
     priority: "0.5",
+    changefreq: "monthly",
+  },
+  {
+    path: "/elmhurst-dj",
+    title: "Elmhurst DJ | Wedding & Corporate Event DJ + MC | DJ Miss Haze",
+    description:
+      "Elmhurst DJ and MC based in the western suburbs. Weddings, company parties and private events with packed floors, polished hosting and no travel fee.",
+    city: "Elmhurst",
+    state: "IL",
+    suburb: true,
+    serviceName: "Elmhurst DJ & MC",
+    label: "Elmhurst DJ",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Chicago", path: "/chicago-dj" },
+      { name: "Elmhurst DJ", path: "/elmhurst-dj" },
+    ],
+    priority: "0.7",
+    changefreq: "monthly",
+  },
+  {
+    path: "/oak-brook-dj",
+    title: "Oak Brook DJ | Wedding & Corporate Event DJ + MC | DJ Miss Haze",
+    description:
+      "Oak Brook wedding and corporate DJ + MC for hotel ballrooms, country clubs and Interstate 88 headquarters. Insured, polished hosting, no travel fee.",
+    city: "Oak Brook",
+    state: "IL",
+    suburb: true,
+    serviceName: "Oak Brook DJ & MC",
+    label: "Oak Brook DJ",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Chicago", path: "/chicago-dj" },
+      { name: "Oak Brook DJ", path: "/oak-brook-dj" },
+    ],
+    priority: "0.7",
+    changefreq: "monthly",
+  },
+  {
+    path: "/oakbrook-terrace-dj",
+    title: "Oakbrook Terrace DJ | Wedding & Corporate DJ + MC | DJ Miss Haze",
+    description:
+      "Oakbrook Terrace DJ and MC for hotel weddings and office park holiday parties. 16 years behind the decks, backup gear, no travel fee.",
+    city: "Oakbrook Terrace",
+    state: "IL",
+    suburb: true,
+    serviceName: "Oakbrook Terrace DJ & MC",
+    label: "Oakbrook Terrace DJ",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Chicago", path: "/chicago-dj" },
+      { name: "Oakbrook Terrace DJ", path: "/oakbrook-terrace-dj" },
+    ],
+    priority: "0.7",
+    changefreq: "monthly",
+  },
+  {
+    path: "/lombard-dj",
+    title: "Lombard DJ | Wedding & Corporate Event DJ + MC | DJ Miss Haze",
+    description:
+      "Lombard wedding DJ and MC for Yorktown hotels, garden celebrations and company events. Dynamic mixing, polished hosting, no travel fee.",
+    city: "Lombard",
+    state: "IL",
+    suburb: true,
+    serviceName: "Lombard DJ & MC",
+    label: "Lombard DJ",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Chicago", path: "/chicago-dj" },
+      { name: "Lombard DJ", path: "/lombard-dj" },
+    ],
+    priority: "0.7",
+    changefreq: "monthly",
+  },
+  {
+    path: "/rosemont-dj",
+    title: "Rosemont DJ | Convention, Corporate & Wedding DJ + MC | DJ Miss Haze",
+    description:
+      "Rosemont convention and corporate DJ + MC near the Stephens Convention Center and Parkway Bank Park. Awards, galas, brand activations, weddings.",
+    city: "Rosemont",
+    state: "IL",
+    suburb: true,
+    serviceName: "Rosemont DJ & MC",
+    label: "Rosemont DJ",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Chicago", path: "/chicago-dj" },
+      { name: "Rosemont DJ", path: "/rosemont-dj" },
+    ],
+    priority: "0.7",
+    changefreq: "monthly",
+  },
+  {
+    path: "/itasca-dj",
+    title: "Itasca DJ | Resort, Wedding & Corporate DJ + MC | DJ Miss Haze",
+    description:
+      "Itasca DJ and MC for resort weddings, country club celebrations and Hamilton Lakes company events. Packed floors, polished hosting, no travel fee.",
+    city: "Itasca",
+    state: "IL",
+    suburb: true,
+    serviceName: "Itasca DJ & MC",
+    label: "Itasca DJ",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Chicago", path: "/chicago-dj" },
+      { name: "Itasca DJ", path: "/itasca-dj" },
+    ],
+    priority: "0.7",
+    changefreq: "monthly",
+  },
+  {
+    path: "/downers-grove-dj",
+    title: "Downers Grove DJ | Wedding & Corporate DJ + MC | DJ Miss Haze",
+    description:
+      "Downers Grove wedding and corporate DJ + MC, from downtown celebrations to Esplanade office events. 16 years, backup gear, no travel fee.",
+    city: "Downers Grove",
+    state: "IL",
+    suburb: true,
+    serviceName: "Downers Grove DJ & MC",
+    label: "Downers Grove DJ",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Chicago", path: "/chicago-dj" },
+      { name: "Downers Grove DJ", path: "/downers-grove-dj" },
+    ],
+    priority: "0.7",
+    changefreq: "monthly",
+  },
+  {
+    path: "/bensenville-dj",
+    title: "Bensenville DJ | Wedding & Company Party DJ + MC | DJ Miss Haze",
+    description:
+      "Bensenville DJ and MC near O'Hare for weddings, company holiday parties and private events. Multicultural rooms, dynamic mixing, no travel fee.",
+    city: "Bensenville",
+    state: "IL",
+    suburb: true,
+    serviceName: "Bensenville DJ & MC",
+    label: "Bensenville DJ",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Chicago", path: "/chicago-dj" },
+      { name: "Bensenville DJ", path: "/bensenville-dj" },
+    ],
+    priority: "0.7",
+    changefreq: "monthly",
+  },
+  {
+    path: "/schaumburg-dj",
+    title: "Schaumburg DJ | Convention, Corporate & Wedding DJ + MC | DJ Miss Haze",
+    description:
+      "Schaumburg convention and corporate DJ + MC for Renaissance Schaumburg, Woodfield hotels and Interstate 90 headquarters. Big room energy, insured, COI ready.",
+    city: "Schaumburg",
+    state: "IL",
+    suburb: true,
+    serviceName: "Schaumburg DJ & MC",
+    label: "Schaumburg DJ",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Chicago", path: "/chicago-dj" },
+      { name: "Schaumburg DJ", path: "/schaumburg-dj" },
+    ],
+    priority: "0.7",
+    changefreq: "monthly",
+  },
+  {
+    path: "/naperville-dj",
+    title: "Naperville DJ | Wedding & Corporate Event DJ + MC | DJ Miss Haze",
+    description:
+      "Naperville wedding and corporate DJ + MC, Riverwalk to Hotel Arista to Interstate 88 headquarters. Packed floors, polished hosting, no travel fee.",
+    city: "Naperville",
+    state: "IL",
+    suburb: true,
+    serviceName: "Naperville DJ & MC",
+    label: "Naperville DJ",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Chicago", path: "/chicago-dj" },
+      { name: "Naperville DJ", path: "/naperville-dj" },
+    ],
+    priority: "0.7",
     changefreq: "monthly",
   },
   {
@@ -500,7 +682,7 @@ export function applySeoOverride(page: SeoPage, override?: SeoOverride | null): 
 
 // City hub pages: /chicago-dj, /dallas-dj, /denver-dj — a city, no single service.
 export const CITY_HUB_PAGES = PUBLIC_SEO_PAGES.filter(
-  (page) => page.city && !page.eventLayout,
+  (page) => page.city && !page.eventLayout && !page.suburb,
 );
 
 // Service pages: /wedding-dj, /corporate-event-dj, … — a service, no single city.

@@ -13,6 +13,8 @@ import { markFirstRenderDone } from "@/lib/first-render";
 import Home from "@/pages/Home";
 import Landing from "@/pages/Landing";
 import LocationPage from "@/pages/LocationPage";
+import CityPage from "@/pages/CityPage";
+import { CITY_PAGES } from "@/content/city-pages";
 import Faq from "@/pages/Faq";
 import { BlogIndex, BlogPostPage } from "@/pages/Blog";
 import Privacy from "@/pages/Privacy";
@@ -51,6 +53,11 @@ function Router() {
       <Route path="/chicago-dj">{() => <LocationPage location="chicago" />}</Route>
       <Route path="/dallas-dj">{() => <LocationPage location="dallas" />}</Route>
       <Route path="/denver-dj">{() => <LocationPage location="denver" />}</Route>
+      {CITY_PAGES.map((content) => (
+        <Route key={content.slug} path={`/${content.slug}-dj`}>
+          {() => <CityPage content={content} />}
+        </Route>
+      ))}
       <Route path="/destination-dj" component={Destination} />
       <Route path="/event-rentals" component={EventRentals} />
       <Route path="/event-resources" component={EventResources} />
