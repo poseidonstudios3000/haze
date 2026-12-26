@@ -114,23 +114,49 @@ function safely(handler: (req: Request, res: Response) => Promise<unknown>) {
   };
 }
 
+function renderInquiryEmailText(inquiry: InsertInquiry, saved: boolean) {
+  const rows = getInquiryDetails(inquiry).map(({ label, value }) => `${label}: ${value}`).join("\n");
+  return `New Booking Inquiry\n\n${rows}\n${saved ? "" : "\nPlease keep this email: the inquiry could not be saved in the website database.\n"}\nSubmitted on ${new Date().toLocaleString()}`;
+}
+
 /** Sends the notification email for a new inquiry. Throws if it was not accepted. */
 async function sendInquiryEmail(inquiry: InsertInquiry, saved: boolean) {
   if (!process.env.RESEND_API_KEY) throw new Error("RESEND_API_KEY is not configured");
 
-  const recipients = getEmailRecipients(process.env.BOOKING_ALERT_TO, [
-    "poseidonstudios3000@gmail.com",
-    "info@djmisshaze.com",
-  ]);
-  // Resend reports failures in `error` instead of throwing.
-  const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
-    from: process.env.RESEND_FROM || "DJ Miss Haze Bookings <bookings@djmisshaze.com>",
+  const configured = getEmailRecipients(process.env.BOOKING_ALERT_TO, []);
+  // Always notify the business inbox, plus any configured alert recipients.
+  const recipients = Array.from(new Set([...configured, "info@djmisshaze.com", "poseidonstudios3000@gmail.com"]));
+  const subject = `New Booking Inquiry: ${inquiry.eventType} in ${inquiry.location} on ${inquiry.date}`.replace(/\s+/g, " ");
+  const payload = {
     to: recipients,
-    subject: `New Booking Inquiry: ${inquiry.eventType} in ${inquiry.location}`.replace(/\s+/g, " "),
+    replyTo: inquiry.email || undefined,
+    subject,
     html: renderInquiryEmail(inquiry, saved),
+    text: renderInquiryEmailText(inquiry, saved),
+  };
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  // Resend reports failures in `error` instead of throwing.
+  const { error } = await resend.emails.send({
+    from: process.env.RESEND_FROM || "DJ Miss Haze Bookings <bookings@djmisshaze.com>",
+    ...payload,
   });
-  if (error) throw new Error(`${error.name}: ${error.message}`);
-  console.log(`[EMAIL] Booking inquiry sent to ${recipients.join(", ")}`);
+  if (!error) {
+    console.log(`[EMAIL] Booking inquiry sent to ${recipients.join(", ")}`);
+    return;
+  }
+  // Until djmisshaze.com is verified in Resend, the branded sender is rejected.
+  // Resend's test sender can still deliver to the Resend account owner, so use
+  // it as a fallback rather than losing the notification. Once the domain is
+  // verified the primary send above succeeds and this path is not used.
+  console.error(`[EMAIL] Primary send failed (${error.name}: ${error.message}); trying Resend test sender fallback`);
+  const fallbackRecipients = recipients.filter((email) => email === "poseidonstudios3000@gmail.com");
+  const { error: fallbackError } = await resend.emails.send({
+    from: "DJ Miss Haze Bookings <onboarding@resend.dev>",
+    ...payload,
+    to: fallbackRecipients.length ? fallbackRecipients : ["poseidonstudios3000@gmail.com"],
+  });
+  if (fallbackError) throw new Error(`${error.name}: ${error.message}; fallback: ${fallbackError.name}: ${fallbackError.message}`);
+  console.log("[EMAIL] Booking inquiry sent via Resend test sender fallback; verify djmisshaze.com in Resend for branded delivery to info@djmisshaze.com");
 }
 
 function isCronAuthorized(req: Request) {
@@ -415,13 +441,14 @@ export async function registerRoutes(
         return res.status(500).json({ message: `Your inquiry couldn't be sent. Please email ${BUSINESS_EMAIL} instead.` });
       }
 
-      // Saved but not emailed: nobody gets notified, so in production the visitor
-      // is asked to retry or write. Local development works without an email key.
-      if (!emailed && process.env.NODE_ENV === "production") {
-        return res.status(502).json({ message: "Inquiry email delivery failed", reason: emailFailure });
+      // If the inquiry was saved, it has come through: show the visitor success
+      // even if the notification email failed, instead of an error that invites
+      // a duplicate submission. The failure is logged above for follow up.
+      if (!emailed) {
+        console.error(`[INQUIRY SAVED WITHOUT EMAIL] id=${inquiry?.id} reason=${emailFailure}`);
       }
 
-      res.status(201).json(inquiry ?? { success: true });
+      res.status(201).json(inquiry ? { ...inquiry, emailed } : { success: true, emailed });
     } catch (err) {
       if (err instanceof z.ZodError) {
         res.status(400).json({
