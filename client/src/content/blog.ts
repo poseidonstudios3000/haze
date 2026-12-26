@@ -23,26 +23,26 @@ export type BlogPost = {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "engaged-this-christmas-wedding-music-decisions",
-    title: "Engaged This Christmas? The Wedding Music Decisions to Make First",
+    title: "Did you Get Engaged This Christmas? The Wedding Music Decisions to Make First.",
     description:
-      "Just got engaged over the holidays? A wedding DJ with 16 years behind the decks on the music decisions to make first, from booking early to your do-not-play list.",
+      "Just got engaged over the holidays? A DJ with 16 years behind the decks on the music decisions to make first, from booking early to your do-not-play list.",
     date: "2026-12-26",
     category: "Wedding Planning",
     heroAlt: "A packed wedding dance floor with DJ Miss Haze behind the decks",
     intro: [
-      "First: congratulations. A Christmas or New Year proposal is a story you get to tell for the rest of your lives, so enjoy it for a minute before the planning spreadsheet opens. Take the photos, call your people, stare at the ring in good light.",
-      "Then, when you are ready, know this: the couples who have the easiest planning year are the ones who lock in the big pieces early, and your DJ is one of those pieces. I have been DJing for 16 years, starting in a highly competitive club environment, and I now play weddings and corporate events across Chicago, Dallas–Fort Worth and Denver. Here is the order I would make your wedding music decisions in, if we were sitting down together today.",
+      "Congratulations on your engagement! A Christmas or New Year proposal is a story you get to tell for the rest of your lives, so enjoy it thoroughly before the planning spreadsheet opens. Take the photos, call your people, stare at the ring, love your significant other even harder.",
+      "Once you are ready to plan, here is some tea: the couples who have the easiest planning year are the ones who lock in the big pieces early, and your DJ is one of those decisions. I have been DJing for 16 years, starting in a highly competitive club environment, and I now play weddings and corporate events across Chicago, Dallas–Fort Worth and Denver. Here is the order I would make your wedding music decisions in, if we were sitting down together today.",
     ],
     sections: [
       {
         heading: "1. Pick your date and venue, then book your DJ early",
         paragraphs: [
-          "Your date and venue come first because everything else hangs off them. But your DJ should be one of the very next calls. Prime Saturdays in Chicago, Dallas–Fort Worth and Denver book 12 to 18 months out, and the DJs couples actually want are usually gone first. I am currently booking 2027 through 2029, and holiday engagement season is exactly when the following year's calendar fills up.",
-          "Booking early is not about pressure. It is about choice. When you book early you choose your DJ because you love how they play, not because they were the last name on the list with your date open. Most of my clients invest $3,500–$5,500, the same range in every market, with no hidden fees, and the retainer can be split into equal monthly payments at no extra cost, so booking early does not mean paying everything early.",
+          "Your date and venue come first because everything else hangs off them. Your photographer, videographer and DJ should be one of the very next calls. Prime Saturdays in Chicago, Dallas–Fort Worth and Denver book 12 to 18 months out, and the DJs couples actually want book fast. I am currently booking 2027 through 2029, and holiday engagement season is exactly when the following year's calendar fills up.",
+          "Booking early is not about pressure, but about choice. When you book early you choose your DJ because you love how they play, not because they were the last name on the list with your date open. Most of my clients invest $3,500–$5,500, the same range in every market, with no hidden fees, and the retainer can be split into equal monthly payments at no extra cost, so booking early does not mean paying everything early.",
         ],
       },
       {
-        heading: "2. Decide what each part of the day should feel like",
+        heading: "2. Decide what each part of the day should feel like.",
         paragraphs: [
           "Wedding music is not one playlist. It is four different jobs. Your ceremony needs to feel emotional and unhurried. Cocktail hour should feel like a great lounge, music people notice and enjoy while they talk. Dinner should support conversation and build anticipation. And the reception is where we open the floor and keep it packed.",
           "You do not need to pick every song now. Just talk about the feeling for each part. Romantic and classic for the ceremony, or modern and fun? Cocktail hour with soul and Motown, or indie and acoustic covers? Those direction decisions make every later song choice easy, and they are exactly what we work through together in prep meetings.",
@@ -65,7 +65,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "5. Agree your guest request policy before anyone asks",
         paragraphs: [
-          "At some point a guest will ask for a song. Decide now how you want that handled. My approach: your playlist leads, and guest requests stay under 20% of the night unless you tell me you want more. Every request gets judged in real time against your vision and your do-not-play list. A great request that fits the floor gets played. One that would clear it gets a polite smile.",
+          "At some point a guest will ask for a song. Decide now how you want that handled. My approach: your playlist leads, and guest requests stay under 20% of the night unless you tell me you want more or less. Every request gets assessed in real time against your vision and your do-not-play list. A great request that fits the floor gets played. One that goes against the energy we're building will not throw us off track. I will work with your guest to submit an alternative instead, same rules apply.",
           "Couples are often surprised how much this matters. One guest's favorite song can empty a floor you spent months planning. A clear policy, agreed in advance, protects the party you actually want.",
         ],
       },
@@ -74,7 +74,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           "Finally, sketch the shape of the evening: ceremony, cocktail hour, grand entrance, first dance, dinner, toasts, parent dances, open floor, last song. You do not need exact times yet. Your planner, venue and DJ will build that with you, and I MC every event myself, fun and tasteful and never over the top, so the timeline has a voice guiding it all night.",
           "My goal at every wedding is simple: the entire room dancing and having fun all up until the last song before your wedding concludes.",
-          "Engaged this Christmas? Enjoy every second of it. Then check your date early, make these six decisions in order, and the rest of planning gets a lot lighter. When you are ready, send me your date below or skip the form and schedule a call. I would love to hear your story.",
+          "Engaged this Christmas? Enjoy every second of it. Then check your date early, make these six decisions in order, and the rest of planning gets a lot lighter. When you are ready, send me your date below or skip the form and schedule a call. I am excited to hear about your love story.",
         ],
       },
     ],
