@@ -88,6 +88,7 @@ export default function Home({ city }: { city?: string }) {
 
       {/* 1. Hero Section */}
       <EventHero
+        accent={layout}
         backgroundColor={heroBackgroundColors[layout] || "rgb(141,144,125)"}
         raisePhoto={layout !== "pr_show"}
         photo={

@@ -9,6 +9,7 @@ import { HeroPhoto } from "@/components/HeroPhoto";
 import { ClientLogos } from "@/components/ClientLogos";
 import { EditorialFeature, LocationBento } from "@/components/HomeShowcase";
 import { homeContent } from "@/content/home";
+import { useTheme } from "@/context/ThemeContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -144,6 +145,7 @@ function EventButton({ data }: { data: EventButtonData }) {
 }
 
 export default function Landing() {
+  const { layout } = useTheme();
   const buttonsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -172,6 +174,7 @@ export default function Landing() {
 
       {/* 1. Hero Section + Contact Form */}
       <EventHero
+        accent={layout}
         backgroundColor="rgb(140,143,124)"
         photo={
           <HeroPhoto

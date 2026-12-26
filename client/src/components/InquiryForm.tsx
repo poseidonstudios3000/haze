@@ -40,6 +40,16 @@ const EVENT_TYPE_BY_LAYOUT: Record<EventLayout, EventType> = {
   pr_show: "Brand Activation",
 };
 
+// Each event page has its own accent color (see the [data-layout] rules in
+// index.css): wedding terracotta, corporate blue, private tennis yellow and
+// other events pink. The form follows the page it sits on.
+const FORM_ACCENTS: Record<EventLayout, { accent: string; hover: string; foreground: string; soft: string; softStrong: string }> = {
+  wedding: { accent: "hsl(15 39% 51%)", hover: "hsl(15 39% 43%)", foreground: "#FFFFFF", soft: "hsla(15, 39%, 51%, 0.14)", softStrong: "hsla(15, 39%, 51%, 0.45)" },
+  corporate_event: { accent: "hsl(217 91% 60%)", hover: "hsl(217 91% 51%)", foreground: "#FFFFFF", soft: "hsla(217, 91%, 60%, 0.14)", softStrong: "hsla(217, 91%, 60%, 0.45)" },
+  private_event: { accent: "hsl(62 84% 54%)", hover: "hsl(62 84% 45%)", foreground: "#0D0D0D", soft: "hsla(62, 84%, 54%, 0.14)", softStrong: "hsla(62, 84%, 54%, 0.45)" },
+  pr_show: { accent: "hsl(330 85% 54%)", hover: "hsl(330 85% 45%)", foreground: "#FFFFFF", soft: "hsla(330, 85%, 54%, 0.14)", softStrong: "hsla(330, 85%, 54%, 0.45)" },
+};
+
 // Read from the route and not from the theme: the theme also remembers the last
 // visited event type, which says nothing about the page someone is on now.
 function getDefaultEventType(pathname: string): EventType | "" {
@@ -87,17 +97,22 @@ type InquiryFormData = z.infer<typeof inquiryFormSchema>;
 const TEXT_SHADOW = "[text-shadow:0_1px_6px_rgba(0,0,0,0.8)]";
 const LABEL_CLASS = "block text-[11px] font-bold uppercase tracking-[0.14em] leading-4 text-[#F5F0EB]";
 // The hero form's field style: same for inputs, dropdowns and the text area.
-const CONTROL_CLASS = "h-12 w-full rounded-2xl bg-white/[0.06] border-white/15 px-4 text-[15px] text-[#F5F0EB] placeholder:text-white/40 shadow-inner transition hover:border-white/30 focus:border-[#E8836B] focus:ring-2 focus:ring-[#E8836B]/40 [color-scheme:dark]";
+const CONTROL_CLASS = "h-12 w-full rounded-2xl bg-white/[0.06] border-white/15 px-4 text-[15px] text-[#F5F0EB] placeholder:text-white/40 shadow-inner transition hover:border-white/30 focus:border-[color:var(--form-accent)] focus:ring-2 focus:ring-[color:var(--form-accent-soft-strong)] [color-scheme:dark]";
 // Long placeholders end in "..." where a column is too narrow for them.
 const INPUT_CLASS = cn(CONTROL_CLASS, "text-ellipsis placeholder:text-sm");
 
-export function InquiryForm() {
+export function InquiryForm({ accent }: { accent?: EventLayout }) {
   const [pathname] = useLocation();
+  // The page's own accent wins: an explicit prop, then the route's event
+  // layout. Neutral pages (city hubs, suburbs, blog) keep the wedding
+  // copper, matching their copper headings, instead of a remembered theme.
+  const theme = accent ?? getEventLayoutForPath(pathname) ?? "wedding";
   // Keyed by path, so navigating to another page starts with that page's event type.
-  return <InquiryCard key={pathname} defaultEventType={getDefaultEventType(pathname)} />;
+  return <InquiryCard key={pathname} defaultEventType={getDefaultEventType(pathname)} accent={theme} />;
 }
 
-function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" }) {
+function InquiryCard({ defaultEventType, accent }: { defaultEventType: EventType | ""; accent: EventLayout }) {
+  const colors = FORM_ACCENTS[accent];
   const [submitted, setSubmitted] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -140,14 +155,22 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
   return (
     <div
       id={INQUIRY_FORM_ID}
-      className="relative w-full max-w-2xl lg:max-w-[760px] mx-auto scroll-mt-16 rounded-[28px] border border-white/10 bg-[#0D0D0D]/92 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-8"
+      className="relative mt-4 sm:mt-6 w-full max-w-2xl lg:max-w-[760px] mx-auto scroll-mt-16 rounded-[28px] border border-white/10 bg-[#0D0D0D]/92 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-8"
+      style={{
+        ["--form-accent" as string]: colors.accent,
+        ["--form-accent-hover" as string]: colors.hover,
+        ["--form-accent-foreground" as string]: colors.foreground,
+        ["--form-accent-soft" as string]: colors.soft,
+        ["--form-accent-soft-strong" as string]: colors.softStrong,
+      }}
+      data-accent={accent}
       data-testid="inquiry-form"
     >
       {submitted ? (
         <ThankYou />
       ) : (
         <>
-          <div className="mx-auto mb-4 h-1 w-14 rounded-full bg-[#E8836B]" /><h2 className="text-center text-3xl md:text-4xl leading-none font-black font-display uppercase tracking-tight text-[#F5F0EB]">Check Your Date</h2>
+          <div className="mx-auto mb-4 h-1 w-14 rounded-full bg-[color:var(--form-accent)]" /><h2 className="text-center text-3xl md:text-4xl leading-none font-black font-display uppercase tracking-tight text-[#F5F0EB]">Check Your Date</h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-6 text-white/70">
             Tell me a little about your event and I'll come back with availability and a quote, usually within one
             business day.
@@ -157,7 +180,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-[#E8836B]/60 bg-[#E8836B]/10 px-5 py-2.5 text-sm font-bold text-[#F5F0EB] transition hover:bg-[#E8836B]/25"
+              className="inline-flex items-center justify-center rounded-full border border-[color:var(--form-accent-soft-strong)] bg-[color:var(--form-accent-soft)] px-5 py-2.5 text-sm font-bold text-[#F5F0EB] transition hover:bg-[color:var(--form-accent-soft-strong)]"
               data-testid="link-inquiry-calendly"
             >
               Skip the form and schedule a call
@@ -276,7 +299,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                 variant="cta"
                 size="lg"
                 disabled={form.formState.isSubmitting}
-                className="w-full mt-6 h-14 rounded-full bg-[#E8836B] text-base font-black tracking-[0.18em] text-white uppercase shadow-[0_12px_32px_rgba(232,131,107,0.35)] transition hover:bg-[#d96f57]"
+                className="w-full mt-6 h-14 rounded-full bg-[color:var(--form-accent)] text-base font-black tracking-[0.18em] text-[color:var(--form-accent-foreground)] uppercase shadow-[0_12px_32px_var(--form-accent-soft-strong)] transition hover:bg-[color:var(--form-accent-hover)]"
                 data-testid="button-inquiry-submit"
               >
                 {form.formState.isSubmitting ? "Sending..." : "Submit"}
@@ -335,7 +358,7 @@ function FieldLabel({ label, required }: Pick<FieldProps, "label" | "required">)
     <FormLabel className={LABEL_CLASS}>
       {label}
       {required && (
-        <span aria-hidden="true" className="text-primary">
+        <span aria-hidden="true" className="text-[color:var(--form-accent)]">
           {" "}
           *
         </span>
@@ -402,7 +425,7 @@ function SelectField({ name, label, options, helper }: Omit<FieldProps, "require
             </FormControl>
             <SelectContent className="bg-[#171717] border-white/15 rounded-2xl z-[60] p-1.5 shadow-2xl">
               {options.map((option) => (
-                <SelectItem key={option} value={option} className="rounded-xl px-3 py-2.5 hover:bg-white/10 focus:bg-[#E8836B]/20 cursor-pointer text-[#F5F0EB]">
+                <SelectItem key={option} value={option} className="rounded-xl px-3 py-2.5 hover:bg-white/10 focus:bg-[color:var(--form-accent-soft)] cursor-pointer text-[#F5F0EB]">
                   {option}
                 </SelectItem>
               ))}
