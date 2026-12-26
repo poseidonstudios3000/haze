@@ -85,9 +85,9 @@ type InquiryFormData = z.infer<typeof inquiryFormSchema>;
 
 // Text sits directly on the hero photo, so it gets a soft shadow.
 const TEXT_SHADOW = "[text-shadow:0_1px_6px_rgba(0,0,0,0.8)]";
-const LABEL_CLASS = cn("block text-sm font-bold leading-5 text-white", TEXT_SHADOW);
+const LABEL_CLASS = "block text-[11px] font-bold uppercase tracking-[0.14em] leading-4 text-[#F5F0EB]";
 // The hero form's field style: same for inputs, dropdowns and the text area.
-const CONTROL_CLASS = "h-11 rounded-xl bg-black/70 border-white/15 px-3 text-sm text-white placeholder:text-white/50 focus:border-primary/70 focus:ring-1 focus:ring-primary/50 [color-scheme:dark]";
+const CONTROL_CLASS = "h-12 w-full rounded-2xl bg-white/[0.06] border-white/15 px-4 text-[15px] text-[#F5F0EB] placeholder:text-white/40 shadow-inner transition hover:border-white/30 focus:border-[#E8836B] focus:ring-2 focus:ring-[#E8836B]/40 [color-scheme:dark]";
 // Long placeholders end in "..." where a column is too narrow for them.
 const INPUT_CLASS = cn(CONTROL_CLASS, "text-ellipsis placeholder:text-sm");
 
@@ -140,24 +140,24 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
   return (
     <div
       id={INQUIRY_FORM_ID}
-      className="relative w-full max-w-2xl lg:max-w-[720px] mx-auto scroll-mt-16 rounded-3xl border border-white/15 bg-black/55 p-5 shadow-2xl backdrop-blur-md sm:p-6"
+      className="relative w-full max-w-2xl lg:max-w-[760px] mx-auto scroll-mt-16 rounded-[28px] border border-white/10 bg-[#0D0D0D]/92 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-8"
       data-testid="inquiry-form"
     >
       {submitted ? (
         <ThankYou />
       ) : (
         <>
-          <h2 className={cn("text-xl md:text-2xl leading-none font-black font-display uppercase tracking-tighter [word-spacing:0.15em] text-white", TEXT_SHADOW)}>Check Your Date</h2>
-          <p className={cn("mt-0.5 text-xs leading-4 text-white/80", TEXT_SHADOW)}>
+          <div className="mx-auto mb-4 h-1 w-14 rounded-full bg-[#E8836B]" /><h2 className="text-center text-3xl md:text-4xl leading-none font-black font-display uppercase tracking-tight text-[#F5F0EB]">Check Your Date</h2>
+          <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-6 text-white/70">
             Tell me a little about your event and I'll come back with availability and a quote, usually within one
             business day.
           </p>
-          <p className="mt-3">
+          <p className="mt-5 text-center">
             <a
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/20"
+              className="inline-flex items-center justify-center rounded-full border border-[#E8836B]/60 bg-[#E8836B]/10 px-5 py-2.5 text-sm font-bold text-[#F5F0EB] transition hover:bg-[#E8836B]/25"
               data-testid="link-inquiry-calendly"
             >
               Skip the form and schedule a call
@@ -166,10 +166,10 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
           </p>
 
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="mt-5 lg:mt-1.5">
+            <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="mt-7">
               {/* Desktop rows: date, type, venue / guests, budget, name, email / phone,
                   message. The column widths are chosen so every placeholder fits. */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[156fr_156fr_160fr_224fr] gap-3 text-left group">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-5 text-left">
                 <SelectField name="eventType" label="Event type" options={INQUIRY_EVENT_TYPES} />
                 <Field name="date" label="Event date" required helper="Not set yet? Pick your best guess and mention it below.">
                   {(field) => (
@@ -182,7 +182,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                     />
                   )}
                 </Field>
-                <Field name="location" label="City & venue" required className="lg:col-span-2">
+                <Field name="location" label="City & venue" required className="sm:col-span-2">
                   {(field) => (
                     <Input
                       {...field}
@@ -224,7 +224,7 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                     />
                   )}
                 </Field>
-                <Field name="phone" label="Phone" className="lg:col-span-2">
+                <Field name="phone" label="Phone" className="sm:col-span-2">
                   {(field) => (
                     <Input
                       {...field}
@@ -240,11 +240,11 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                   {(field) => (
                     <Textarea
                       {...field}
-                      rows={1}
+                      rows={3}
                       onInput={growToContent}
                       maxLength={3000}
                       placeholder="Vibe, must-play songs, planner's name, how you found me…"
-                      className={cn(INPUT_CLASS, "min-h-11 resize-none overflow-hidden py-[11px] leading-5 md:leading-5 placeholder-shown:whitespace-nowrap placeholder:overflow-hidden placeholder:text-ellipsis")}
+                      className={cn(INPUT_CLASS, "h-auto min-h-[96px] resize-y py-3 leading-6")}
                     />
                   )}
                 </Field>
@@ -276,12 +276,12 @@ function InquiryCard({ defaultEventType }: { defaultEventType: EventType | "" })
                 variant="cta"
                 size="lg"
                 disabled={form.formState.isSubmitting}
-                className="w-full mt-3 h-12 rounded-full text-base uppercase"
+                className="w-full mt-6 h-14 rounded-full bg-[#E8836B] text-base font-black tracking-[0.18em] text-white uppercase shadow-[0_12px_32px_rgba(232,131,107,0.35)] transition hover:bg-[#d96f57]"
                 data-testid="button-inquiry-submit"
               >
                 {form.formState.isSubmitting ? "Sending..." : "Submit"}
               </Button>
-              <p className={cn("mt-1.5 text-balance text-center text-xs leading-4 text-white/80", TEXT_SHADOW)}>
+              <p className="mt-3 text-balance text-center text-xs leading-5 text-white/55">
                 No spam, or bots, ever. Your details are only used to reply to this inquiry.
               </p>
             </form>
@@ -352,14 +352,13 @@ function FieldNotes({ helper }: Pick<FieldProps, "helper">) {
       {helper && (
         <FormDescription
           className={cn(
-            "text-xs leading-[15px] text-white/80 lg:whitespace-nowrap lg:group-has-[[aria-invalid=true]]:whitespace-normal",
-            TEXT_SHADOW,
+            "text-xs leading-5 text-white/55",
           )}
         >
           {helper}
         </FormDescription>
       )}
-      <FormMessage className={cn("text-xs text-red-400", TEXT_SHADOW)} />
+      <FormMessage className="text-xs font-medium text-red-300" />
     </>
   );
 }
@@ -369,7 +368,7 @@ function Field({ name, label, required, helper, className, children }: FieldProp
     <FormField<InquiryFormData>
       name={name}
       render={({ field }) => (
-        <FormItem className={cn("min-w-0 space-y-0.5", className)}>
+        <FormItem className={cn("min-w-0 space-y-2", className)}>
           <FieldLabel label={label} required={required} />
           <FormControl>
             {children({ ...field, "aria-required": required, "data-testid": `input-inquiry-${name}` })}
@@ -386,7 +385,7 @@ function SelectField({ name, label, options, helper }: Omit<FieldProps, "require
     <FormField<InquiryFormData>
       name={name}
       render={({ field }) => (
-        <FormItem className="min-w-0 space-y-0.5">
+        <FormItem className="min-w-0 space-y-2">
           <FieldLabel label={label} required />
           <Select value={field.value} onValueChange={field.onChange} name={field.name}>
             <FormControl>
@@ -401,9 +400,9 @@ function SelectField({ name, label, options, helper }: Omit<FieldProps, "require
                 <SelectValue placeholder="Select" />
               </SelectTrigger>
             </FormControl>
-            <SelectContent className="bg-black border-white/20 z-[60]">
+            <SelectContent className="bg-[#171717] border-white/15 rounded-2xl z-[60] p-1.5 shadow-2xl">
               {options.map((option) => (
-                <SelectItem key={option} value={option} className="hover:bg-white/10 focus:bg-white/10 cursor-pointer bg-black text-white">
+                <SelectItem key={option} value={option} className="rounded-xl px-3 py-2.5 hover:bg-white/10 focus:bg-[#E8836B]/20 cursor-pointer text-[#F5F0EB]">
                   {option}
                 </SelectItem>
               ))}
