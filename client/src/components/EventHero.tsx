@@ -1,19 +1,15 @@
 import type { ReactNode } from "react";
 import { InquiryForm } from "@/components/InquiryForm";
-import { cn } from "@/lib/utils";
 import type { EventLayout } from "@shared/seo";
 
-// Hero of the homepage and the event pages: full-screen photo with everything
-// centered at the bottom: DJ MISS HAZE lettering, the page's H1, the lines under
-// it and the inquiry form.
-//
-// On phones the one-column form is taller than the screen. There the photo keeps
-// the size of the first screen, the lettering keeps its place on it, and the form
-// continues below the photo.
+// Hero of the homepage and the event pages: a photo band with the DJ MISS
+// HAZE lettering, the page's H1 and the lines under it at the bottom of the
+// photo, then the inquiry form below the photo on the page background. The
+// form never overlaps the photo. The photo band is short enough that the top
+// of the form is visible without scrolling on desktop and phones.
 export function EventHero({
   photo,
   backgroundColor,
-  raisePhoto = true,
   accent,
   children,
 }: {
@@ -22,8 +18,8 @@ export function EventHero({
   /** Shown while the photo loads. */
   backgroundColor: string;
   /**
-   * On low laptop screens, moves the photo up a little so the lettering stays
-   * below her face. Turn off for photos without free space above her head.
+   * Kept for call-site compatibility; the shorter photo band no longer
+   * needs the photo raised on low laptop screens.
    */
   raisePhoto?: boolean;
   /** Event page accent for the inquiry form. Defaults to the page theme. */
@@ -32,21 +28,26 @@ export function EventHero({
   children: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-x-0 top-0 h-[calc(100svh-56px)] sm:h-full" style={{ backgroundColor }}>
-        <div className={cn("absolute inset-0", raisePhoto && "lg:[@media(max-height:820px)]:-top-12")}>{photo}</div>
-        <div className="absolute inset-0 z-[3] bg-gradient-to-t from-background from-5% via-background/30 via-30% to-transparent sm:via-background/45 sm:via-50%" />
+    <section className="relative">
+      <div
+        className="relative h-[52svh] min-h-[380px] max-h-[560px] overflow-hidden sm:h-[56svh] sm:min-h-[420px]"
+        style={{ backgroundColor }}
+      >
+        <div className="absolute inset-0">{photo}</div>
+        <div className="absolute inset-0 z-[3] bg-gradient-to-t from-black/70 via-black/20 via-35% to-transparent" />
+        <div className="relative z-10 flex h-full flex-col items-center justify-end px-4 pb-5 text-center sm:px-6 sm:pb-6">
+          <div className="w-full max-w-2xl lg:max-w-[720px]">
+            {/* Brand lettering: decorative, not the document heading. */}
+            <div className="mb-1 flex justify-center gap-[0.03em] font-display text-[12vw] font-black uppercase leading-none tracking-tighter text-white sm:text-[10vw] md:text-[8vw] lg:text-[5.5vw]">
+              <span>D</span><span>J</span><span className="ml-[0.08em]">M</span><span>I</span><span>S</span><span>S</span><span className="ml-[0.08em]">H</span><span>A</span><span>Z</span><span>E</span>
+            </div>
+            {children}
+          </div>
+        </div>
       </div>
 
-      <div className="relative z-10 flex flex-col items-center justify-end pt-[max(240px,calc(100svh-364px))] sm:pt-4 sm:min-h-[calc(100dvh-56px)] pb-12 sm:pb-14 md:pb-16 lg:pb-14 px-4 sm:px-6">
-        <div className="w-full max-w-2xl lg:max-w-[720px] text-center">
-          {/* Brand lettering: decorative, not the document heading. */}
-          <div className="text-[12vw] sm:text-[10vw] md:text-[8vw] lg:text-[5.5vw] leading-none lg:[@media(max-height:950px)]:leading-[0.8] font-black font-display tracking-tighter text-white flex justify-center gap-[0.03em] uppercase mb-1">
-            <span>D</span><span>J</span><span className="ml-[0.08em]">M</span><span>I</span><span>S</span><span>S</span><span className="ml-[0.08em]">H</span><span>A</span><span>Z</span><span>E</span>
-          </div>
-          {children}
-          <InquiryForm accent={accent} />
-        </div>
+      <div className="bg-background px-4 pb-12 pt-2 sm:px-6 sm:pb-14 md:pb-16">
+        <InquiryForm accent={accent} />
       </div>
     </section>
   );
