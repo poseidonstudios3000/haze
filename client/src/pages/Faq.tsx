@@ -58,7 +58,7 @@ const FAQ_PAGE_CONTENT: FAQContent = {
     { category: "Practical", question: "What forms of payment do you accept?", answer: "Payment details are set out in the contract. A retainer secures the date, with the balance due on the day of the event. Accepted payment methods are ACH, check, debit and credit card, wire and Zelle." },
     { category: "Practical", question: "Do you carry backup equipment?", answer: "Yes. Every piece of equipment I bring has a backup on site with me at the event. A failure mid-event isn't something to improvise around, so there's redundancy on everything that matters." },
     { category: "Practical", question: "Are you insured?", answer: "Yes, with a Certificate of Insurance available on request." },
-    { category: "Practical", question: "How do we get started?", answer: "Send an inquiry with your date, location and event type, email letstalk@djmisshaze.com, or book a Zoom call at https://calendly.com/djmisshaze/30min. From there we'll talk through what you're planning and whether it's a fit." },
+    { category: "Practical", question: "How do we get started?", answer: "Send an inquiry with your date, location and event type, email info@djmisshaze.com, or book a Zoom call at https://calendly.com/djmisshaze/30min. From there we'll talk through what you're planning and whether it's a fit." },
   ],
 };
 

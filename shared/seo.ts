@@ -43,7 +43,7 @@ export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 // One booking inbox for every market, so it lives here rather than on each
 // BUSINESS_LOCATIONS record — the same address under all three cities would
 // just be the same line three times.
-export const BUSINESS_EMAIL = "letstalk@djmisshaze.com";
+export const BUSINESS_EMAIL = "info@djmisshaze.com";
 export const BUSINESS_EMAIL_HREF = `mailto:${BUSINESS_EMAIL}`;
 
 export const SEO_PAGES: SeoPage[] = [
