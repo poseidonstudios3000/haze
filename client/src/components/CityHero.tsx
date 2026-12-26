@@ -2,6 +2,7 @@ import { MapPin } from "lucide-react";
 import { HeroPhoto } from "@/components/HeroPhoto";
 import { InquiryForm } from "@/components/InquiryForm";
 import { cn } from "@/lib/utils";
+import type { EventLayout } from "@shared/seo";
 
 // The city hub hero (/chicago-dj, /dallas-dj, /denver-dj), shared with the
 // resource, destination and rentals pages: full-screen photo under a dark
@@ -33,6 +34,8 @@ export interface CityHeroProps {
   overlay?: "default" | "dark";
   /** Adds a subtle shadow behind the label, badge and tagline. */
   textShadow?: boolean;
+  /** Event page accent for the inquiry form. Defaults to the page theme. */
+  accent?: EventLayout;
 }
 
 const OVERLAY_CLASSES = {
@@ -51,6 +54,7 @@ export function CityHero({
   tagline,
   overlay = "default",
   textShadow = false,
+  accent,
 }: CityHeroProps) {
   const shadow = textShadow ? TEXT_SHADOW : undefined;
 
@@ -98,7 +102,7 @@ export function CityHero({
           </p>
 
           <div className="pt-6 lg:pt-[clamp(0rem,10vh-4.8rem,1.5rem)]">
-            <InquiryForm />
+            <InquiryForm accent={accent} />
           </div>
         </div>
       </div>

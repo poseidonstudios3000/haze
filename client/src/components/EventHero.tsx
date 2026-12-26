@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { InquiryForm } from "@/components/InquiryForm";
 import { cn } from "@/lib/utils";
+import type { EventLayout } from "@shared/seo";
 
 // Hero of the homepage and the event pages: full-screen photo with everything
 // centered at the bottom: DJ MISS HAZE lettering, the page's H1, the lines under
@@ -13,6 +14,7 @@ export function EventHero({
   photo,
   backgroundColor,
   raisePhoto = true,
+  accent,
   children,
 }: {
   /** A HeroPhoto that fills its parent. */
@@ -24,6 +26,8 @@ export function EventHero({
    * below her face. Turn off for photos without free space above her head.
    */
   raisePhoto?: boolean;
+  /** Event page accent for the inquiry form. Defaults to the page theme. */
+  accent?: EventLayout;
   /** H1 and the lines under it. */
   children: ReactNode;
 }) {
@@ -41,7 +45,7 @@ export function EventHero({
             <span>D</span><span>J</span><span className="ml-[0.08em]">M</span><span>I</span><span>S</span><span>S</span><span className="ml-[0.08em]">H</span><span>A</span><span>Z</span><span>E</span>
           </div>
           {children}
-          <InquiryForm />
+          <InquiryForm accent={accent} />
         </div>
       </div>
     </section>
