@@ -4,6 +4,12 @@
   "installCommand": "npm install",
   "framework": null,
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "djmisshaze.com" }],
+      "destination": "https://www.djmisshaze.com/:path*",
+      "permanent": true
+    },
     { "source": "/weddings", "destination": "/wedding-dj", "permanent": true },
     { "source": "/weddings/", "destination": "/wedding-dj", "permanent": true },
     { "source": "/corporate-events", "destination": "/corporate-event-dj", "permanent": true },
