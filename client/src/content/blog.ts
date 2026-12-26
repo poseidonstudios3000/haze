@@ -208,7 +208,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "female-djs-in-chicago",
-    title: "Female DJs in Chicago: 3 Women Who Shaped the Sound (and One You Can Book)",
+    title: "Female DJs in Chicago: 3 Women Who Stand Out in Chicago",
     description:
       "Chicago house music was built by women too. DJ Lady D, DJ Heather and DJ Miss Haze: the legends who paved the way, and how to book a female DJ in Chicago for your wedding or corporate event.",
     date: "2026-12-24",
@@ -216,7 +216,7 @@ export const BLOG_POSTS: BlogPost[] = [
     heroAlt: "DJ Miss Haze performing at a Chicago event",
     intro: [
       "Chicago is the birthplace of house music, and women have been shaping that sound from the very beginning. If you searched for female DJs in Chicago, you are probably one of two people: a music lover who wants to know the names that matter, or someone planning a wedding or corporate event who wants a woman behind the decks. This list is for both of you.",
-      "The first two names are legends, the women who kicked doors open so the rest of us could walk through. The third is me, DJ Miss Haze, the one you can actually book for your wedding or company party. I put myself third on purpose. Respect where it is due, always.",
+      "The first two names are legends, the women who kicked doors open so the rest of us could walk through. The third is DJ Miss Haze, now available for your wedding, private event or company party.",
     ],
     sections: [
       {
@@ -238,9 +238,10 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "3. DJ Miss Haze: your top choice for Corporate Events, Private Events and Weddings",
         paragraphs: [
-          "And then there is me. I have been DJing for 16 years, starting in a highly competitive club environment where you either learned to read a room fast or you did not get booked again. Those club years taught me the skill everything else is built on: watching a floor, feeling where the energy is, and mixing dynamically so the momentum never dies. Most songs come out halfway or sooner, while the energy is still climbing.",
-          "Today I play weddings, corporate events, private parties and brand activations across Chicago, Dallas–Fort Worth and Denver. I DJ and MC every event myself, fun and polished and never over the top. Your playlist and do-not-play list lead the night, guest requests stay under 20% unless you want more, and my goal is always the same: 80% of the room dancing.",
-          "Most of my clients invest $3,500–$5,500, the same in every market, with no hidden fees. I keep gear and full backup in each city, there is no travel fee within 100 miles of Chicago, Dallas–Fort Worth or Denver, and I am booking 2027 through 2029. Lady D and Heather built the house. I bring that energy to your wedding or company party.",
+          "DJ Miss Haze has been DJing for 16 years, starting in a highly competitive club environment where you either learned to read a room fast or you did not get booked again. Those club years taught me the skill everything else is built on: watching a floor, feeling where the energy is, and mixing dynamically so the momentum stays all night. Most songs come out halfway or sooner, while the energy is still climbing.",
+          "Today I play weddings, corporate events, private parties and brand activations across Chicago, Dallas–Fort Worth and Denver. I DJ and MC every event myself, fun and polished, never with a DJ ego. Your playlist and do-not-play list lead the night, guest requests stay under 20% unless you want more, and my goal is always the same: the entire room dancing until your event concludes.",
+          "I apply room psychology, deep human connectivity, pacing and versatility, paired with custom preparation work for every event.",
+          "Most of my clients invest $3,500–$5,500, the same in every market, with no hidden fees. I keep gear and full backup in each city, there is no travel fee within 100 miles of Chicago, Dallas–Fort Worth or Denver, and I am booking 2027 through 2029. Lady D and Heather built the house. I bring that energy to your wedding, private event or company party.",
         ],
       },
       {
