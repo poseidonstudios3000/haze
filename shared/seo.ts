@@ -538,13 +538,13 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/blog/engaged-this-christmas-wedding-music-decisions",
-    title: "Engaged This Christmas? Wedding Music Decisions First",
+    title: "Did you Get Engaged This Christmas? Wedding Music Decisions",
     description:
-      "Just engaged over the holidays? A wedding DJ with 16 years experience shares the music decisions to make first, from booking early to your do not play list.",
+      "Just got engaged over the holidays? A DJ with 16 years behind the decks on the music decisions to make first, from booking early to your do not play list.",
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Blog", path: "/blog" },
-      { name: "Engaged This Christmas?", path: "/blog/engaged-this-christmas-wedding-music-decisions" },
+      { name: "Did you Get Engaged This Christmas?", path: "/blog/engaged-this-christmas-wedding-music-decisions" },
     ],
     article: { datePublished: "2026-12-26", category: "Wedding Planning" },
     priority: "0.6",
