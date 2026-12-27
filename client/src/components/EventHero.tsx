@@ -38,8 +38,8 @@ export function EventHero({
         <div className="relative z-10 flex h-full flex-col items-center justify-end px-4 pb-5 text-center sm:px-6 sm:pb-6">
           <div className="w-full max-w-2xl lg:max-w-[720px]">
             {/* Brand lettering: decorative, not the document heading. */}
-            <div className="mb-1 flex justify-center gap-[0.03em] font-display text-[12vw] font-black uppercase leading-none tracking-tighter text-white sm:text-[10vw] md:text-[8vw] lg:text-[5.5vw]">
-              <span>D</span><span>J</span><span className="ml-[0.08em]">M</span><span>I</span><span>S</span><span>S</span><span className="ml-[0.08em]">H</span><span>A</span><span>Z</span><span>E</span>
+            <div aria-label="DJ Miss Haze" className="mb-1 flex justify-center gap-[0.12em] whitespace-nowrap font-display text-[11.5vw] font-black uppercase leading-none tracking-[-0.02em] text-white sm:text-[10vw] md:text-[8vw] lg:text-[5.5vw]">
+              <span>DJ</span><span>MISS</span><span>HAZE</span>
             </div>
             {children}
           </div>

@@ -71,8 +71,8 @@ export function CityHero({
           <div className="flex w-full flex-col items-center gap-3 md:gap-4">
             {/* Brand lettering: decorative, not the document heading. */}
             <div className="flex w-full max-w-[98vw] flex-col items-center">
-              <div className="flex w-full justify-between font-display text-[13vw] font-black uppercase leading-none tracking-tighter text-white md:text-[11vw] lg:text-[7.5vw]">
-                <span>D</span><span>J</span><span className="ml-[0.1em]">M</span><span>I</span><span>S</span><span>S</span><span className="ml-[0.1em]">H</span><span>A</span><span>Z</span><span>E</span>
+              <div aria-label="DJ Miss Haze" className="flex w-full justify-center gap-[0.12em] whitespace-nowrap font-display text-[11.5vw] font-black uppercase leading-none tracking-[-0.02em] text-white sm:text-[10vw] md:text-[8vw] lg:text-[5.5vw]">
+                <span>DJ</span><span>MISS</span><span>HAZE</span>
               </div>
             </div>
             <h1 className={cn("text-xl md:text-2xl font-bold text-primary uppercase tracking-[0.2em]", shadow)}>

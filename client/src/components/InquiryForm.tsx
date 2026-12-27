@@ -303,9 +303,6 @@ function InquiryCard({ defaultEventType, accent }: { defaultEventType: EventType
               >
                 {form.formState.isSubmitting ? "Sending..." : "Submit"}
               </Button>
-              <p className="mt-3 text-balance text-center text-xs leading-5 text-white/55">
-                No spam, or bots, ever. Your details are only used to reply to this inquiry.
-              </p>
             </form>
           </Form>
         </>
