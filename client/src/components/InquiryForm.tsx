@@ -194,7 +194,7 @@ function InquiryCard({ defaultEventType, accent }: { defaultEventType: EventType
                   message. The column widths are chosen so every placeholder fits. */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-5 text-left">
                 <SelectField name="eventType" label="Event type" options={INQUIRY_EVENT_TYPES} />
-                <Field name="date" label="Event date" required helper="Not set yet? Pick your best guess and mention it below.">
+                <Field name="date" label="Event date" required>
                   {(field) => (
                     <Input
                       {...field}
@@ -221,7 +221,6 @@ function InquiryCard({ defaultEventType, accent }: { defaultEventType: EventType
                   name="budget"
                   label="Entertainment budget"
                   options={INQUIRY_BUDGETS}
-                  helper="Helps me send the right entertainment options the first time."
                 />
                 <Field name="name" label="Your Name" required>
                   {(field) => (
