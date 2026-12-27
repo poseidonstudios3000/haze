@@ -45,7 +45,7 @@ export interface DestinationContent {
 export const destinationContent: DestinationContent = {
   heading: "Destination DJ & MC",
   intro:
-    "DJ Miss Haze travels for weddings, corporate events and celebrations outside Chicago, Dallas-Fort Worth and Denver.",
+    "With 42 countries visited, DJ sets in almost half of them, and a passport ready to go anytime, DJ Miss Haze is well versed in travel logistics for weddings, corporate events and celebrations around the world.",
 
   // Beach photo chosen for the destination page, pre-cropped to the
   // upper-body portion so her face stays above the hero lettering.
