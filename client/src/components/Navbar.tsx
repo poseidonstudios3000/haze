@@ -53,7 +53,7 @@ export const MAIN_MENU: MenuEntry[] = [
   },
   { kind: "link", label: "Resources", href: "/event-resources" },
   { kind: "link", label: "Blog", href: "/blog" },
-  { kind: "link", label: "Event Rentals", href: "/event-rentals" },
+  { kind: "link", label: "Add-ons and Rentals", href: "/event-rentals" },
 ];
 
 // Width at which the inline desktop menu replaces the mobile menu button.
