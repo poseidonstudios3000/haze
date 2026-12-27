@@ -1,8 +1,10 @@
-import { BookOpen, Camera, CloudFog, Mic, Package, Phone, Rotate3d, Sparkles, Speaker } from "lucide-react";
+import { useEffect } from "react";
+import { BookOpen, Camera, CloudFog, MapPin, Mic, Package, Phone, Rotate3d, Sparkles, Speaker } from "lucide-react";
 import { CITY_HUB_PAGES } from "@shared/seo";
 import { Navbar } from "@/components/Navbar";
 import { FooterCTA } from "@/components/FooterCTA";
-import { CityHero } from "@/components/CityHero";
+import { EventHero } from "@/components/EventHero";
+import { HeroPhoto } from "@/components/HeroPhoto";
 import { AlsoServing, StarTicker } from "@/components/EventSections";
 import { CtaBand } from "@/components/PageSections";
 import { EditorialFeature } from "@/components/HomeShowcase";
@@ -17,9 +19,12 @@ import { eventRentalsContent as content, type RentalItem } from "@/content/event
 import { homeContent } from "@/content/home";
 import { cn } from "@/lib/utils";
 
-// /event-rentals: the hub hero with the booking form, the rental cards, then
-// the sections the event pages use (Production Included, reel, reviews,
-// gallery), the homepage's Event Resources block and the closing CTA band.
+// /event-rentals: styled to match the event pages (wedding/corporate/
+// private/other) — the same EventHero photo band with the form below the
+// photo, the same section order and typography (ticker, reviews,
+// Production Included, reel, gallery), the homepage's Event Resources
+// block and the closing CTA band. Rentals is a neutral page, so it uses
+// the wedding copper accent like the other neutral pages.
 // Each item has an optional photo (client/src/content/event-rentals.ts).
 // Without one the card is compact: icon, title and text, no empty image area.
 // With one it shows the photo on top. Cards sit in a centered flex-wrap row,
@@ -39,15 +44,15 @@ const RENTAL_ICONS: Record<string, typeof Speaker> = {
 // off its share of the row gap: gap-4 (1rem) below md, gap-6 (1.5rem) from md.
 const CARD_WIDTH =
   "w-full sm:w-[calc((100%-1rem)/2)] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-4.5rem)/4)]";
-const CARD_BASE = "scroll-mt-20 flex flex-col rounded-2xl border border-white/10 bg-white/5";
+const CARD_BASE = "scroll-mt-20 flex flex-col rounded-2xl border border-white/5 bg-zinc-900/50";
 
 function RentalCard({ item }: { item: RentalItem }) {
   const Icon = RENTAL_ICONS[item.id] ?? Package;
   const title = (
-    <h2 className="text-lg md:text-xl font-bold font-display uppercase tracking-tight">{item.title}</h2>
+    <h3 className="text-lg font-black font-display text-primary uppercase">{item.title}</h3>
   );
   const text = item.text ? (
-    <p className="text-sm md:text-base text-muted-foreground leading-relaxed">{item.text}</p>
+    <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
   ) : null;
 
   if (item.image) {
@@ -90,50 +95,82 @@ function RentalCard({ item }: { item: RentalItem }) {
 }
 
 export default function EventRentals() {
-  const { layout } = useTheme();
+  const { layout, setLayout } = useTheme();
   const { content: eventContent } = useEventContent(layoutToEventType(layout));
   const cardsRef = useReveal<HTMLElement>();
+
+  // Neutral page: pin the wedding copper accent so the page does not pick
+  // up whichever event page the visitor came from.
+  useEffect(() => {
+    if (layout !== "wedding") setLayout("wedding");
+  }, [layout, setLayout]);
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden pt-14">
       <Navbar />
 
-      <CityHero
-        image={content.hero.image.src}
-        imageAlt={content.hero.image.alt}
-        imagePosition={content.hero.image.position}
-        label={content.heading}
-        badge={content.hero.badge}
-        tagline={content.intro}
-        overlay="dark"
-        textShadow
-      />
+      <EventHero
+        accent="wedding"
+        backgroundColor="rgb(140,143,124)"
+        photo={
+          <HeroPhoto
+            src={content.hero.image.src}
+            alt={content.hero.image.alt}
+            className="absolute z-[2] inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+          />
+        }
+      >
+        {/* The page's single h1, same small tracking style as the event pages. */}
+        <h1 className="text-[10px] sm:text-xs md:text-sm lg:text-base font-bold text-primary uppercase tracking-[0.12em] sm:tracking-[0.15em] md:tracking-[0.2em] mb-1">
+          {content.heading}
+        </h1>
+
+        <p className="text-xs sm:text-sm md:text-base text-white/80 italic mb-2">
+          {content.intro}
+        </p>
+
+        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 md:gap-3 text-[8px] sm:text-[10px] md:text-xs lg:text-sm font-bold text-white/80 uppercase tracking-wider md:tracking-widest mb-2 sm:mb-3">
+          {["Chicago", "Dallas-Fort Worth", "Denver"].map((location) => (
+            <span key={location} className="flex items-center gap-1 sm:gap-1.5">
+              <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 text-primary" />
+              <span>{location}</span>
+            </span>
+          ))}
+        </div>
+      </EventHero>
 
       <StarTicker items={eventContent.ticker.items} />
 
-      {/* Intro note (same paragraph style as the city intros), then the cards. */}
-      <section className="container mx-auto px-4 pt-10 md:pt-16 pb-4">
-        <div className="max-w-3xl mx-auto">
-          <p className="text-lg text-muted-foreground leading-relaxed">{content.introNote}</p>
+      {/* Rental cards, in the event pages' section style: black uppercase
+          heading, accent rule, lead paragraph, zinc cards. */}
+      <section ref={cardsRef} className="container mx-auto px-4 py-16 md:py-24">
+        <div className="max-w-5xl mx-auto space-y-12">
+          <div>
+            <h2 className="text-2xl md:text-4xl font-black font-display mb-4 uppercase">Available Rentals</h2>
+            <div className="h-1 w-24 bg-primary rounded-full" />
+          </div>
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
+            {content.introNote}
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 md:gap-6">
+            {content.items.map((item) => (
+              <RentalCard key={item.id} item={item} />
+            ))}
+          </div>
         </div>
       </section>
 
-      <section ref={cardsRef} className="container mx-auto px-4 pt-6 pb-10 md:pb-16">
-        <div className="max-w-6xl xl:max-w-7xl mx-auto flex flex-wrap justify-center gap-4 md:gap-6">
-          {content.items.map((item) => (
-            <RentalCard key={item.id} item={item} />
-          ))}
-        </div>
+      <section id="reviews" className="container mx-auto px-4 py-8 md:py-16">
+        <GoogleReviews />
       </section>
 
       <EquipmentIncluded />
 
       <section className="container mx-auto px-4 py-8 md:py-16">
         <VibeReel />
-      </section>
-
-      <section id="reviews" className="container mx-auto px-4 py-8 md:py-16">
-        <GoogleReviews />
       </section>
 
       <section id="gallery" className="container mx-auto px-4 py-8 md:py-16">
