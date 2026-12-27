@@ -47,14 +47,14 @@ export const destinationContent: DestinationContent = {
   intro:
     "DJ Miss Haze travels for weddings, corporate events and celebrations outside Chicago, Dallas-Fort Worth and Denver.",
 
-  // Corporate event in Kansas City, MO: taken outside her three home markets.
-  // Web-sized copy of Corporate-Event-DJ-Miss-Haze-Kansas-City-MO-BiAYUCHi.webp.
+  // Beach photo chosen for the destination page, pre-cropped to the
+  // upper-body portion so her face stays above the hero lettering.
   heroImage: {
-    src: "/assets/Corporate-Event-DJ-Miss-Haze-Kansas-City-MO-BiAYUCHi-1600w.webp",
-    width: 1600,
-    height: 1143,
-    position: "50% 30%",
-    alt: "Guests on the dance floor at a corporate event in Kansas City with DJ Miss Haze",
+    src: "/assets/Destination-DJ-Miss-Haze-Beach-Hero.svg",
+    width: 1206,
+    height: 600,
+    position: "42% 50%",
+    alt: "DJ Miss Haze on a beach beside turquoise water and coastal rocks",
   },
   // Wording from the page's own description ("across the U.S. and abroad").
   heroBadge: "Across the U.S. and abroad",
