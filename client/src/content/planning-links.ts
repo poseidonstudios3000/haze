@@ -13,21 +13,21 @@ export const cityPlanningLinks: Record<"chicago" | "dallas" | "denver", Planning
     heading: "Planning your Chicago event?",
     links: [
       { label: "Chicago venues and vendors", href: "/event-resources/chicago" },
-      { label: "Event rentals", href: "/event-rentals" },
+      { label: "Add-ons and Rentals", href: "/event-rentals" },
     ],
   },
   dallas: {
     heading: "Planning your Dallas-Fort Worth event?",
     links: [
       { label: "Dallas-Fort Worth venues and vendors", href: "/event-resources/dallas-fort-worth" },
-      { label: "Event rentals", href: "/event-rentals" },
+      { label: "Add-ons and Rentals", href: "/event-rentals" },
     ],
   },
   denver: {
     heading: "Planning your Denver event?",
     links: [
       { label: "Denver venues and vendors", href: "/event-resources/denver" },
-      { label: "Event rentals", href: "/event-rentals" },
+      { label: "Add-ons and Rentals", href: "/event-rentals" },
     ],
   },
 };
@@ -37,7 +37,7 @@ export const eventTypePlanningLinks: PlanningLinksCopy = {
   heading: "Planning your event?",
   links: [
     { label: "Venues and vendors by city", href: "/event-resources" },
-    { label: "Event rentals", href: "/event-rentals" },
+    { label: "Add-ons and Rentals", href: "/event-rentals" },
   ],
 };
 

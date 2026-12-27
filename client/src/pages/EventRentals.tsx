@@ -149,7 +149,7 @@ export default function EventRentals() {
       <section ref={cardsRef} className="container mx-auto px-4 py-16 md:py-24">
         <div className="max-w-5xl mx-auto space-y-12">
           <div>
-            <h2 className="text-2xl md:text-4xl font-black font-display mb-4 uppercase">Available Rentals</h2>
+            <h2 className="text-2xl md:text-4xl font-black font-display mb-4 uppercase">Available Add-ons and Rentals</h2>
             <div className="h-1 w-24 bg-primary rounded-full" />
           </div>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">

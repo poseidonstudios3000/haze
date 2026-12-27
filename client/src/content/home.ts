@@ -100,9 +100,9 @@ export const homeContent = {
   },
 
   rentals: {
-    heading: "Event Rentals",
+    heading: "Add-ons and Rentals",
     text: "Sound systems, microphones, audio guestbooks, photo booths (360 and stationary), mobile photo booth trailer, CO2 cannons.",
-    cta: "See Rentals",
+    cta: "See Add-ons and Rentals",
     href: "/event-rentals",
     image: {
       src: "/assets/DJ-Miss-Haze-Wedding-DJ-Setup.webp",

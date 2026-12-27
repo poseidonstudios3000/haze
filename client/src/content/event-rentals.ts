@@ -28,7 +28,7 @@ export interface EventRentalsContent {
 }
 
 export const eventRentalsContent: EventRentalsContent = {
-  heading: "Event Rentals",
+  heading: "Add-ons and Rentals",
   intro:
     "Sound systems, microphones, audio guestbooks, photo booths and CO2 cannons for events in Chicago, Dallas-Fort Worth and Denver.",
   introNote: "Book them together with DJ services at a discount, or as standalone event rentals.",

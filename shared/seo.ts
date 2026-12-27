@@ -208,10 +208,10 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/event-rentals",
-    title: "Event Rentals: Photo Booths, Sound & More | DJ Miss Haze",
+    title: "Add-ons and Rentals: Photo Booths, Sound & More | DJ Miss Haze",
     description:
       "Rent a photo booth, sound system, audio guestbook or CO2 cannons in Chicago, Dallas-Fort Worth and Denver. Book me as your DJ too and get a discount.",
-    label: "Event Rentals",
+    label: "Add-ons and Rentals",
     linkGroup: "services",
     priority: "0.7",
     changefreq: "monthly",
