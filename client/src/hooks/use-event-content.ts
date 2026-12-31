@@ -305,7 +305,7 @@ export const DEFAULT_EVENT_CONTENT: Record<EventType, EventSections> = {
       locations: ["Chicago", "Dallas", "Denver"],
     },
     ticker: {
-      items: ["BOLD ECLECTIC", "CLASSY TIMELESS", "HIGH ENERGY", "ON BRAND", "SOPHISTICATED", "VERSATILE"],
+      items: ["BOLD", "CLASSY TIMELESS", "HIGH ENERGY", "ON BRAND", "SOPHISTICATED", "VERSATILE"],
     },
     signature: {
       quote: "DJ Miss Haze delivers a premium experience that aligns with your brand and engages your audience.",
@@ -342,7 +342,7 @@ export const DEFAULT_EVENT_CONTENT: Record<EventType, EventSections> = {
       locations: ["Chicago", "Dallas", "Denver"],
     },
     ticker: {
-      items: ["BOLD ECLECTIC", "HIGH ENERGY", "TASTEFUL"],
+      items: ["BOLD", "HIGH ENERGY", "TASTEFUL"],
     },
     signature: {
       quote: "Are you seeking a Wedding experience that feels effortless, joyful and deeply personal?",
@@ -410,7 +410,7 @@ export const DEFAULT_EVENT_CONTENT: Record<EventType, EventSections> = {
       locations: ["Chicago", "Dallas", "Denver"],
     },
     ticker: {
-      items: ["BOLD ECLECTIC", "HIGH ENERGY", "JOYFUL", "TASTEFUL"],
+      items: ["BOLD", "HIGH ENERGY", "JOYFUL", "TASTEFUL"],
     },
     signature: {
       quote: "From red carpets to brand activations, DJ Miss Haze commands the room with style and precision.",
