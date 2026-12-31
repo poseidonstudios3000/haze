@@ -7,7 +7,7 @@ export function FooterCTA() {
   const tagline = {
     wedding: "Say Yes to an Elevated DJ Experience",
     corporate_event: "Ready to boost your brand?",
-    private_event: "Are you ready for an awesome experience?",
+    private_event: "Let's celebrate your milestone",
     pr_show: "Are you ready to Party?",
   }[layout] || "Ready to boost your brand?";
 
