@@ -312,14 +312,6 @@ function EventContentEditor({ eventType, role }: { eventType: EventType; role?: 
           </div>
         </SectionEditor>
 
-        <SectionEditor title="Ticker Banner" saving={saveMutation.isPending} saved={isSaved("ticker")} onSave={() => handleSave("ticker")} testId={`${eventType}-ticker`}>
-          <div className="space-y-1.5">
-            <Label className="text-xs text-zinc-400">Ticker Items (comma-separated)</Label>
-            <Textarea value={content.ticker.items.join(", ")} onChange={(e) => setContent({ ...content, ticker: { items: e.target.value.split(",").map(s => s.trim()) } })}
-              className="bg-zinc-800 border-zinc-700" data-testid={`input-${eventType}-ticker-items`} />
-          </div>
-        </SectionEditor>
-
         <SectionEditor title="Signature Quote" saving={saveMutation.isPending} saved={isSaved("signature")} onSave={() => handleSave("signature")} testId={`${eventType}-signature`}>
           <div className="space-y-3">
             <div className="space-y-1.5">
