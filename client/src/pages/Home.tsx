@@ -37,10 +37,12 @@ import {
   normalizePath,
 } from "@shared/seo";
 
+import { PRIVATE_EVENT_HERO } from "@/assets-private-hero";
+
 const heroImages: Record<string, string> = {
   corporate_event: "/assets/corporate-events-wide-B-d8CPwl-3168w.webp",
   wedding: "/assets/dj-miss-haze-premium-event-dj-hero-2026.webp",
-  private_event: "/assets/private-events-wide-DpNMy9wX-3168w.webp",
+  private_event: PRIVATE_EVENT_HERO,
   pr_show: "/assets/dj-miss-haze-other-events-hero-2026.webp",
 };
 
