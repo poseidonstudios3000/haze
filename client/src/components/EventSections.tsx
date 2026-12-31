@@ -6,28 +6,31 @@ import type { AboutContent, MantraContent } from "@/hooks/use-event-content";
 // resource, destination and rentals pages so every page renders them the same
 // way. Copy comes in as props; nothing here hard-codes wording.
 
-/** Copper band under the hero: five gradient stars before each item, scrolling endlessly. */
+/**
+ * Copper band under the hero, scrolling endlessly. Items render in
+ * alphabetical order with a single gradient star evenly spaced between
+ * each one, so the five homepage words carry five stars per pass.
+ */
 export function StarTicker({ items }: { items: string[] }) {
-  const tickerContent = items.map((item, j) => (
+  const sorted = items
+    .map((item) => item.replace(/&/g, " ").replace(/-/g, " ").replace(/\s+/g, " ").trim())
+    .sort((a, b) => a.localeCompare(b));
+  const tickerContent = sorted.map((item, j) => (
     <span key={j} className="shrink-0 flex items-center">
-      <span className="flex mx-4">
-        {[...Array(5)].map((_, i) => (
-          <span key={i} className="text-star-gradient">★</span>
-        ))}
-      </span>
       {item}
+      <span className="text-star-gradient mx-6 md:mx-8" aria-hidden="true">★</span>
     </span>
   ));
   return (
-    <div className="w-full bg-primary py-3 overflow-hidden whitespace-nowrap relative z-30 shadow-lg shadow-primary/20">
+    <div className="w-full bg-primary py-2 overflow-hidden whitespace-nowrap relative z-30 shadow-lg shadow-primary/20">
       <div className="flex">
         <div className="flex shrink-0 animate-marquee">
-          <div className="flex items-center text-black font-black font-display text-lg uppercase shrink-0">
+          <div className="flex items-center text-black font-black font-display text-sm md:text-base uppercase shrink-0">
             {tickerContent}
           </div>
         </div>
         <div className="flex shrink-0 animate-marquee" aria-hidden="true">
-          <div className="flex items-center text-black font-black font-display text-lg uppercase shrink-0">
+          <div className="flex items-center text-black font-black font-display text-sm md:text-base uppercase shrink-0">
             {tickerContent}
           </div>
         </div>

@@ -8,6 +8,7 @@ import { EventHero } from "@/components/EventHero";
 import { HeroPhoto } from "@/components/HeroPhoto";
 import { ClientLogos } from "@/components/ClientLogos";
 import { EditorialFeature, LocationBento } from "@/components/HomeShowcase";
+import { StarTicker } from "@/components/EventSections";
 import { homeContent } from "@/content/home";
 import { useTheme } from "@/context/ThemeContext";
 
@@ -202,34 +203,7 @@ export default function Landing() {
       </EventHero>
 
       {/* 2. Brand Banner — endless marquee */}
-      {(() => {
-        const bannerContent = bannerWords.map((word, j) => (
-          <span key={j} className="shrink-0 flex items-center">
-            <span className="flex mx-4">
-              {[...Array(5)].map((_, i) => (
-                <span key={i} className="text-star-gradient">★</span>
-              ))}
-            </span>
-            {word}
-          </span>
-        ));
-        return (
-          <div className="w-full bg-primary py-3 overflow-hidden whitespace-nowrap relative z-30 shadow-lg shadow-primary/20">
-            <div className="flex">
-              <div className="flex shrink-0 animate-marquee">
-                <div className="flex items-center text-black font-black font-display text-lg uppercase shrink-0">
-                  {bannerContent}
-                </div>
-              </div>
-              <div className="flex shrink-0 animate-marquee" aria-hidden="true">
-                <div className="flex items-center text-black font-black font-display text-lg uppercase shrink-0">
-                  {bannerContent}
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      })()}
+      <StarTicker items={bannerWords} />
 
       {/* 3. Event Experience Buttons */}
       <section className="container mx-auto px-4 py-12 md:py-20">

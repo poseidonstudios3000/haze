@@ -305,7 +305,7 @@ export const DEFAULT_EVENT_CONTENT: Record<EventType, EventSections> = {
       locations: ["Chicago", "Dallas", "Denver"],
     },
     ticker: {
-      items: ["HIGH-ENERGY", "CLASSY & TIMELESS", "BOLD & ECLECTIC", "SOPHISTICATED", "VERSATILE", "FUN & INCLUSIVE"],
+      items: ["BOLD ECLECTIC", "CLASSY TIMELESS", "HIGH ENERGY", "ON BRAND", "SOPHISTICATED", "VERSATILE"],
     },
     signature: {
       quote: "DJ Miss Haze delivers a premium experience that aligns with your brand and engages your audience.",
@@ -342,7 +342,7 @@ export const DEFAULT_EVENT_CONTENT: Record<EventType, EventSections> = {
       locations: ["Chicago", "Dallas", "Denver"],
     },
     ticker: {
-      items: ["HIGH-ENERGY", "CLASSY & TIMELESS", "BOLD & ECLECTIC", "SOPHISTICATED", "ROMANTIC", "FUN & INCLUSIVE"],
+      items: ["BOLD ECLECTIC", "HIGH ENERGY", "TASTEFUL"],
     },
     signature: {
       quote: "Are you seeking a Wedding experience that feels effortless, joyful and deeply personal?",
@@ -376,7 +376,7 @@ export const DEFAULT_EVENT_CONTENT: Record<EventType, EventSections> = {
       locations: ["Chicago", "Dallas", "Denver"],
     },
     ticker: {
-      items: ["HIGH-ENERGY", "LIVE-MIXED", "PERSONALIZED", "SOPHISTICATED", "FUN", "CURATED"],
+      items: ["CURATED", "FUN", "HIGH ENERGY", "LIVE MIXED", "PERSONALIZED", "SOPHISTICATED"],
     },
     signature: {
       quote: "Every private celebration deserves an atmosphere that feels both exclusive and effortlessly fun.",
@@ -410,7 +410,7 @@ export const DEFAULT_EVENT_CONTENT: Record<EventType, EventSections> = {
       locations: ["Chicago", "Dallas", "Denver"],
     },
     ticker: {
-      items: ["HIGH-ENERGY", "CLASSY & TIMELESS", "BOLD & ECLECTIC", "SOPHISTICATED", "ON BRAND", "FUN & INCLUSIVE"],
+      items: ["BOLD ECLECTIC", "HIGH ENERGY", "JOYFUL", "TASTEFUL"],
     },
     signature: {
       quote: "From red carpets to brand activations, DJ Miss Haze commands the room with style and precision.",
@@ -1101,6 +1101,10 @@ export const SECTION_KEYS = [
 
 export type SectionKey = typeof SECTION_KEYS[number];
 
+// Banner words are code managed approved sets (Dec 30, 2026), so a stale
+// admin database ticker row must not override them.
+const OVERRIDE_SECTION_KEYS = SECTION_KEYS.filter((section) => section !== "ticker");
+
 function buildDbKey(eventType: EventType, section: SectionKey): string {
   return `event.${eventType}.${section}`;
 }
@@ -1136,7 +1140,7 @@ export function useEventContent(eventType: EventType) {
   const content: EventSections = { ...defaults };
 
   if (allContent) {
-    for (const section of SECTION_KEYS) {
+    for (const section of OVERRIDE_SECTION_KEYS) {
       const dbKey = buildDbKey(eventType, section);
       const match = allContent.find((c) => c.sectionKey === dbKey);
       if (match) {
@@ -1167,7 +1171,7 @@ export function useAllEventContent() {
 
   if (allContent) {
     for (const et of EVENT_TYPES) {
-      for (const section of SECTION_KEYS) {
+      for (const section of OVERRIDE_SECTION_KEYS) {
         const dbKey = buildDbKey(et.key, section);
         const match = allContent.find((c) => c.sectionKey === dbKey);
         if (match) {
