@@ -13,6 +13,7 @@ import { FAQ } from "@/components/FAQ";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { CityHero } from "@/components/CityHero";
 import { EventSignatureSection } from "@/components/EventSignatureSection";
+import { StarTicker } from "@/components/EventSections";
 import { CtaBand, PlanningLinks } from "@/components/PageSections";
 import { getPlanningLinks } from "@/content/planning-links";
 import { CITY_PAGES } from "@/content/city-pages";
@@ -83,21 +84,7 @@ export default function LocationPage({ location }: LocationPageProps) {
       />
 
       {/* 2. Ticker Component */}
-      <div className="w-full bg-primary py-3 overflow-hidden whitespace-nowrap -rotate-1 relative z-30 shadow-lg shadow-primary/20">
-        <div className="flex animate-marquee whitespace-nowrap">
-          {[...Array(6)].map((_, i) => (
-            <div key={i} className="flex items-center gap-4 px-4 text-black font-black font-display text-lg uppercase shrink-0">
-              <span>***** HIGH-ENERGY</span>
-              <span>***** CLASSY & TIMELESS</span>
-              <span>***** BOLD & ECLECTIC</span>
-              <span>***** SOPHISTICATED</span>
-              <span>***** ROMANTIC</span>
-              <span>***** FUN & INCLUSIVE</span>
-              <span>*****</span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <StarTicker items={["BOLD", "CLASSY TIMELESS", "FUN INCLUSIVE", "HIGH ENERGY", "ROMANTIC", "SOPHISTICATED"]} />
 
       {/* 2.5 Services in this city */}
       {(() => {
