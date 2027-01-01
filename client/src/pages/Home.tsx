@@ -100,8 +100,8 @@ export default function Home({ city }: { city?: string }) {
             src={heroImages[layout]}
             alt={heroAltText[layout] || "DJ Miss Haze Event DJ and MC"}
             className={`absolute z-[2] inset-0 w-full h-full object-cover pointer-events-none select-none ${
-              layout === "wedding" || layout === "private_event"
-                ? "object-[center_18%]"
+              layout === "wedding"
+                ? "object-top"
                 : layout === "pr_show"
                   ? "object-[center_10%] md:object-[center_15%]"
                   : "object-center"
